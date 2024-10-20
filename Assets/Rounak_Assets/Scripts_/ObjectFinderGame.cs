@@ -1,0 +1,60 @@
+using com.GoliveGames.common;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ObjectFinderGame : MonoBehaviour
+{
+    public GameObject initPopup, downButtons;
+    public GameObject[] hiddenObjects;
+    public GameObject winPanel;
+
+    public Button nextButton;
+
+    public TimerScript timerScript;
+
+    private int foundObjectsCount = 0; 
+    void Start()
+    {
+        Invoke(nameof(ActivateInitPopup), 5f);
+        foreach (GameObject obj in hiddenObjects)
+        {
+            obj.SetActive(true);
+            obj.GetComponent<Button>().enabled = false;
+        }
+
+        winPanel.SetActive(false);
+    }
+
+    void ActivateInitPopup()
+    {
+        initPopup.SetActive(true);
+        foreach (GameObject obj in hiddenObjects)
+        {
+            obj.GetComponent<Button>().enabled = true;
+        }
+    }
+
+    private void OnEnable()
+    {
+        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5));
+    }
+
+    public void ObjectFound()
+    {
+        foundObjectsCount++; 
+
+        if (foundObjectsCount == hiddenObjects.Length)
+        {
+            DisplayWinPanel();
+        }
+    }
+
+   
+    void DisplayWinPanel()
+    {
+        winPanel.SetActive(true);
+        TimerScript.instance.UpdateStars();
+        timerScript.StopTimer();
+    }
+}
+

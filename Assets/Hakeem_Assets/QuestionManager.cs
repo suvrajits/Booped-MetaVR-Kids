@@ -1,0 +1,137 @@
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+using com.GoliveGames.common;
+using System.Collections;
+using UnityEngine.SceneManagement;
+public class QuestionManager : MonoBehaviour
+{
+    [System.Serializable]
+    public class Question
+    {
+        public string questionText;
+        public string[] correctAnswers;
+    }
+
+    public Question[] questions;
+    private int currentQuestionIndex = 0;
+    private int wrongAnswerCount = 0;
+
+    public TextMeshProUGUI questionText;
+    public TextMeshProUGUI incorrectMessageText;
+    public TextMeshProUGUI correctMessageText; // Added for correct message
+    public TMP_InputField answerInput;
+    public Button checkAnswerButton;
+    public GameObject winPanel;
+    public GameObject losePanel;
+    public Button nextButton;
+
+    void Start()
+    {
+        if (questions.Length > 0)
+        {
+            DisplayQuestion();
+        }
+
+        checkAnswerButton.onClick.AddListener(CheckAnswer);
+    }
+
+    void DisplayQuestion()
+    {
+        questionText.text = questions[currentQuestionIndex].questionText;
+        answerInput.text = "";
+        incorrectMessageText.text = "";
+        correctMessageText.text = ""; // Clear correct message
+    }
+
+    void CheckAnswer()
+    {
+        string playerAnswer = answerInput.text.Trim().ToLower();
+        bool isCorrect = false;
+
+        foreach (string correctAnswer in questions[currentQuestionIndex].correctAnswers)
+        {
+            if (playerAnswer == correctAnswer.ToLower())
+            {
+                isCorrect = true;
+                break;
+            }
+        }
+
+        if (isCorrect)
+        {
+            StartCoroutine(HandleCorrectAnswer());
+        }
+        else
+        {
+            wrongAnswerCount++;
+            if (wrongAnswerCount >= 3)
+            {
+                ShowLosePanel();
+                //GameOver(false);
+            }
+            else
+            {
+                incorrectMessageText.text = "Incorrect! Try again.";
+            }
+        }
+    }
+
+    IEnumerator HandleCorrectAnswer()
+    {
+        correctMessageText.text = "Correct!"; // Show correct message
+        yield return new WaitForSeconds(2f); // Wait for 2 seconds
+
+        currentQuestionIndex++;
+        wrongAnswerCount = 0;
+
+        if (currentQuestionIndex < questions.Length)
+        {
+            DisplayQuestion();
+        }
+        else
+        {
+            ShowWinPanel();
+            //GameOver(true);
+        }
+    }
+
+    [SerializeField] GameObject quizPanel, gameOverPanel, retryButton, quizMainCanvas;
+    [SerializeField] TextMeshProUGUI textWinInfo;
+
+    void GameOver(bool isWin)
+    {
+        Debug.Log("Game Over");
+        quizPanel?.SetActive(false);
+        gameOverPanel.SetActive(true);
+        //StaticVariables.canShowDoorLobby = false;
+        checkAnswerButton.interactable = false;
+        //StaticVariables.canShowQuizforRed = !isWin;
+        nextButton.gameObject.SetActive(isWin);
+        retryButton.gameObject.SetActive(!isWin);
+        //if (isWin)
+        //    textWinInfo.text = "Well, look at that! You got them all right. The Red door will open automatically";
+        //else
+        //    textWinInfo.text = "Seems like you got some answers wrong... try again!";
+    }
+    void ShowWinPanel()
+    {
+        winPanel.SetActive(true);
+        checkAnswerButton.interactable = false;
+    }
+
+    void ShowLosePanel()
+    {
+        losePanel.SetActive(true);
+        checkAnswerButton.interactable = false;
+    }
+    public void OnNextClick()
+    {
+        //quizMainCanvas?.SetActive(false);
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
+    }
+    private void OnEnable()
+    {
+        retryButton.GetComponent<Button>().onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
+    }
+}

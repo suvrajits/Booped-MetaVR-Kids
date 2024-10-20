@@ -1,0 +1,162 @@
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI; 
+using System.Collections.Generic;
+using com.GoliveGames.common;
+
+public class SpellGameManager : MonoBehaviour
+{
+    public TextMeshProUGUI[] wordOptions;
+    public TextMeshProUGUI timerText;
+    public TextMeshProUGUI messageText;
+
+    public GameObject winPanel; 
+    public GameObject losePanel; 
+    public Button restartButton;
+    public Button nextButton;
+
+    public List<string> correctWords = new List<string> { "TREE", "ROCK", "FIRE", "WIND" };
+    private Dictionary<string, List<string>> wordVariants = new Dictionary<string, List<string>>()
+    {
+        { "TREE", new List<string> { "TREE", "TRAE", "TREO", "TREA" } },
+        { "ROCK", new List<string> { "ROCK", "RACK", "ROKC", "ROCKK" } },
+        { "FIRE", new List<string> { "FIRE", "FIR", "FIREY", "FIREE" } },
+        { "WIND", new List<string> { "WIND", "WIN", "WINDD", "WNDI" } }
+    };
+    private List<string> usedWords = new List<string>();
+    private string currentCorrectWord;
+    private int wrongAttempts;
+    private int correctWordCount;
+    private float timer;
+    private const float timeLimit = 30f;
+
+    void Start()
+    {
+        StaticVariables.canStopTimer = true;
+        restartButton.onClick.AddListener(StartGame); 
+        StartGame();
+    }
+    bool canTimerRun;
+    void Update()
+    {
+        if (StaticVariables.canStopTimer)
+            return;
+        if (!canTimerRun)
+            return;
+
+        if (timer > 0)
+        {
+            timer -= Time.deltaTime;
+            timerText.text = "Time: " + Mathf.Round(timer).ToString();
+        }
+        else
+        {
+            GameOver();
+        }
+    }
+
+    void StartGame()
+    {
+        canTimerRun = true;
+        winPanel.SetActive(false); 
+        losePanel.SetActive(false); 
+        usedWords.Clear();
+        wrongAttempts = 0;
+        correctWordCount = 0;
+        timer = timeLimit;
+        messageText.text = "";
+        SetWords();
+    }
+
+    void SetWords()
+    {
+        if (correctWordCount == correctWords.Count)
+        {
+            WinGame();
+            return;
+        }
+
+        do
+        {
+            currentCorrectWord = correctWords[Random.Range(0, correctWords.Count)];
+        } while (usedWords.Contains(currentCorrectWord));
+
+        usedWords.Add(currentCorrectWord);
+
+        List<string> options = new List<string>(wordVariants[currentCorrectWord]);
+        options.Shuffle();
+
+        for (int i = 0; i < wordOptions.Length; i++)
+        {
+            wordOptions[i].text = options[i];
+            int index = i;  
+            wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.RemoveAllListeners();
+            wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.AddListener(() => OnWordClick(wordOptions[index].text));
+        }
+    }
+
+    void OnWordClick(string selectedWord)
+    {
+        if (selectedWord == currentCorrectWord)
+        {
+            correctWordCount++;
+            if (correctWordCount == correctWords.Count)
+            {
+                WinGame();
+            }
+            else
+            {
+                messageText.text = "Correct!";
+                Invoke("SetWords", 2f); 
+            }
+        }
+        else
+        {
+            wrongAttempts++;
+            if (wrongAttempts >= 3)
+            {
+                GameOver();
+            }
+            else
+            {
+                messageText.text = "Wrong! Attempts left: " + (3 - wrongAttempts);
+            }
+        }
+    }
+
+    void WinGame()
+    {
+        canTimerRun = false;
+        winPanel.SetActive(true);
+        StarRating.instance.UpdateStars(timer,timeLimit);
+    }
+
+    void GameOver()
+    {
+        canTimerRun = false;
+        losePanel.SetActive(true); 
+    }
+    private void OnEnable()
+    {
+        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2));
+    }
+}
+
+public static class ListExtensions
+{
+    private static System.Random rng = new System.Random();
+
+    public static void Shuffle<T>(this IList<T> list)
+    {
+        int n = list.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = rng.Next(n + 1);
+            T value = list[k];
+            list[k] = list[n];
+            list[n] = value;
+        }
+    }
+   
+}

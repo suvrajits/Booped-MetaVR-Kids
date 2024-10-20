@@ -1,0 +1,69 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PipeTimerManager : MonoBehaviour
+{
+    public Text timerText;
+    public float totalTime = 30f;
+    private float currentTime;
+    private bool isTimerRunning = true;
+    public GameObject restartButton;
+
+    private GameManagers gameManager;
+
+    void Start()
+    {
+        currentTime = totalTime;
+        gameManager = FindObjectOfType<GameManagers>(); 
+    }
+    public void UpdateStars()
+    {
+        StarRating.instance.UpdateStars(currentTime,totalTime);
+    }
+    void Update()
+    {
+        if (StaticVariables.canStopTimer)
+            return;
+        if (isTimerRunning)
+        {
+            currentTime -= Time.deltaTime;
+            UpdateTimerUI();
+
+            if (currentTime <= 0)
+            {
+                
+                isTimerRunning = false;
+                timerText.text = "Time's Up!";
+                ShowRestartButton();
+                StopGame(false); 
+            }
+        }
+    }
+
+    void UpdateTimerUI()
+    {
+        timerText.text = " " + Mathf.RoundToInt(currentTime).ToString();
+    }
+
+    void ShowRestartButton()
+    {
+        restartButton.SetActive(true);
+    }
+
+    public void RestartGame()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    void StopGame(bool gameWon)
+    {
+        
+        gameManager.StopGame(gameWon);
+        isTimerRunning = false;
+    }
+
+    public void StopTimer()
+    {
+        isTimerRunning = false;
+    }
+}

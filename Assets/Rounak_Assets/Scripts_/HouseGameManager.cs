@@ -1,0 +1,92 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using com.GoliveGames.common;
+
+public class HouseGameManager : MonoBehaviour
+{
+    public TextMeshProUGUI myText;
+    public GameObject panel;
+    public GameObject VictoryPanel;
+    public GameObject IncorrectPanel;
+    public string expectedText;
+    public float delay = 2.0f;
+    public Button nextButton;
+    public GameObject[] MailBoxPanels;
+
+    public void CheckTextAndDisplayResult()
+    {
+        if (myText != null)
+        {
+            if (myText.text == expectedText)
+            {
+                myText.text = "Correct!";
+                StartCoroutine(DisplayVictoryPanelAfterDelay());
+            }
+            else
+            {
+                myText.text = "Incorrect!";
+                if (IncorrectPanel != null)
+                {
+                    IncorrectPanel.SetActive(true);
+                }
+                else
+                {
+                    Debug.LogError("IncorrectPanel GameObject is not assigned.");
+                }
+                StartCoroutine(DisablePanelAfterDelay());
+            }
+        }
+        else
+        {
+            Debug.LogError("TextMeshProUGUI is not assigned.");
+        }
+    }
+
+    private void OnEnable()
+    {
+        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1));
+    }
+
+    private IEnumerator DisplayVictoryPanelAfterDelay()
+    {
+        yield return new WaitForSeconds(delay);
+        VictoryPanel.SetActive(true);
+        StartCoroutine(DisablePanelAfterDelay());
+    }
+
+    private IEnumerator DisablePanelAfterDelay()
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (panel != null)
+        {
+            panel.SetActive(false);
+        }
+        else
+        {
+            Debug.LogError("Panel GameObject is not assigned.");
+        }
+
+        if (MailBoxPanels != null && MailBoxPanels.Length > 0)
+        {
+            foreach (var obj in MailBoxPanels)
+            {
+                if (obj != null && obj.activeSelf)
+                {
+                    obj.SetActive(false);
+                }
+            }
+        }
+        else
+        {
+            Debug.LogWarning("MailBoxPanels not assigned");
+        }
+
+        if (IncorrectPanel != null)
+        {
+            IncorrectPanel.SetActive(false);
+        }
+    }
+}

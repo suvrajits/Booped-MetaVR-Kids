@@ -1,0 +1,50 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+using UnityEngine.SceneManagement;
+
+public class FinishingSceneCtrl : MonoBehaviour
+{
+    [SerializeField] GameObject particleObj, btnBook, bookObj;
+    [SerializeField] Transform bookPos;
+    [SerializeField] Button btnHome;
+    private void Start()
+    {
+        StartCoroutine(EnableBook());
+        btnHome.gameObject.SetActive(false);
+    }
+    IEnumerator EnableBook()
+    {
+        StaticVariables.EnableBookBtn = 1;
+        yield return new WaitForSeconds(5f);
+        //particleObj.SetActive(false);
+        iTween.MoveTo(btnBook, iTween.Hash("position", bookPos.position, "time", 0.5f, "easetype", iTween.EaseType.linear));
+        iTween.ScaleTo(btnBook, iTween.Hash("scale", Vector3.one, "time", 0.5f, "easetype", iTween.EaseType.easeOutBack));
+        btnBook.SetActive(true);
+        yield return new WaitForSeconds(1f);
+        btnHome.gameObject.SetActive(true);
+    }
+
+    public void OnBookBtnClick()
+    {
+        btnBook.GetComponent<Button>().interactable = false;
+        particleObj.SetActive(false);
+        bookObj.SetActive(true);
+    }
+
+    public void OnCloseBook()
+    {
+        Debug.Log("---- OnCloseBook");
+        btnBook.GetComponent<Button>().interactable = true;
+        bookObj.SetActive(false);
+    }
+
+    public void OnHomeClick()
+    {
+        StaticVariables.canShowDoorLobby = true;
+        SceneManager.LoadSceneAsync("VR_StartSplashScreen");
+        //SceneManager.LoadSceneAsync("VR_G_EntryGame");
+        btnHome.enabled = false;
+    }
+}
+

@@ -1,0 +1,108 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+using com.GoliveGames.common;
+
+public class GameTimer : MonoBehaviour
+{
+    public float startTime = 60f;
+    private float currentTime;
+    public TextMeshProUGUI timerText;
+    public GameObject losePanel;
+    public GameObject activePanel;
+    public Button nextButton;
+
+    private bool isTimerRunning = false;
+    private bool isGameEnded = false;
+    public static GameTimer instance;
+    private void Awake()
+    {
+        if (!instance)
+            instance = this;
+    }
+    void Start()
+    {
+        StaticVariables.canStopTimer = true;
+        currentTime = startTime;
+        isTimerRunning = true;
+        losePanel.SetActive(false);
+    }
+    public void UpdateStars()
+    {
+        StarRating.instance.UpdateStars(currentTime,startTime);
+    }
+    #region Scene Changer
+    private void OnEnable()
+    {
+        Debug.Log("OnEnable called, setting up nextButton listener.");
+        if (nextButton != null)
+        {
+            nextButton.onClick.RemoveAllListeners();
+            nextButton.onClick.AddListener(() =>
+            {
+                SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+            });
+        }
+        else
+        {
+            Debug.LogError("Next button is not assigned in the Inspector.");
+        }
+    }
+    #endregion
+
+    void Update()
+    {
+        if (StaticVariables.canStopTimer)
+            return;
+
+        if (isGameEnded) return; 
+
+        if (activePanel.activeSelf)
+        {
+            isTimerRunning = false;
+        }
+        else if (!isGameEnded) 
+        {
+            isTimerRunning = true;
+        }
+
+        if (isTimerRunning)
+        {
+            if (currentTime > 0)
+            {
+                currentTime -= Time.deltaTime;
+                UpdateTimerDisplay(currentTime);
+            }
+            else
+            {
+                currentTime = 0;
+                isTimerRunning = false;
+                UpdateTimerDisplay(currentTime);
+                TimerEnded();
+            }
+        }
+    }
+
+    public void StopTimer()
+    {
+        isTimerRunning = false;
+        isGameEnded = true; 
+    }
+
+    void UpdateTimerDisplay(float time)
+    {
+        float minutes = Mathf.FloorToInt(time / 60);
+        float seconds = Mathf.FloorToInt(time % 60);
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+    }
+
+    void TimerEnded()
+    {
+        Debug.Log("Timer has ended!");
+        losePanel.SetActive(true);
+        isGameEnded = true; 
+        //Time.timeScale = 0f;
+    }
+}

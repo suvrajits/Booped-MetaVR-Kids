@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: eee50ac579be4754fb1656c867cd3d35
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: '{"shaderPath":"KI TEMP/Environment - Diffuse Vertex Blend Three Clamp
+    - Worldspace (Light-Tint)","attributes":[{"isBaseTexture":true,"channel":4,"index":0,"range":{"x":1.0,"y":1.0},"propertyTarget":"_MainTex","mask":0},{"isBaseTexture":false,"channel":4,"index":1,"range":{"x":0.0,"y":1.0},"propertyTarget":"_MainTex2","mask":2},{"isBaseTexture":false,"channel":4,"index":2,"range":{"x":0.0,"y":1.0},"propertyTarget":"_MainTex3","mask":0}]}'
+  assetBundleName: 
+  assetBundleVariant: 

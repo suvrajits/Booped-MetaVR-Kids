@@ -1,0 +1,257 @@
+using com.GoliveGames.common;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public enum GameState
+{
+    Playing,
+    Paused,
+    GameOver
+}
+
+public class StateCapitalGameManager : MonoBehaviour
+{
+    #region Variables
+
+    public Button CheckStateCapital;
+
+    public TextMeshProUGUI questionText;
+    public TextMeshProUGUI resultText;
+
+    public InputField answerInput;
+
+    public GameObject objectToEnable;
+
+    private int correctAnswersCount = 0;
+
+    public static StateCapitalGameManager Instance;
+
+    public GameState currentState = GameState.Playing;
+    public Button pauseButton;
+    public Button resumeButton;
+    public GameObject gameOverObject;
+    public GameObject victoryObject;
+    public Timer timer;
+    public Button[] QuestionButtons;
+    public Button nextButton;
+    public Button nextButton2;
+    int CurrentButtonNumber;
+
+    private bool allQuestionsCorrect = false;
+
+    #endregion
+
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+        StaticVariables.canStopTimer = true;
+    }
+
+
+    #region Dictionary
+
+    private Dictionary<string, string> stateCapitals = new Dictionary<string, string>()
+    {
+        {"Arizona", "Phoenix"},
+        {"Oregon", "Salem"},
+        {"Indiana", "Indianapolis"},
+        {"Tennessee", "Nashville"},
+        {"Nevada", "Las Vegas"}
+    };
+
+    #endregion
+
+    private void OnEnable()
+    {
+        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6));
+        nextButton2.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6));
+    }
+    // Start is called before the first frame update
+    void Start()
+    {
+
+        if (pauseButton != null)
+        {
+            pauseButton.onClick.AddListener(PauseButtonClick);
+        }
+
+
+        if (resumeButton != null)
+        {
+            resumeButton.onClick.AddListener(ResumeButtonClick);
+        }
+
+        CheckStateCapital.onClick.AddListener(GenerateQuestion);
+
+
+    }
+
+    #region Game States
+    void PauseButtonClick()
+    {
+        if (currentState == GameState.Playing)
+        {
+            PauseGame();
+        }
+    }
+
+    void ResumeButtonClick()
+    {
+        if (currentState == GameState.Paused)
+        {
+            ResumeGame();
+        }
+    }
+
+    public void PauseGame()
+    {
+        //Time.timeScale = 0f;
+        currentState = GameState.Paused;
+
+    }
+
+    public void ResumeGame()
+    {
+        Time.timeScale = 1f;
+        currentState = GameState.Playing;
+
+    }
+
+    public void GameOver()
+    {
+        currentState = GameState.GameOver;
+
+
+        if (gameOverObject != null)
+        {
+            Debug.Log("Game Object is Present");
+        }
+        if (timer != null)
+        {
+            timer.StopTimer();
+        }
+
+    }
+
+    #endregion
+
+    // Update is called once per frame
+    void Update()
+    {
+
+        if (currentState == GameState.Playing && allQuestionsCorrect)
+        {
+            OpenVictoryObject();
+            GameOver();
+        }
+
+    }
+    #region Open The Input Field
+    public void OnButtonClick()
+    {
+        if (objectToEnable != null)
+        {
+            objectToEnable.SetActive(true);
+        }
+        else
+        {
+            Debug.LogWarning("No object assigned to be enabled!");
+        }
+    }
+
+    #endregion
+
+
+    #region State Capital Gameplay
+    public void OpenQuestionBox(string stateName)
+    {
+        string capital = stateCapitals[stateName];
+
+        questionText.text = "What is the capital of " + stateName + "?";
+        Debug.Log(stateName);
+
+        CheckStateCapital.onClick.RemoveAllListeners();
+        CheckStateCapital.onClick.AddListener(() => CheckStateCapitalName(capital));
+    }
+
+    void GenerateQuestion()
+    {
+        Debug.LogError("Error: GenerateQuestion should not be called directly.");
+    }
+
+    void CheckStateCapitalName(string capitalName)
+    {
+
+        string answer = answerInput.text.Trim();
+        answer = answer.ToLower();
+
+        if (answer.Equals(capitalName.ToLower()))
+        {
+            resultText.text = "Correct!";
+            Debug.Log("Correct!");
+            correctAnswersCount++;
+            QuestionButtons[CurrentButtonNumber].interactable = false;
+            CheckStateCapital.interactable = false;
+
+            if (correctAnswersCount == 5)
+            {
+                allQuestionsCorrect = true;
+            }
+
+        }
+        else
+        {
+            resultText.text = "Incorrect! The correct answer is " + capitalName;
+            Debug.Log("Incorrect! The correct answer is " + capitalName);
+        }
+
+        StartCoroutine(DisableGameObjectAfterDelay(objectToEnable, 1.2f));
+    }
+
+    private IEnumerator DisableGameObjectAfterDelay(GameObject gameObjectToDisable, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        questionText.text = "";
+        resultText.text = "";
+        answerInput.text = "";
+        CheckStateCapital.interactable = true;
+
+        gameObjectToDisable.SetActive(false);
+    }
+
+    #endregion
+
+
+    public void SetAllQuestionsCorrect(bool value)
+    {
+        allQuestionsCorrect = value;
+    }
+    private void OpenVictoryObject()
+    {
+        if (victoryObject != null)
+        {
+            victoryObject.SetActive(true);
+            timer.UpdateStars();
+        }
+
+    }
+
+    public void AssignButtonNumber(int number)
+    {
+        CurrentButtonNumber = number;
+    }
+
+}
+
+

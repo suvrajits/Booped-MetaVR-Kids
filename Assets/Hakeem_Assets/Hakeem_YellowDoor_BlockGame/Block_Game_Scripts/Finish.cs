@@ -1,0 +1,59 @@
+using UnityEngine;
+using UnityEngine.UI;
+using com.GoliveGames.common;
+
+public class Finish : MonoBehaviour
+{
+    public GameObject winPanel,gamePlayObj; 
+    public Image winImage;
+  
+    public Button nextButton;
+
+    private void Start()
+    {
+        winPanel.SetActive(false);
+        nextButton.gameObject.SetActive(false);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (collider.gameObject.tag == "Player")
+        {
+            CompleteLevel();
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            Debug.Log("---- Finish");
+            CompleteLevel();
+        }
+    }
+    private void CompleteLevel()
+    {
+        winPanel.SetActive(true);
+        if(gamePlayObj)
+        gamePlayObj.SetActive(false);
+        StarRating.instance.UpdateStars(TimerController.instance.currentTime,TimerController.instance.totalTime);
+        //Time.timeScale = 0;
+        nextButton.gameObject.SetActive(true);
+        nextButton.onClick.AddListener(OnNextButtonClicked);
+    }
+
+    private void OnNextButtonClicked()
+    {
+        Time.timeScale = 1;
+#if UNITY_IOS
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+#else
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+#endif
+    }
+
+    public void ResetWinState()
+    {
+        winPanel.SetActive(false);
+        nextButton.gameObject.SetActive(false);
+    }
+}
