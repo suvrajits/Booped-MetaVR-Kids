@@ -25,46 +25,39 @@ public class SceneDataHandlerAndGameSave : MonoBehaviour
 
 
     Tween sceneTween;
-    List<string> VR_YellowDoorScenesList = new()
-    {
-        "VR_HouseRiddleGameplay",
-        "VR_StartSceneBlock",
-        "FinishingScreen",
-        "VR_MapOnTheWall",
-        "VR_HiddenObjectGameScene",
-        "VR_StateCapitalGameScene",
-        "VR_StartScenePipe",
-        "VR_StartSceneMemory",
-        "VR_MemoryGame",
-        "VR_FinishingScene"
-    };
-    List<string> IOS_YellowDoorScenesList = new()
-    {
-        "IOS_HouseRiddleGameplay",
-        "IOS_StartSceneBlock",
-        "FinishingScreen",
-        "IOS_MapOnTheWall",
-        "IOS_HiddenObjectGameScene",
-        "IOS_StateCapitalGameScene",
-        "IOS_StartScenePipe",
-        "IOS_StartSceneMemory",
-        "IOS_MemoryGame",
-        "IOS_FinishingScene"
-    };
+    //List<string> VR_YellowDoorScenesList = new()
+    //{
+    //    "VR_HouseRiddleGameplay",
+    //    "VR_StartSceneBlock",
+    //    "FinishingScreen",
+    //    "VR_MapOnTheWall",
+    //    "VR_HiddenObjectGameScene",
+    //    "VR_StateCapitalGameScene",
+    //    "VR_StartScenePipe",
+    //    "VR_StartSceneMemory",
+    //    "VR_MemoryGame",
+    //    "VR_FinishingScene"
+    //};
+    //List<string> IOS_YellowDoorScenesList = new()
+    //{
+    //    "IOS_HouseRiddleGameplay",
+    //    "IOS_StartSceneBlock",
+    //    "FinishingScreen",
+    //    "IOS_MapOnTheWall",
+    //    "IOS_HiddenObjectGameScene",
+    //    "IOS_StateCapitalGameScene",
+    //    "IOS_StartScenePipe",
+    //    "IOS_StartSceneMemory",
+    //    "IOS_MemoryGame",
+    //    "IOS_FinishingScene"
+    //};
     private void OnEnable()
     {
-        YellowDoorScenesList.Clear();
-#if UNITY_IOS
-        for (int i = 0; i < IOS_YellowDoorScenesList.Count; i++)
-        {
-            YellowDoorScenesList.Add(IOS_YellowDoorScenesList[i]);
-        }
-#else
-        for (int i = 0; i < VR_YellowDoorScenesList.Count; i++)
-        {
-            YellowDoorScenesList.Add(VR_YellowDoorScenesList[i]);
-        }
-#endif
+        //YellowDoorScenesList.Clear();
+        //for (int i = 0; i < YellowDoorScenesList.Count; i++)
+        //{
+        //    YellowDoorScenesList.Add(YellowDoorScenesList[i]);
+        //}
     }
 
     #region Pre_Requisites

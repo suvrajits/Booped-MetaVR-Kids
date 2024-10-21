@@ -63,7 +63,7 @@ public class QuizManager : MonoBehaviour
         yield return new WaitForSeconds(panelDisplayTime); 
 
         correctPanel.SetActive(false); 
-        if (askedQuestions.Count < 6)
+        if (askedQuestions.Count < QnA.Count)
         {
             GenerateQuestion();
         }

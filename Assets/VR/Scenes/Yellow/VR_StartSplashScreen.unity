@@ -7928,14 +7928,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 269246896}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: -0.23}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1486833800}
   m_Father: {fileID: 914459949}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.0711, y: 1.1633}
@@ -42007,6 +42007,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 111557637}
   mobileControls: {fileID: 2116416013}
+  canvas: {fileID: 0}
+  mobileCam: {fileID: 0}
 --- !u!4 &1647067569
 Transform:
   m_ObjectHideFlags: 0
@@ -49230,7 +49232,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1929387531
 RectTransform:
   m_ObjectHideFlags: 0
@@ -53913,7 +53915,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2106823164
 RectTransform:
   m_ObjectHideFlags: 0

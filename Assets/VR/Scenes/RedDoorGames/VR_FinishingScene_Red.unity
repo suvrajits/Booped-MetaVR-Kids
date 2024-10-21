@@ -1572,7 +1572,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 877237242}
+  m_TargetGraphic: {fileID: 1237399677}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
@@ -2044,6 +2044,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 19433339}
   mobileControls: {fileID: 1220998546}
+  canvas: {fileID: 0}
+  mobileCam: {fileID: 0}
 --- !u!4 &1856676740
 Transform:
   m_ObjectHideFlags: 0
