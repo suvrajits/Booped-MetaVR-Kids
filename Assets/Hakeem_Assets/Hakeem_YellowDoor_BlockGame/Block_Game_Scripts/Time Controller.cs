@@ -8,7 +8,7 @@ public class TimerController : MonoBehaviour
     public float currentTime;
     public TextMeshProUGUI timerText;
     public Button restartButton;
-    public GameObject losePanel,gamePlayObj; 
+    public GameObject losePanel, gamePlayObj, winPanel;
     public Image loseImage;
     public static TimerController instance;
 
@@ -20,16 +20,22 @@ public class TimerController : MonoBehaviour
 
     void Start()
     {
+        StaticVariables.m_GameState = StaticVariables.e_GameState.GamePlay;
+        StaticVariables.canStopTimer = true;
         currentTime = totalTime;
         restartButton.gameObject.SetActive(false);
         losePanel.SetActive(false);
-        Time.timeScale = 1; 
+        Time.timeScale = 1;
     }
 
     void Update()
     {
+        if (StaticVariables.canStopTimer || StaticVariables.m_GameState != StaticVariables.e_GameState.GamePlay)
+            return;
+
         if (isTimeUp)
             return;
+
         if (currentTime > 0)
         {
             currentTime -= Time.deltaTime;
@@ -51,16 +57,18 @@ public class TimerController : MonoBehaviour
         isTimeUp = true;
         Debug.Log("Time's up! Game Over!");
         ShowLosePanel();
-        if(gamePlayObj)
+        if (gamePlayObj)
             gamePlayObj.SetActive(false);
         restartButton.gameObject.SetActive(true);
-        //Time.timeScale = 0; 
     }
 
     void ShowLosePanel()
     {
-        losePanel.SetActive(true);
-       
+        if (StaticVariables.m_GameState==StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            losePanel.SetActive(true);
+        }
     }
 
     public void ResetTimer()

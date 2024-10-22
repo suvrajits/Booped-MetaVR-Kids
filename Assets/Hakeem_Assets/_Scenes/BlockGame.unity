@@ -678,6 +678,7 @@ MonoBehaviour:
   restartButton: {fileID: 466438123}
   losePanel: {fileID: 1889174059}
   gamePlayObj: {fileID: 0}
+  winPanel: {fileID: 1326509350}
   loseImage: {fileID: 1304869924}
 --- !u!1 &375456576
 GameObject:

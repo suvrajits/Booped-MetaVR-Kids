@@ -32,13 +32,17 @@ public class Finish : MonoBehaviour
     }
     private void CompleteLevel()
     {
-        winPanel.SetActive(true);
-        if(gamePlayObj)
-        gamePlayObj.SetActive(false);
-        StarRating.instance.UpdateStars(TimerController.instance.currentTime,TimerController.instance.totalTime);
-        //Time.timeScale = 0;
-        nextButton.gameObject.SetActive(true);
-        nextButton.onClick.AddListener(OnNextButtonClicked);
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            winPanel.SetActive(true);
+            if (gamePlayObj)
+                gamePlayObj.SetActive(false);
+            StarRating.instance.UpdateStars(TimerController.instance.currentTime, TimerController.instance.totalTime);
+            //Time.timeScale = 0;
+            nextButton.gameObject.SetActive(true);
+            nextButton.onClick.AddListener(OnNextButtonClicked);
+        }
     }
 
     private void OnNextButtonClicked()

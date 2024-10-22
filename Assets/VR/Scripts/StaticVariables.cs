@@ -7,6 +7,11 @@ public class StaticVariables
     public static bool isGameOver = false;
     public static bool canStopTimer = false;
 
+    public enum e_GameState
+    {
+        GamePlay,LC,LF
+    }
+    public static e_GameState m_GameState;
     public static int EnableBookBtn
     {
         get
