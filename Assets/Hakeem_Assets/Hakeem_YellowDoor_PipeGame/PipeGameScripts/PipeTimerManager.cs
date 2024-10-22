@@ -47,7 +47,11 @@ public class PipeTimerManager : MonoBehaviour
 
     void ShowRestartButton()
     {
-        restartButton.SetActive(true);
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            restartButton.SetActive(true);
+        }
     }
 
     public void RestartGame()

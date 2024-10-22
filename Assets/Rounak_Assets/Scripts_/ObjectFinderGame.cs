@@ -52,9 +52,13 @@ public class ObjectFinderGame : MonoBehaviour
    
     void DisplayWinPanel()
     {
-        winPanel.SetActive(true);
-        TimerScript.instance.UpdateStars();
-        timerScript.StopTimer();
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            winPanel.SetActive(true);
+            TimerScript.instance.UpdateStars();
+            timerScript.StopTimer();
+        }
     }
 }
 

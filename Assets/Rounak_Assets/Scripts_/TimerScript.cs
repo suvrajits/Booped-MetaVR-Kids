@@ -84,6 +84,10 @@ public class TimerScript : MonoBehaviour
 
     void DisplayLosingPanel()
     {
-        losingPanel.SetActive(true);
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            losingPanel.SetActive(true);
+        }
     }
 }

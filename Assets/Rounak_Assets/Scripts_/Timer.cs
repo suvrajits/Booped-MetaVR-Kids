@@ -64,9 +64,13 @@ public class Timer : MonoBehaviour
 
     public void StopTimer()
     {
-        isTimerRunning = false;
-        isGameEnded = true; 
-        GameOverPanel.SetActive(true);
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            isTimerRunning = false;
+            isGameEnded = true;
+            GameOverPanel.SetActive(true);
+        }
     }
 
     public void PauseTimer()

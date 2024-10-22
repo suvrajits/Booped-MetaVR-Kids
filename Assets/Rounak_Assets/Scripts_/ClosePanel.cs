@@ -8,7 +8,7 @@ public class ClosePanel : MonoBehaviour
     public void CloseObject()
     {
         StaticVariables.canStopTimer = false;
-
+        StaticVariables.m_GameState = StaticVariables.e_GameState.GamePlay;
         if (panel != null)
         {
             panel.SetActive(false);

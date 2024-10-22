@@ -144,11 +144,15 @@ public class GameControllerScript : MonoBehaviour
 
             if (allImages.Count == 0)
             {
-                MoveMatchedImagesToFire();
-                yield return new WaitForSeconds(1.5f);
-                StaticVariables.GreenDoorUnlocked = 1;
-                winPanel.SetActive(true);
-                nextButton.SetActive(true);
+                if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+                {
+                    StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                    MoveMatchedImagesToFire();
+                    yield return new WaitForSeconds(1.5f);
+                    StaticVariables.GreenDoorUnlocked = 1;
+                    winPanel.SetActive(true);
+                    nextButton.SetActive(true);
+                }
             }
         }
         else
@@ -170,8 +174,12 @@ public class GameControllerScript : MonoBehaviour
 
         if (attempts >= MaxAttempts && allImages.Count > 0)
         {
-            losePanel.SetActive(true);
-            restartButton.SetActive(true);
+            if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+            {
+                StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+                losePanel.SetActive(true);
+                restartButton.SetActive(true);
+            }
         }
     }
 

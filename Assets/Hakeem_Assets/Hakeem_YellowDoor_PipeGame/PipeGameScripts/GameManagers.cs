@@ -30,13 +30,17 @@ public class GameManagers : MonoBehaviour
 
         if (correctedPipes == totalPipes)
         {
-            gameWon = true;
-            Debug.Log("You win!");
-            WinText.SetActive(true);
-            timerManager.UpdateStars();
-            waterEffect.SetActive(true);
-            NextButton.SetActive(true);
-            StopGame(gameWon);
+            if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+            {
+                StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                gameWon = true;
+                Debug.Log("You win!");
+                WinText.SetActive(true);
+                timerManager.UpdateStars();
+                waterEffect.SetActive(true);
+                NextButton.SetActive(true);
+                StopGame(gameWon);
+            }
         }
     }
 

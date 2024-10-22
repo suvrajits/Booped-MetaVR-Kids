@@ -239,10 +239,14 @@ public class StateCapitalGameManager : MonoBehaviour
     }
     private void OpenVictoryObject()
     {
-        if (victoryObject != null)
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
-            victoryObject.SetActive(true);
-            timer.UpdateStars();
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            if (victoryObject != null)
+            {
+                victoryObject.SetActive(true);
+                timer.UpdateStars();
+            }
         }
 
     }

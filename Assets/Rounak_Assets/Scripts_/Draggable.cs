@@ -72,9 +72,13 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
             isGameWon = true;
             if (winPanel != null)
             {
-                gameTimer.StopTimer(); 
-                winPanel.SetActive(true);
-                GameTimer.instance.UpdateStars();
+                if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+                {
+                    StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                    gameTimer.StopTimer();
+                    winPanel.SetActive(true);
+                    GameTimer.instance.UpdateStars();
+                }
             }
         }
     }

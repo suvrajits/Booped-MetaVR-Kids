@@ -54,7 +54,7 @@ public class GameTimer : MonoBehaviour
 
     void Update()
     {
-        if (StaticVariables.canStopTimer)
+        if (StaticVariables.canStopTimer || StaticVariables.m_GameState!=StaticVariables.e_GameState.GamePlay)
             return;
 
         if (isGameEnded) return; 
@@ -100,9 +100,12 @@ public class GameTimer : MonoBehaviour
 
     void TimerEnded()
     {
-        Debug.Log("Timer has ended!");
-        losePanel.SetActive(true);
-        isGameEnded = true; 
-        //Time.timeScale = 0f;
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            Debug.Log("Timer has ended!");
+            losePanel.SetActive(true);
+            isGameEnded = true;
+        }
     }
 }
