@@ -166,6 +166,8 @@ public class WordRandomizer : MonoBehaviour
         if (possibleWords.Contains(formedWordLower) && !matchedWords.Contains(formedWordLower))
         {
             //Debug.Log("---- FormedWord 11111111" + formedWordLower);
+            messageInfo.SetActive(false);
+
             tickMark.SetActive(true);
             clearButton.SetActive(false);
             audioSource.Play();
