@@ -9,7 +9,7 @@ public class WordGameManager : MonoBehaviour
     public TextMeshProUGUI currentWordText;
     public TextMeshProUGUI messageText;
     public GameObject losePanel;
-    public GameObject winPanel; 
+    public GameObject winPanel;
     public Button nextButton;
 
     //private string[] targetWords = { "MOPED", "OPENS", "HARRY", "SHOES", "DUBAI" };
@@ -21,7 +21,7 @@ public class WordGameManager : MonoBehaviour
     private int currentWordIndex = 0;
     private string currentWord = "";
 
-    private int[] wrongLetterClicksPerWord = new int[5]; 
+    private int[] wrongLetterClicksPerWord = new int[5];
     private int[] lastWordIndex = new int[26];
 
     public int maxWrongLetterClicks = 3;
@@ -43,21 +43,32 @@ public class WordGameManager : MonoBehaviour
             losePanel.SetActive(false);
 
         if (winPanel != null)
-            winPanel.SetActive(false); 
+            winPanel.SetActive(false);
     }
     public void ShowWinPanel(bool status)
     {
-        winPanel.SetActive(status);
-        losePanel.SetActive(!status);
-        if (countdownTimer != null)
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
-            countdownTimer.StopTimer();
-            if(status)
-            countdownTimer.UpdateStars();
-        }
 
-        if(status)
-            StaticVariables.RedDoorUnlocked = 1;
+            winPanel.SetActive(status);
+            losePanel.SetActive(!status);
+            if (countdownTimer != null)
+            {
+                countdownTimer.StopTimer();
+                if (status)
+                    countdownTimer.UpdateStars();
+            }
+
+            if (status)
+            {
+                StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                StaticVariables.RedDoorUnlocked = 1;
+            }
+            else
+            {
+                StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            }
+        }
     }
     public void AddLetter(char letter)
     {
@@ -73,13 +84,13 @@ public class WordGameManager : MonoBehaviour
             wrongLetterClicksPerWord[currentWordIndex]++;
             if (wrongLetterClicksPerWord[currentWordIndex] >= maxWrongLetterClicks)
             {
-                
-                ShowRestartButton();
+
+                //ShowRestartButton();
             }
         }
         else
         {
-            
+
             currentWord += letter;
             currentWordText.text = currentWord;
 
@@ -116,14 +127,14 @@ public class WordGameManager : MonoBehaviour
         }
         else
         {
-            
+
             messageText.text = "";
             isAllWordsFormed = true;
 
             if (countdownTimer != null)
                 countdownTimer.StopTimer();
 
-            
+
             if (winPanel != null)
             {
                 winPanel.SetActive(true);
@@ -158,7 +169,7 @@ public class WordGameManager : MonoBehaviour
             losePanel.SetActive(false);
 
         if (winPanel != null)
-            winPanel.SetActive(false); 
+            winPanel.SetActive(false);
 
         if (countdownTimer != null)
             countdownTimer.ResetTimer();

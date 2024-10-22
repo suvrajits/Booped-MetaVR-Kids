@@ -126,15 +126,23 @@ public class SpellGameManager : MonoBehaviour
 
     void WinGame()
     {
-        canTimerRun = false;
-        winPanel.SetActive(true);
-        StarRating.instance.UpdateStars(timer,timeLimit);
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            canTimerRun = false;
+            winPanel.SetActive(true);
+            StarRating.instance.UpdateStars(timer, timeLimit);
+        }
     }
 
     void GameOver()
     {
-        canTimerRun = false;
-        losePanel.SetActive(true); 
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            canTimerRun = false;
+            losePanel.SetActive(true);
+        }
     }
     private void OnEnable()
     {

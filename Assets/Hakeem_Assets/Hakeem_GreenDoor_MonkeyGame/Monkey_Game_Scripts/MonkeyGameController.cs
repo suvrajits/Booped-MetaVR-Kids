@@ -60,9 +60,13 @@ public class MonkeyGameController : MonoBehaviour
 
             if (successfulAttempts >= 3)
             {
-                winPanel.SetActive(true);
-                StarRating.instance.UpdateStars(80,100);
-                restartButton.gameObject.SetActive(true);
+                if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+                {
+                    StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                    winPanel.SetActive(true);
+                    StarRating.instance.UpdateStars(80, 100);
+                    restartButton.gameObject.SetActive(true);
+                }
             }
         }
         else
@@ -74,9 +78,13 @@ public class MonkeyGameController : MonoBehaviour
 
             if (consecutiveFailures >= 3)
             {
-                losePanel.SetActive(true); 
-                restartButton.gameObject.SetActive(true);
-                ShuffleNumbers(); 
+                if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+                {
+                    StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+                    losePanel.SetActive(true);
+                    restartButton.gameObject.SetActive(true);
+                    ShuffleNumbers();
+                }
             }
         }
         ResetSelection();

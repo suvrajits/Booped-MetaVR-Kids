@@ -116,14 +116,22 @@ public class QuestionManager : MonoBehaviour
     }
     void ShowWinPanel()
     {
-        winPanel.SetActive(true);
-        checkAnswerButton.interactable = false;
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            winPanel.SetActive(true);
+            checkAnswerButton.interactable = false;
+        }
     }
 
     void ShowLosePanel()
     {
-        losePanel.SetActive(true);
-        checkAnswerButton.interactable = false;
+        if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
+        {
+            StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+            losePanel.SetActive(true);
+            checkAnswerButton.interactable = false;
+        }
     }
     public void OnNextClick()
     {
