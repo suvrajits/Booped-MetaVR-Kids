@@ -285,7 +285,7 @@ public class SceneDataHandlerAndGameSave : MonoBehaviour
 
     public void OnTestBtn()
     {
-        SceneManager.LoadSceneAsync("VR_StartSceneMerryGoRound");
+        SceneManager.LoadSceneAsync("VR_QuizGame");
     }
 
     #endregion

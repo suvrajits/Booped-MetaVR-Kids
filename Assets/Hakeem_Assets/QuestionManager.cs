@@ -28,6 +28,7 @@ public class QuestionManager : MonoBehaviour
 
     void Start()
     {
+        StaticVariables.m_GameState = StaticVariables.e_GameState.GamePlay;
         if (questions.Length > 0)
         {
             DisplayQuestion();

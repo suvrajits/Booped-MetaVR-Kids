@@ -162,9 +162,10 @@ public class WordRandomizer : MonoBehaviour
     IEnumerator CheckIfWordMatches()
     {
         string formedWordLower = formedWord.ToLower();
-
+        Debug.Log("---- FormedWord ==== " + formedWordLower);
         if (possibleWords.Contains(formedWordLower) && !matchedWords.Contains(formedWordLower))
         {
+            //Debug.Log("---- FormedWord 11111111" + formedWordLower);
             tickMark.SetActive(true);
             clearButton.SetActive(false);
             audioSource.Play();
@@ -177,18 +178,18 @@ public class WordRandomizer : MonoBehaviour
             formedWord = "";
             displayWordText.text = "";
 
-            if (matchedWords.Count >= possibleWords.Count)
-            {
-                yield return new WaitForSeconds(1f);
-                RandomizeLetters();
-            }
+            //if (matchedWords.Count >= possibleWords.Count)
+            //{
+            //    yield return new WaitForSeconds(1f);
+            //    RandomizeLetters();
+            //}
         }
         else if (matchedWords.Contains(formedWordLower))
         {
             // Word already matched, show message
             messageInfo.SetActive(true);
         }
-        else if (formedWord.Length >= selectedLetters.Count)
+        else if (formedWord.Length >= selectedLetters.Count+1)
         {
             formedWord = "";
             displayWordText.text = "";
