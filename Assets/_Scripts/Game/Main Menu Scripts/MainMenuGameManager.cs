@@ -30,7 +30,7 @@ public class MainMenuGameManager : MonoBehaviour
         //if(!StaticVariables.canShowQuiz)
         //StaticVariables.canShowQuizforGreen = true;
         //StaticVariables.canShowDoorLobby = true;
-        StaticVariables.canShowQuizforRed = true;
+        //StaticVariables.canShowQuizforRed = true;
         //StaticVariables.isGameOver = true;
         CheckandEnableScreen();
     }
