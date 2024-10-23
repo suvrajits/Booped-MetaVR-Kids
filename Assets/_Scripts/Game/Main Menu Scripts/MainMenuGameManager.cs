@@ -30,7 +30,7 @@ public class MainMenuGameManager : MonoBehaviour
         //if(!StaticVariables.canShowQuiz)
         //StaticVariables.canShowQuizforGreen = true;
         //StaticVariables.canShowDoorLobby = true;
-        //StaticVariables.canShowQuizforRed = true;
+        StaticVariables.canShowQuizforRed = true;
         //StaticVariables.isGameOver = true;
         CheckandEnableScreen();
     }
@@ -57,9 +57,11 @@ public class MainMenuGameManager : MonoBehaviour
                 doorLobby?.SetActive(true);
                 lockObj?.SetActive(false);
                 quizCanvasGreen.SetActive(true);
+                quizCanvasRed.SetActive(false);
             }
             if (StaticVariables.canShowQuizforRed)
             {
+                quizCanvasGreen.SetActive(false);
                 limboIntro_GreenDoor.SetActive(false);
                 doorLobby?.SetActive(true);
                 lockObj?.SetActive(false);
