@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "145277805235",
+    "project_id": "booped-65b02",
+    "storage_bucket": "booped-65b02.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145277805235:android:fcd87f58dcf902ba9d86c6",
+        "android_client_info": {
+          "package_name": "com.IDMKO.com.booped"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "145277805235-jsvnn02spp81tb56ieub7bb8olp030n3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.IDMKO.com.booped",
+            "certificate_hash": "8be1099a4bf6ff3e37af43355666d43ed77674e5"
+          }
+        },
+        {
+          "client_id": "145277805235-jn08leghj8eog8p48sukj668erfhl5il.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3RRr9g3sj0telTupYClDO3H6TqFLo9RM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "145277805235-jn08leghj8eog8p48sukj668erfhl5il.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

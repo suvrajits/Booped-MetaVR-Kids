@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/VR/Scenes/VR_Login.unity
+    guid: 479c2c7d8239c1b4a9a6b726c1ef785e
+  - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_StartSplashScreen.unity
     guid: 3d25449bbd9131246a7d43f56d076525
   - enabled: 1

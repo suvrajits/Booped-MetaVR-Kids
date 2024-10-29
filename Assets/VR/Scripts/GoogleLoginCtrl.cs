@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Firebase.Extensions;
 using UnityEngine.UI;
 using Google;
+using UnityEngine.SceneManagement;
 
 public class GoogleLoginCtrl : MonoBehaviour
 {
@@ -34,7 +35,10 @@ public class GoogleLoginCtrl : MonoBehaviour
     {
         InitFirebase();
     }
-
+    public void LoadGame()
+    {
+        SceneManager.LoadSceneAsync("VR_StartSplashScreen");
+    }
     void InitFirebase()
     {
         auth = Firebase.Auth.FirebaseAuth.DefaultInstance;
@@ -94,11 +98,15 @@ public class GoogleLoginCtrl : MonoBehaviour
     {
         Debug.LogError("---- CheckImageURL = " + url);
 
-        if (string.IsNullOrEmpty(url))
+        if (!string.IsNullOrEmpty(url))
         {
-            return url;
+            if (string.IsNullOrEmpty(url))
+            {
+                return url;
+            }
+            return imageURL;
         }
-        return imageURL;
+        return "";
     }
 
     [System.Obsolete]
