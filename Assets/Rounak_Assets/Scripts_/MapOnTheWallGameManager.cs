@@ -18,7 +18,12 @@ public class MapOnTheWallGameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4));
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 4;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+        }
+        );
     }
 
     // Update is called once per frame

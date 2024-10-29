@@ -146,7 +146,12 @@ public class SpellGameManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2));
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 2;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
+        }
+        );
     }
 }
 

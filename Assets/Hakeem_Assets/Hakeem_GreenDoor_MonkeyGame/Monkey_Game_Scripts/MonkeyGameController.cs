@@ -121,6 +121,10 @@ public class MonkeyGameController : MonoBehaviour
     }
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1));
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 1;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
+        });
     }
 }

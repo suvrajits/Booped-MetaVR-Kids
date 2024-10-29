@@ -7,11 +7,39 @@ public class StaticVariables
     public static bool isGameOver = false;
     public static bool canStopTimer = false;
 
+    public static int totalYellowDoorGames = 10;
+    public static int totalGreenDoorGames = 4;
+
+
     public enum e_GameState
     {
         GamePlay,LC,LF
     }
     public static e_GameState m_GameState;
+
+    public static int unlockedYellowDoorGames
+    {
+        get
+        {
+            return PlayerPrefs.GetInt("yellowDoorGames", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetInt("yellowDoorGames", value);
+        }
+    }
+    public static int unlockedGreenDoorGames
+    {
+        get
+        {
+            return PlayerPrefs.GetInt("greenDoorGames", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetInt("greenDoorGames", value);
+        }
+    }
+
     public static int EnableBookBtn
     {
         get

@@ -12,7 +12,7 @@ public class ObjectFinderGame : MonoBehaviour
 
     public TimerScript timerScript;
 
-    private int foundObjectsCount = 0; 
+    private int foundObjectsCount = 0;
     void Start()
     {
         Invoke(nameof(ActivateInitPopup), 5f);
@@ -36,12 +36,17 @@ public class ObjectFinderGame : MonoBehaviour
 
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5));
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 5;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5);
+        }
+        );
     }
 
     public void ObjectFound()
     {
-        foundObjectsCount++; 
+        foundObjectsCount++;
 
         if (foundObjectsCount == hiddenObjects.Length)
         {
@@ -49,7 +54,7 @@ public class ObjectFinderGame : MonoBehaviour
         }
     }
 
-   
+
     void DisplayWinPanel()
     {
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)

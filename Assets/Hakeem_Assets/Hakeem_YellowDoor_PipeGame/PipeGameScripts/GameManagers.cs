@@ -67,6 +67,11 @@ public class GameManagers : MonoBehaviour
 
     private void OnEnable()
     {
-        Button.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7));
+        Button.onClick.AddListener(() => 
+        {
+            StaticVariables.unlockedYellowDoorGames = 7;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
+        }
+        );
     }
 }

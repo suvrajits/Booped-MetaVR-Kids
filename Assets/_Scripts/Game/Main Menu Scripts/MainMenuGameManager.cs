@@ -105,11 +105,21 @@ public class MainMenuGameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        SceneDataHandlerAndGameSave handler = SceneDataHandlerAndGameSave.Instance;
-        YellowDoorButton.onClick.RemoveAllListeners();
-        YellowDoorButton.onClick.AddListener(() => handler.LoadGameLevelByChapter(DoorColor.Yellow, 0, 0));
+        //SceneDataHandlerAndGameSave handler = SceneDataHandlerAndGameSave.Instance;
+        //YellowDoorButton.onClick.RemoveAllListeners();
+        //YellowDoorButton.onClick.AddListener(() => handler.LoadGameLevelByChapter(DoorColor.Yellow, 0, 0));
         //GreenDoorButton.onClick.RemoveAllListeners();
         //GreenDoorButton.onClick.AddListener(() => handler.LoadGameLevelByChapter(DoorColor.Green, 0, 0));
+    }
+    [SerializeField] GameObject limboIntroObj;
+    public void OnWoodenDoorClick()
+    {
+        limboIntroObj.SetActive(StaticVariables.unlockedYellowDoorGames == 0);
+        SetLock(StaticVariables.unlockedYellowDoorGames == 0);
+    }
+    public void OnYellowDoorClick()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames);
     }
     [SerializeField] TextMeshProUGUI Text_Warning;
     public void OnGreenDoorClick()
@@ -117,7 +127,7 @@ public class MainMenuGameManager : MonoBehaviour
         CancelInvoke(nameof(DisableWarn));
         if (StaticVariables.GreenDoorUnlocked == 1)
         {
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 0);
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, StaticVariables.unlockedGreenDoorGames);
         }
         else
         {

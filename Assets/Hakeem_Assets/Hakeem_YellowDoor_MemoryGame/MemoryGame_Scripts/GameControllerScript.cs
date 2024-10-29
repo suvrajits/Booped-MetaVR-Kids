@@ -222,7 +222,12 @@ public class GameControllerScript : MonoBehaviour
         if (nextButtonComponent != null)
         {
             //StaticVariables.canShowQuizforGreen = true;
-            nextButtonComponent.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9));
+            nextButtonComponent.onClick.AddListener(() =>
+            {
+                StaticVariables.unlockedYellowDoorGames = 9;
+                SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9);
+            }
+            );;
         }
         else
         {

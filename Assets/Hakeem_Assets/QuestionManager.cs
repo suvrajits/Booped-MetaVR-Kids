@@ -137,6 +137,7 @@ public class QuestionManager : MonoBehaviour
     public void OnNextClick()
     {
         //quizMainCanvas?.SetActive(false);
+        StaticVariables.unlockedGreenDoorGames = 3;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
     }
     private void OnEnable()

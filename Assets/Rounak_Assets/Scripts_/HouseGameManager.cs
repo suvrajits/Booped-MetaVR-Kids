@@ -14,7 +14,7 @@ public class HouseGameManager : MonoBehaviour
     public float delay = 2.0f;
     public Button nextButton;
     public GameObject[] MailBoxPanels;
-
+    private int levelNum = 0;
     public void CheckTextAndDisplayResult()
     {
         if (myText != null)
@@ -46,11 +46,16 @@ public class HouseGameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1));
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 1;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1);
+        });
     }
 
     private IEnumerator DisplayVictoryPanelAfterDelay()
     {
+        //PlayerProgress.instance.SavePlayerProgress(true);
         yield return new WaitForSeconds(delay);
         VictoryPanel.SetActive(true);
         StartCoroutine(DisablePanelAfterDelay());

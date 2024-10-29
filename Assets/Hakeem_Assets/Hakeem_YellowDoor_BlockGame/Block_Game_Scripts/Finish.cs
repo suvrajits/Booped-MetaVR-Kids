@@ -49,8 +49,10 @@ public class Finish : MonoBehaviour
     {
         Time.timeScale = 1;
 #if UNITY_IOS
+        StaticVariables.unlockedYellowDoorGames = 10;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
 #else
+        StaticVariables.unlockedYellowDoorGames = 3;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
 #endif
     }

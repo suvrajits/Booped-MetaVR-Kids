@@ -42,6 +42,7 @@ public class GameTimer : MonoBehaviour
             nextButton.onClick.RemoveAllListeners();
             nextButton.onClick.AddListener(() =>
             {
+                StaticVariables.unlockedYellowDoorGames = 4;
                 SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
             });
         }
