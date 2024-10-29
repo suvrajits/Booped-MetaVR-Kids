@@ -1,0 +1,8 @@
+D:/CircusEdu/booped/Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/12.3.0/firebase-app-unity-12.3.0.srcaar filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/Firebase/Plugins/x86_64/FirebaseCppApp-12_3_0.bundle filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/Firebase/Plugins/x86_64/FirebaseCppApp-12_3_0.so filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/Plugins/iOS/Firebase/libFirebaseCppAuth.a filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-app-unity/12.3.0/firebase-app-unity-12.3.0.aar filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/Plugins/iOS/Firebase/libFirebaseCppApp.a filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/Plugins/tvOS/Firebase/libFirebaseCppAuth.a filter=lfs diff=lfs merge=lfs -text
+D:/CircusEdu/booped/Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.a filter=lfs diff=lfs merge=lfs -text
