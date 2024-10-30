@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.20221049, g: 0.24410492, b: 0.24343929, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1432,6 +1432,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 941212806}
   mobileControls: {fileID: 1237081181}
+  canvas: {fileID: 0}
+  mobileCam: {fileID: 0}
 --- !u!4 &70572392
 Transform:
   m_ObjectHideFlags: 0
@@ -33507,6 +33509,36 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 186886684}
     m_Modifications:
+    - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -349.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1370
+      objectReference: {fileID: 0}
+    - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1035
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -349.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1369.9996
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 747
+      objectReference: {fileID: 0}
     - target: {fileID: 2847669332110052519, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_Pivot.x
@@ -33675,12 +33707,27 @@ PrefabInstance:
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 2.532
+      value: 2.656
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 2.927
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -349.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1369.9996
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 889.99994
       objectReference: {fileID: 0}
     - target: {fileID: 8424819783323439187, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}

@@ -10150,6 +10150,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 1684332029}
   mobileControls: {fileID: 1894821485}
+  canvas: {fileID: 0}
+  mobileCam: {fileID: 0}
 --- !u!4 &526437138
 Transform:
   m_ObjectHideFlags: 0
@@ -11726,6 +11728,36 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -1.054
       objectReference: {fileID: 0}
+    - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -347.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1505
+      objectReference: {fileID: 0}
+    - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 863
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -347.62003
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1505
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 575
+      objectReference: {fileID: 0}
     - target: {fileID: 2847669332110052519, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_Pivot.x
@@ -11900,6 +11932,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -347.62003
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1505
+      objectReference: {fileID: 0}
+    - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 717.99994
       objectReference: {fileID: 0}
     - target: {fileID: 8424819783323439187, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
