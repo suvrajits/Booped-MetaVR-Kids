@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     public static bool canCheckRay;
     void Start()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "BlockGame");
+
         for (int i = 0; i < w; i++)
         {
             for (int j = 0; j < h; j++)

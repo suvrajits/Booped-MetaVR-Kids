@@ -119,6 +119,7 @@ public class MainMenuGameManager : MonoBehaviour
     }
     public void OnYellowDoorClick()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Yellow");
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames);
     }
     [SerializeField] TextMeshProUGUI Text_Warning;
@@ -127,6 +128,7 @@ public class MainMenuGameManager : MonoBehaviour
         CancelInvoke(nameof(DisableWarn));
         if (StaticVariables.GreenDoorUnlocked == 1)
         {
+            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Green");
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, StaticVariables.unlockedGreenDoorGames);
         }
         else
@@ -142,7 +144,10 @@ public class MainMenuGameManager : MonoBehaviour
         CancelInvoke(nameof(DisableWarn));
 
         if (StaticVariables.RedDoorUnlocked == 1)
+        {
+            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Red");
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 0);
+        }
         else
         {
             Text_Warning.text = "Complete the games in the Green door to proceed!";

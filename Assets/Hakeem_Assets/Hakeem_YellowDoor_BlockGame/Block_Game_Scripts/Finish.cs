@@ -35,6 +35,8 @@ public class Finish : MonoBehaviour
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "BlockGame");
+
             winPanel.SetActive(true);
             if (gamePlayObj)
                 gamePlayObj.SetActive(false);

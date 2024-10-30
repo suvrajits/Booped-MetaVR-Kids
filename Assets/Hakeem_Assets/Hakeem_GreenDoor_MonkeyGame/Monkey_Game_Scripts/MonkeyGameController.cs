@@ -64,6 +64,8 @@ public class MonkeyGameController : MonoBehaviour
                 {
                     StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                     winPanel.SetActive(true);
+                    GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "MonkeyBarGame");
+
                     StarRating.instance.UpdateStars(80, 100);
                     restartButton.gameObject.SetActive(true);
                 }
@@ -121,6 +123,8 @@ public class MonkeyGameController : MonoBehaviour
     }
     private void OnEnable()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MonkeyBarGame");
+
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 1;

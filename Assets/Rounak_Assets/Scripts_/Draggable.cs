@@ -75,6 +75,8 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
                 if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
                 {
                     StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                    GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOnTheWall");
+
                     gameTimer.StopTimer();
                     winPanel.SetActive(true);
                     GameTimer.instance.UpdateStars();

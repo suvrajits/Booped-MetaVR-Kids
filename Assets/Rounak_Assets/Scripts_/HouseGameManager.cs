@@ -46,8 +46,12 @@ public class HouseGameManager : MonoBehaviour
 
     private void OnEnable()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
+
         nextButton.onClick.AddListener(() =>
         {
+            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
+
             StaticVariables.unlockedYellowDoorGames = 1;
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1);
         });

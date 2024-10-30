@@ -13,6 +13,8 @@ public class RedGameCtrl : MonoBehaviour
 
     private void Start()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Red", gameName: "RedGame");
+
         CheckBtnStatus();
     }
 
@@ -85,6 +87,8 @@ public class RedGameCtrl : MonoBehaviour
             StaticVariables.canShowQuizforGreen = false;
             StaticVariables.canShowQuizforRed = false;
             StaticVariables.isGameOver = true;
+            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Red", gameName: "RedGame");
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 1);
             //SceneManager.LoadSceneAsync("VR_StartSplashScreen");
         }

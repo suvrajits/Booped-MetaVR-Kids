@@ -151,6 +151,7 @@ public class GameControllerScript : MonoBehaviour
                     yield return new WaitForSeconds(1.5f);
                     StaticVariables.GreenDoorUnlocked = 1;
                     winPanel.SetActive(true);
+                    GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
                     nextButton.SetActive(true);
                 }
             }
@@ -218,6 +219,8 @@ public class GameControllerScript : MonoBehaviour
 
     public void OnEnable()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+
         Button nextButtonComponent = nextButton.GetComponent<Button>();
         if (nextButtonComponent != null)
         {

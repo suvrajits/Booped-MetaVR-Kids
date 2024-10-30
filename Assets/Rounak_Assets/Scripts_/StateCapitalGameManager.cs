@@ -73,6 +73,8 @@ public class StateCapitalGameManager : MonoBehaviour
 
     private void OnEnable()
     {
+        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
+
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
@@ -251,6 +253,8 @@ public class StateCapitalGameManager : MonoBehaviour
     {
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
+            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "StateCapitalGame");
+
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             if (victoryObject != null)
             {
