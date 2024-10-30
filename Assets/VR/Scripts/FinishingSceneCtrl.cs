@@ -8,17 +8,19 @@ public class FinishingSceneCtrl : MonoBehaviour
     [SerializeField] GameObject particleObj, btnBook, bookObj;
     [SerializeField] Transform bookPos;
     [SerializeField] Button btnHome;
+
+
     private void Start()
     {
         StartCoroutine(EnableBook());
         btnHome.gameObject.SetActive(false);
 
         if(SceneManager.GetActiveScene().name== "VR_FinishingScene")
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Yellow");
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Yellow");
         else if (SceneManager.GetActiveScene().name == "VR_FinishingScene_Green")
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Green");
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Green");
         else if (SceneManager.GetActiveScene().name == "VR_FinishingScene_Red")
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Red");
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Red");
     }
     IEnumerator EnableBook()
     {
