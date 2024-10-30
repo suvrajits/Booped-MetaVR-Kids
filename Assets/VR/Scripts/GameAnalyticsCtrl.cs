@@ -25,6 +25,8 @@ public class GameAnalyticsCtrl : MonoBehaviour
     {
         if (!instance)
             instance = this;
+
+        GameAnalytics.Initialize();
     }
     private void OnDisable()
     {
@@ -33,7 +35,6 @@ public class GameAnalyticsCtrl : MonoBehaviour
     }
     void Start()
     {
-        GameAnalytics.Initialize();
         Application.logMessageReceived += HandleLog;
         sessionStartTime = DateTime.Now;
         LogEvent(e_EventType.SessionStart);
