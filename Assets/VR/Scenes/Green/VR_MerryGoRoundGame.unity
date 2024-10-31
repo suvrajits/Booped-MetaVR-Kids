@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.20221049, g: 0.24410492, b: 0.24343929, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -11758,6 +11758,31 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 575
       objectReference: {fileID: 0}
+    - target: {fileID: 1321017088987932126, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 0.872244
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321017088987932126, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 0.9811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321017088987932126, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 0.80897117
+      objectReference: {fileID: 0}
+    - target: {fileID: 2366609682250803292, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 14.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2366609682250803292, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -10.07
+      objectReference: {fileID: 0}
     - target: {fileID: 2847669332110052519, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_Pivot.x
@@ -11908,6 +11933,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7225234196070993522, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_DoorFinishType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_SizeDelta.x
@@ -11921,17 +11951,17 @@ PrefabInstance:
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.13
+      value: -1.686
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 1.59
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.04
+      value: 0.698
       objectReference: {fileID: 0}
     - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.20221049, g: 0.24410492, b: 0.24343929, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -35057,6 +35057,11 @@ PrefabInstance:
     - target: {fileID: 6393861505809315339, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7225234196070993522, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_DoorFinishType
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,

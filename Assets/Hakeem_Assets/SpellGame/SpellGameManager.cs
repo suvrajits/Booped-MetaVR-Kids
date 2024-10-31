@@ -131,7 +131,7 @@ public class SpellGameManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             canTimerRun = false;
             winPanel.SetActive(true);
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "MerryGoGame");
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "MerryGoGame");
 
             StarRating.instance.UpdateStars(timer, timeLimit);
         }
@@ -148,7 +148,7 @@ public class SpellGameManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
 
         nextButton.onClick.AddListener(() =>
         {
