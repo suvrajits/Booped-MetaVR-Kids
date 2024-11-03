@@ -3769,8 +3769,8 @@ PrefabInstance:
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}
       propertyPath: m_text
-      value: "\u201CYou\u2019ve entered the cluttered room, and your task is to find
-        the hidden objects! Look carefully, as the items blend in with the surroundings\u201D"
+      value: "You\u2019ve entered the cluttered room, and your task is to find the
+        hidden objects! Look carefully, as the items blend in with the surroundings."
       objectReference: {fileID: 0}
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}

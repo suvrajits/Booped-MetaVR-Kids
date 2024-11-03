@@ -32707,7 +32707,7 @@ MonoBehaviour:
   introMsgs:
   - Uh, ummm. Listen, there are a total of fifteen chapters, okay? Well, get in there
     and follow the directions, but you must find the first five chapters behind this
-    yellow door because it is the clue to finding cousin Basil
+    yellow door because it is the clue to finding cousin Basil.
   - Do you see the green and red door? There are five chapters behind each door.
     So, you must complete the tasks and retrieve the five chapters behind each door.
     When you find the five chapters behind a door, come out and read them. No, not
@@ -59070,9 +59070,9 @@ MonoBehaviour:
   - Okay, okay! Since you're not answering, I will admit I need your help, and I
     need it now
   - 'Do you see those doors behind me? '
-  - Well, you have to go through all of them, one at a time
+  - Well, you have to go through all of them, one at a time.
   - Now here's the thing; do everything you're supposed to do once you go in there,
-    but if you mess up, you end up back here
+    but if you mess up, you end up back here.
   - And we don't want that to happen because that means you're wasting my precious...
     time."
   - And Limbo does not have the... time. Got it?
@@ -59080,8 +59080,8 @@ MonoBehaviour:
   - So, since you're still here, I assume you're here to help, right?
   - Right.
   - So, I will decide, and I will pick the door. Come on, don't be shy.
-  - "Hmm, maybe we should try the\u2014"
-  - '"You know what? I never liked that color anyway'
+  - Hmm, maybe we should try the
+  - '"You know what? I never liked that color anyway.'
   nextBtn: {fileID: 1470035926}
   closeBtn: {fileID: 1199501119647393814}
   uiText: {fileID: 1008640315635218675}

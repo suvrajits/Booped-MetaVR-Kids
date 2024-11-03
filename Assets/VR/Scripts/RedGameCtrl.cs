@@ -13,7 +13,7 @@ public class RedGameCtrl : MonoBehaviour
 
     private void Start()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Red", gameName: "RedGame");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Red", gameName: "RedGame");
 
         CheckBtnStatus();
     }
@@ -36,13 +36,13 @@ public class RedGameCtrl : MonoBehaviour
         for (int i = 0; i < starBtns.Length; i++)
         {
             starBtns[i].enabled = starAnims[i].enabled = PlayerPrefs.GetInt("audioStatus_" + i) == 0;
-            if(PlayerPrefs.GetInt("audioStatus_" + i) != 1)
+            if (PlayerPrefs.GetInt("audioStatus_" + i) != 1)
             {
                 isAllPlayed = false;
                 break;
             }
         }
-        if(isAllPlayed)
+        if (isAllPlayed)
         {
             Debug.Log("---- Display Questions");
             questionsCanvas.SetActive(true);
@@ -64,6 +64,9 @@ public class RedGameCtrl : MonoBehaviour
     [SerializeField] TextMeshProUGUI questionText;
     [SerializeField] TMP_InputField answerInput;
     [SerializeField] Button nextQuestionBtn;
+    [SerializeField] GameObject tickMark;
+    [SerializeField] AudioSource tickAudio;
+
     int currentQuestionIndex;
 
     void DisplayQuestion()
@@ -97,7 +100,14 @@ public class RedGameCtrl : MonoBehaviour
 
     private void Update()
     {
-        if(questionsCanvas.activeSelf)
+        if (questionsCanvas.activeSelf)
+        {
             nextQuestionBtn.interactable = answerInput.text.Length > 3;
+            tickMark.SetActive(answerInput.text.Length > 3);
+            if (answerInput.text.Length == 3)
+                tickAudio.Play();
+            else
+                tickAudio.Stop();
+        }
     }
 }
