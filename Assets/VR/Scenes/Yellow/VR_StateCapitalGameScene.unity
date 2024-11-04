@@ -801,14 +801,12 @@ PrefabInstance:
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}
       propertyPath: m_text
-      value: "You\u2019re going to test your knowledge of geography. Type in the
-        capital cities for these U.S. states. But, there's a catch\u2014you've got
-        only a few seconds. "
+      value: Name the capital for each State.
       objectReference: {fileID: 0}
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}
       propertyPath: m_fontSize
-      value: 62
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}
@@ -958,7 +956,7 @@ PrefabInstance:
     - target: {fileID: 6403405470488836275, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -8.9
+      value: -150
       objectReference: {fileID: 0}
     - target: {fileID: 8118859380182088675, guid: e6e1586a8a222e34e97a9db17b40d042,
         type: 3}
@@ -4730,6 +4728,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 162219530}
   mobileControls: {fileID: 42362968}
+  canvas: {fileID: 0}
+  mobileCam: {fileID: 0}
 --- !u!4 &1685634612
 Transform:
   m_ObjectHideFlags: 0

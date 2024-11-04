@@ -2460,8 +2460,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Find the correct house by clicking the appropriate solution shown on the
-    postbox.
+  m_text: "Find the correct house in the neighborhood to \nplay the game. To find
+    the correct mailbox,\n you need to subtract the numbers."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,
@@ -9745,9 +9745,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'What are you waiting for?
-
-    Open the Door'
+  m_text: What are you waiting for? A private invite? Click on the door! Sheesh.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,
@@ -13245,7 +13243,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 3, y: -0.752}
+  m_AnchoredPosition: {x: 3, y: -0.85}
   m_SizeDelta: {x: 6, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1652599651

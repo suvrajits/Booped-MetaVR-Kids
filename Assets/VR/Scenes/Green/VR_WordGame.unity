@@ -51617,9 +51617,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Scramble the letters on the board to form as many words as you can. Write
-    each word in the sand using your VR pen. You have 3 minutes to create as many
-    words as possible.
+  m_text: There are fifty words, how many can you create?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,
@@ -51647,7 +51645,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.65
+  m_fontSize: 72
   m_fontSizeBase: 87.7
   m_fontWeight: 400
   m_enableAutoSizing: 1

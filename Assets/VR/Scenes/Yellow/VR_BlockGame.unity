@@ -8500,7 +8500,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Please move the block to complete the Game.
+  m_text: Click on the door. Click on and drag the slats to open the door.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,
@@ -9177,8 +9177,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.03299862}
-  m_SizeDelta: {x: 1193.5657, y: 264.1304}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1160.96, y: 264.1304}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6481422115048920111
 CanvasRenderer:

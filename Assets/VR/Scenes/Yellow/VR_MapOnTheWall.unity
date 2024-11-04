@@ -4580,9 +4580,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: See that glowing puzzle on the wall? Arrange the pieces to form a complete
-    picture. Click and drag the pieces into place. The edges might help you figure
-    out where each piece goes.
+  m_text: Click and drag the names to the correct area on the map.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,

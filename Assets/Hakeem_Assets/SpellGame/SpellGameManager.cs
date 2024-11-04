@@ -15,20 +15,22 @@ public class SpellGameManager : MonoBehaviour
     public Button restartButton;
     public Button nextButton;
 
-    public List<string> correctWords = new List<string> { "TREE", "ROCK", "FIRE", "WIND" };
+    public List<string> correctWords = new List<string> { "Succeed", "Potatoes", "Belief", "Receive", "Unbelievable", "Sheriff" };
     private Dictionary<string, List<string>> wordVariants = new Dictionary<string, List<string>>()
     {
-        { "TREE", new List<string> { "TREE", "TRAE", "TREO", "TREA" } },
-        { "ROCK", new List<string> { "ROCK", "RACK", "ROKC", "ROCKK" } },
-        { "FIRE", new List<string> { "FIRE", "FIR", "FIREY", "FIREE" } },
-        { "WIND", new List<string> { "WIND", "WIN", "WINDD", "WNDI" } }
+        { "Succeed", new List<string> { "Suceed", "Sucede", "Sucedee", "Succeed" } },
+        { "Potatoes", new List<string> { "Potatos", "Potattos", "Patatoes", "Potatoes" } },
+        { "Belief", new List<string> { "Beleif", "Balief", "Belieef", "Belief" } },
+        { "Receive", new List<string> { "Recieve", "Racieve", "Recieeve", "Receive" } },
+        { "Unbelievable", new List<string> { "Unbelivable", "Unbelivable", "Unbeleivable", "Unbelievable" } },
+        { "Sheriff", new List<string> { "Shariff", "Sherife", "Sherriff", "Sheriff" } }
     };
     private List<string> usedWords = new List<string>();
     private string currentCorrectWord;
     private int wrongAttempts;
     private int correctWordCount;
     private float timer;
-    private const float timeLimit = 30f;
+    private const float timeLimit = 50f;
 
     void Start()
     {
