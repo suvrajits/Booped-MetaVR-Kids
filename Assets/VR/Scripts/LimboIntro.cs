@@ -6,6 +6,7 @@ using TMPro;
 
 public class LimboIntro : MonoBehaviour
 {
+    public bool isLimboIntro;
     public List<string> introMsgs;
     public Button nextBtn, closeBtn;
     public TextMeshProUGUI uiText;
@@ -28,14 +29,17 @@ public class LimboIntro : MonoBehaviour
             if (id == 11 && isInit)
                 Invoke(nameof(PlayScarySound), 1f);
             else
-                if(scarySound)scarySound.Stop();
+                if (scarySound) scarySound.Stop();
 
             fullText = introMsgs[id];
             StartCoroutine(ShowText());
         }
         else
         {
-            closeBtn.onClick.Invoke();
+            if (isLimboIntro)
+                MainMenuGameManager.Instance.BlackDoorOpen();
+            else
+                closeBtn.onClick.Invoke();
             id = 0;
         }
         nextBtn.interactable = false;

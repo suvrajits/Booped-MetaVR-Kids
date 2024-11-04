@@ -171,4 +171,11 @@ public class MainMenuGameManager : MonoBehaviour
         lockObj.SetActive(status);
         yellowDoorAnim.enabled = !status;
     }
+    [Header("========= Black Door =============")]
+    [SerializeField] GameObject blackDoorPivot;
+
+    public void BlackDoorOpen()
+    {
+        //iTween.RotateTo()
+    }
 }

@@ -10249,6 +10249,60 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 356334482}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &364674873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 364674874}
+  - component: {fileID: 364674875}
+  m_Layer: 0
+  m_Name: DoorPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &364674874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364674873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: -58, y: 109, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3661731418893674716}
+  m_Father: {fileID: 7621416914656654263}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!95 &364674875
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364674873}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9d6f6b2cf58099942833441ef1a84362, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &365782599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30681,8 +30735,8 @@ Transform:
   m_GameObject: {fileID: 1076730597}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: 825.5, y: -861.00006, z: -62.99997}
-  m_LocalScale: {x: 60, y: 100.00002, z: 100.00002}
+  m_LocalPosition: {x: -1218, y: -861.00006, z: -62.99997}
+  m_LocalScale: {x: -60, y: 100.00002, z: 100.00002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3879893139570447678}
@@ -32347,6 +32401,7 @@ MonoBehaviour:
   directionPopup: {fileID: 8118859380073473295}
   limboIntroObj: {fileID: 8118859379954882873}
   Text_Warning: {fileID: 1859198641}
+  blackDoorPivot: {fileID: 0}
 --- !u!4 &1177616127
 Transform:
   m_ObjectHideFlags: 0
@@ -32704,6 +32759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148f95f69a35c1f4aaa0630b87d84d4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLimboIntro: 0
   introMsgs:
   - Uh, ummm. Listen, there are a total of fifteen chapters, okay? Well, get in there
     and follow the directions, but you must find the first five chapters behind this
@@ -35773,6 +35829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148f95f69a35c1f4aaa0630b87d84d4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLimboIntro: 0
   introMsgs:
   - "Back again, huh? Well, well, you\u2019ve cleared the yellow door\u2019s games"
   - But what lies beyond the green door? Questions! And more games await...
@@ -38217,7 +38274,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -491}
+  m_AnchoredPosition: {x: -393.00003, y: -491}
   m_SizeDelta: {x: 202, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1470035926
@@ -56488,7 +56545,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 409, y: 161}
+  m_AnchoredPosition: {x: 15.9999695, y: 161}
   m_SizeDelta: {x: 110, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &1540504065683472542
@@ -57218,14 +57275,14 @@ RectTransform:
   m_GameObject: {fileID: 3426935728498148712}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: -2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3879893139570447678}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -29, y: -48}
+  m_AnchoredPosition: {x: -422, y: -48}
   m_SizeDelta: {x: 1151.6, y: 690.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &3356663070259910396
@@ -57322,12 +57379,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3143632867616546460}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.03925982, w: 0.9992291}
-  m_LocalPosition: {x: -46.40013, y: 11.500164, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.03925982, y: 0.9992291, z: -6.3589106e-17, w: -5.878116e-17}
+  m_LocalPosition: {x: -0.11599857, y: -0.9749983, z: 0}
+  m_LocalScale: {x: 0.009999999, y: 0.010000001, z: 0.009999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7621416914656654263}
+  m_Father: {fileID: 364674874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3667099663999892543
 GameObject:
@@ -58258,7 +58315,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 161}
+  m_AnchoredPosition: {x: -393.00003, y: 161}
   m_SizeDelta: {x: 1193.5657, y: 264.1304}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6481422114183563734
@@ -58819,7 +58876,7 @@ Transform:
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3661731418893674716}
+  - {fileID: 364674874}
   - {fileID: 2508281642348058902}
   m_Father: {fileID: 191541677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -59064,25 +59121,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148f95f69a35c1f4aaa0630b87d84d4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLimboIntro: 1
   introMsgs:
   - Hey, my name is Limbo.
-  - So, are you being nosy? Or, are you here to help me find that crazy relative
-    of mine?
-  - Okay, okay! Since you're not answering, I will admit I need your help, and I
-    need it now
-  - 'Do you see those doors behind me? '
-  - Well, you have to go through all of them, one at a time.
-  - Now here's the thing; do everything you're supposed to do once you go in there,
-    but if you mess up, you end up back here.
-  - And we don't want that to happen because that means you're wasting my precious...
-    time."
-  - And Limbo does not have the... time. Got it?
-  - Looky here, I need to find that knucklehead cousin of mine, and his name is Basil.
-  - So, since you're still here, I assume you're here to help, right?
-  - Right.
-  - So, I will decide, and I will pick the door. Come on, don't be shy.
-  - Hmm, maybe we should try the
-  - '"You know what? I never liked that color anyway.'
+  - Since you are standing there, let's take a look behind the black door.
   nextBtn: {fileID: 1470035926}
   closeBtn: {fileID: 1199501119647393814}
   uiText: {fileID: 1008640315635218675}

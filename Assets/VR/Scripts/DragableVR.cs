@@ -80,7 +80,7 @@ public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
                 if(StaticVariables.m_GameState==StaticVariables.e_GameState.GamePlay)
                 {
                     StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
-                    GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOnTheWall");
+                    GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOnTheWall");
 
                     gameTimer.StopTimer();
                     winPanel.SetActive(true);
