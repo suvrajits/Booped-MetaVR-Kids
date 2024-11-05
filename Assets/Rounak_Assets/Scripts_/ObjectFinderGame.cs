@@ -36,7 +36,7 @@ public class ObjectFinderGame : MonoBehaviour
 
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
 
         nextButton.onClick.AddListener(() =>
         {
@@ -63,7 +63,7 @@ public class ObjectFinderGame : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             winPanel.SetActive(true);
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HiddenObjecct");
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HiddenObjecct");
 
             TimerScript.instance.UpdateStars();
             timerScript.StopTimer();

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1514,6 +1514,12 @@ MonoBehaviour:
   - {fileID: 1815205862}
   - {fileID: 877384375}
   - {fileID: 1504201686}
+  - {fileID: 1102975340}
+  - {fileID: 1884443255}
+  - {fileID: 1844787329}
+  - {fileID: 1234938327}
+  - {fileID: 595710534}
+  - {fileID: 1969375715}
   winPanel: {fileID: 1685515188}
   nextButton: {fileID: 142335842}
   timerScript: {fileID: 1726831746}
@@ -5814,7 +5820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa447c41f8b51e849ae41db480c80bf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startTime: 45
+  startTime: 75
   losingPanel: {fileID: 2011250372}
   timerText: {fileID: 944615806}
   buttonsToDisable:
