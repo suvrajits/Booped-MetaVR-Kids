@@ -2,6 +2,9 @@ using com.GoliveGames.common;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System;
+using System.Collections;
+
 public class MainMenuGameManager : MonoBehaviour
 {
     public static MainMenuGameManager Instance;
@@ -172,10 +175,41 @@ public class MainMenuGameManager : MonoBehaviour
         yellowDoorAnim.enabled = !status;
     }
     [Header("========= Black Door =============")]
-    [SerializeField] GameObject blackDoorPivot;
-
-    public void BlackDoorOpen()
+    [SerializeField] Animator blackDoorAnim;
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip growling, doorOpen;
+    void PlayScarySound()
     {
-        //iTween.RotateTo()
+        Debug.Log("---- Scary Sound");
+        audioSource.clip = growling;
+        audioSource.Play();
+    }
+    Color color;
+    [SerializeField] LimboIntro limboIntro;
+    public IEnumerator OpenBlackDoor()
+    {
+        yield return new WaitForSeconds(0);
+        color = lockObj.GetComponent<Image>().color;
+        lockObj.GetComponent<Image>().color = new Color(color.r, color.g, color.b, 0);
+        blackDoorAnim.SetBool("DoorOpen", true);
+        blackDoorAnim.SetBool("DoorClose", false);
+        audioSource.clip = doorOpen;
+        audioSource.Play();
+        yield return new WaitForSeconds(1.5f);
+        PlayScarySound();
+        yield return new WaitForSeconds(2.5f);
+        CloseBlackDoor();
+        yield return new WaitForSeconds(1);
+        lockObj.GetComponent<Image>().color = color;
+        yield return new WaitForSeconds(1);
+        limboIntro.OnCloseCLick();
+    }
+
+    void CloseBlackDoor()
+    {
+        blackDoorAnim.SetBool("DoorOpen", false);
+        blackDoorAnim.SetBool("DoorClose", true);
+        audioSource.clip = doorOpen;
+        audioSource.Play();
     }
 }

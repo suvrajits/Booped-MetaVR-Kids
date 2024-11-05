@@ -10290,7 +10290,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 364674873}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 9d6f6b2cf58099942833441ef1a84362, type: 2}
   m_CullingMode: 0
@@ -30735,8 +30735,8 @@ Transform:
   m_GameObject: {fileID: 1076730597}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -1218, y: -861.00006, z: -62.99997}
-  m_LocalScale: {x: -60, y: 100.00002, z: 100.00002}
+  m_LocalPosition: {x: -1386, y: -861.0001, z: -62.99996}
+  m_LocalScale: {x: -60, y: 100.00004, z: 100.00004}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3879893139570447678}
@@ -32362,6 +32362,7 @@ GameObject:
   - component: {fileID: 1177616127}
   - component: {fileID: 1177616126}
   - component: {fileID: 1177616128}
+  - component: {fileID: 1177616129}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -32401,7 +32402,11 @@ MonoBehaviour:
   directionPopup: {fileID: 8118859380073473295}
   limboIntroObj: {fileID: 8118859379954882873}
   Text_Warning: {fileID: 1859198641}
-  blackDoorPivot: {fileID: 0}
+  blackDoorAnim: {fileID: 364674875}
+  audioSource: {fileID: 1177616129}
+  growling: {fileID: 8300000, guid: d06a0f4316e1f2445a05fed43d8e09aa, type: 3}
+  doorOpen: {fileID: 8300000, guid: 612de1c8187d6164bb51a1b8b6e9466b, type: 3}
+  limboIntro: {fileID: 8118859379954882874}
 --- !u!4 &1177616127
 Transform:
   m_ObjectHideFlags: 0
@@ -32430,6 +32435,102 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panelToOpen: {fileID: 1778111111}
+--- !u!82 &1177616129
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1177616125}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1178752159
 GameObject:
   m_ObjectHideFlags: 0
@@ -32761,6 +32862,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isLimboIntro: 0
   introMsgs:
+  - Um, never mind. I never liked that door anyway.
+  - Let's go to the next door.
   - Uh, ummm. Listen, there are a total of fifteen chapters, okay? Well, get in there
     and follow the directions, but you must find the first five chapters behind this
     yellow door because it is the clue to finding cousin Basil.
@@ -32776,8 +32879,7 @@ MonoBehaviour:
   uiText: {fileID: 761238140}
   fullText: This is the typewriter effect.
   delay: 0.02
-  isInit: 0
-  scarySound: {fileID: 0}
+  popup: {fileID: 0}
 --- !u!114 &1187591001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35841,8 +35943,7 @@ MonoBehaviour:
   uiText: {fileID: 1972054211}
   fullText: This is the typewriter effect.
   delay: 0.02
-  isInit: 0
-  scarySound: {fileID: 0}
+  popup: {fileID: 0}
 --- !u!114 &1363590279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38264,17 +38365,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1470035924}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.5, y: 2.5, z: 1}
+  m_LocalScale: {x: -1.2500001, y: 1.2500001, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1486438137}
-  m_Father: {fileID: 3879893139570447678}
+  m_Father: {fileID: 3297826515272729508}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -393.00003, y: -491}
+  m_AnchoredPosition: {x: -14.5, y: -221.49997}
   m_SizeDelta: {x: 202, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1470035926
@@ -57277,12 +57378,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6403405470799845993}
+  - {fileID: 1470035925}
   m_Father: {fileID: 3879893139570447678}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -422, y: -48}
+  m_AnchoredPosition: {x: -553, y: -48}
   m_SizeDelta: {x: 1151.6, y: 690.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &3356663070259910396
@@ -57537,9 +57640,7 @@ RectTransform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3297826515272729508}
-  - {fileID: 6403405470799845993}
   - {fileID: 1439650849187105999}
-  - {fileID: 1470035925}
   - {fileID: 1076730601}
   m_Father: {fileID: 1404127242}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -58306,16 +58407,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8835719817183857297}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3879893139570447678}
+  m_Father: {fileID: 3297826515272729508}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -393.00003, y: 161}
+  m_AnchoredPosition: {x: -14.5, y: 104.499985}
   m_SizeDelta: {x: 1193.5657, y: 264.1304}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6481422114183563734
@@ -59101,7 +59202,6 @@ GameObject:
   - component: {fileID: 4853928977820696833}
   - component: {fileID: 4715947277696810903}
   - component: {fileID: 8118859379954882874}
-  - component: {fileID: 8118859379954882875}
   m_Layer: 5
   m_Name: Popup_Limbo1
   m_TagString: Untagged
@@ -59130,104 +59230,7 @@ MonoBehaviour:
   uiText: {fileID: 1008640315635218675}
   fullText: This is the typewriter effect.
   delay: 0.02
-  isInit: 1
-  scarySound: {fileID: 8118859379954882875}
---- !u!82 &8118859379954882875
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8118859379954882873}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 42148e1513ca02a4dbfc4a352f813edb, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  popup: {fileID: 3426935728498148712}
 --- !u!1 &8118859380073473295
 GameObject:
   m_ObjectHideFlags: 0
