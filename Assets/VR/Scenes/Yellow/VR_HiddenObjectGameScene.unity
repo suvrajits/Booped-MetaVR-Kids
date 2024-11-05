@@ -2383,7 +2383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectFinderGame: {fileID: 371141516}
-  gameObjectToDisable: {fileID: 615445528}
+  gameObjectToDisable: {fileID: 175112141}
 --- !u!114 &595710537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3690,7 +3690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectFinderGame: {fileID: 371141516}
-  gameObjectToDisable: {fileID: 615445528}
+  gameObjectToDisable: {fileID: 124949119}
 --- !u!114 &1102975343
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4078,7 +4078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectFinderGame: {fileID: 371141516}
-  gameObjectToDisable: {fileID: 615445528}
+  gameObjectToDisable: {fileID: 1344018602}
 --- !u!114 &1234938330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5820,7 +5820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa447c41f8b51e849ae41db480c80bf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startTime: 75
+  startTime: 90
   losingPanel: {fileID: 2011250372}
   timerText: {fileID: 944615806}
   buttonsToDisable:
@@ -6636,7 +6636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectFinderGame: {fileID: 371141516}
-  gameObjectToDisable: {fileID: 615445528}
+  gameObjectToDisable: {fileID: 515871213}
 --- !u!114 &1844787332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6783,7 +6783,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectFinderGame: {fileID: 371141516}
-  gameObjectToDisable: {fileID: 615445528}
+  gameObjectToDisable: {fileID: 1914079847}
 --- !u!114 &1884443258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7209,7 +7209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectFinderGame: {fileID: 371141516}
-  gameObjectToDisable: {fileID: 615445528}
+  gameObjectToDisable: {fileID: 112024832}
 --- !u!114 &1969375718
 MonoBehaviour:
   m_ObjectHideFlags: 0
