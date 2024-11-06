@@ -2342,7 +2342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timerText: {fileID: 946372110}
-  countdownTime: 120
+  countdownTime: 480
   currentTime: 0
   GameOverPanel: {fileID: 131618316}
   pausePanel: {fileID: 474375267}
