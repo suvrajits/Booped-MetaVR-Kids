@@ -66,7 +66,16 @@ public class StateCapitalGameManager : MonoBehaviour
         {"Oregon", "Salem"},
         {"Indiana", "Indianapolis"},
         {"Tennessee", "Nashville"},
-        {"Nevada", "Las Vegas"}
+        {"Nevada", "Las Vegas"},
+        {"Wyoming","North Carolina"},
+        {"Texas","Montana"},
+        {"Kansas","Georgia"},
+        {"California","Colorado"},
+        {"Tennessee","Arizona"},
+        {"Wyoming","North Carolina"},
+        {"Wyoming","North Carolina"},
+        {"Wyoming","North Carolina"},
+        {"Wyoming","North Carolina"},
     };
 
     #endregion
