@@ -231,12 +231,13 @@ public class WordRandomizer : MonoBehaviour
 
     public void OnHintPressed()
     {
-        if (possibleWords.Count > 0)
-        {
-            hintText.text = possibleWords[Random.Range(0, possibleWords.Count)];
-            audioSource.Play();
-            Invoke(nameof(DisableHint), 2f);
-        }
+
+        //if (possibleWords.Count > 0)
+        //{
+        //    hintText.text = possibleWords[Random.Range(0, possibleWords.Count)];
+        //    audioSource.Play();
+        //    Invoke(nameof(DisableHint), 2f);
+        //}
     }
 
     void DisableHint()

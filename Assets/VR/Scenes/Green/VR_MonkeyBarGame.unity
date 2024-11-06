@@ -50588,8 +50588,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Each bar has a number hanging from it. You need to punch two numbers that
-    add up to 13. Jump from bar to bar and punch the numbers to solve the math problem!
+  m_text: Each bar has a number hanging from it. You need to click on all the pairs
+    of numbers that add up to 13.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,
@@ -50617,7 +50617,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 59.7
+  m_fontSize: 72
   m_fontSizeBase: 87.7
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -51176,8 +51176,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Start by looking at the higher numbers. You can only add two numbers, so
-    aim to find one large and one small number
+  m_text: Start by looking at the higher numbers. You can only add two numbers together,
+    so aim to find one large and one small number.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,

@@ -47245,7 +47245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &496158496946104120
 GameObject:
   m_ObjectHideFlags: 0
@@ -47863,8 +47863,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "You\u2019ll see words on the merry-go-round, but some of them are spelled
-    wrong! Drop the correct spelling on the ground and jump on it three times to
-    move to the next word."
+    wrong! Find the word spelled correctly and click on it"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08,
@@ -47892,7 +47891,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 58.95
+  m_fontSize: 67.6
   m_fontSizeBase: 87.7
   m_fontWeight: 400
   m_enableAutoSizing: 1
