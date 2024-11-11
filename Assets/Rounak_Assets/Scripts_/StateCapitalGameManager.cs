@@ -88,7 +88,7 @@ public class StateCapitalGameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
 
         nextButton.onClick.AddListener(() =>
         {
@@ -230,7 +230,7 @@ public class StateCapitalGameManager : MonoBehaviour
             QuestionButtons[CurrentButtonNumber].interactable = false;
             CheckStateCapital.interactable = false;
 
-            if (correctAnswersCount == 5)
+            if (correctAnswersCount == 20)
             {
                 allQuestionsCorrect = true;
             }
@@ -268,7 +268,7 @@ public class StateCapitalGameManager : MonoBehaviour
     {
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "StateCapitalGame");
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "StateCapitalGame");
 
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             if (victoryObject != null)

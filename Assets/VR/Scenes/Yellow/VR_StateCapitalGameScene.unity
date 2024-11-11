@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -6678,6 +6678,21 @@ MonoBehaviour:
   - {fileID: 1858219481}
   - {fileID: 1077013445}
   - {fileID: 235128472}
+  - {fileID: 2116172760}
+  - {fileID: 582204411}
+  - {fileID: 48231614}
+  - {fileID: 1314892132}
+  - {fileID: 2114214178}
+  - {fileID: 60062479}
+  - {fileID: 801927183}
+  - {fileID: 1766532120}
+  - {fileID: 1591861901}
+  - {fileID: 1239494083}
+  - {fileID: 766694520}
+  - {fileID: 1454721883}
+  - {fileID: 1274426615}
+  - {fileID: 267908537}
+  - {fileID: 1402302783}
   nextButton: {fileID: 1195208119}
   nextButton2: {fileID: 275851703}
 --- !u!4 &1712128955
