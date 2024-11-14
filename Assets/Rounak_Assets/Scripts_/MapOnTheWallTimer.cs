@@ -17,6 +17,7 @@ public class GameTimer : MonoBehaviour
     private bool isTimerRunning = false;
     private bool isGameEnded = false;
     public static GameTimer instance;
+    public AudioSource correctAnsAudio;
     private void Awake()
     {
         if (!instance)

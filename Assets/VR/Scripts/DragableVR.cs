@@ -66,12 +66,14 @@ public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
             rectTransform.position = targetObject.position;
             stateImage.color = orgColor;
             textObj.SetActive(false);
+            gameTimer.correctAnsAudio.Play();
         }
         else
         {
             rectTransform.localPosition = startPos; // Reset to start position
             textObj.SetActive(true);
             stateImage.color = new Color(orgColor.r, orgColor.g, orgColor.b, 0);
+            gameTimer.correctAnsAudio.Stop();
         }
 
         CheckForWinCondition();
