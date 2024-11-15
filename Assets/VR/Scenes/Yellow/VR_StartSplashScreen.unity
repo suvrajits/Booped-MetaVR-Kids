@@ -33183,11 +33183,11 @@ MonoBehaviour:
   - Uh, ummm. Listen, there are a total of fifteen chapters, okay? Well, get in there
     and follow the directions, but you must find the first five chapters behind this
     yellow door because it is the clue to finding cousin Basil.
-  - Do you see the green and red door? There are five chapters behind each door.
-    So, you must complete the tasks and retrieve the five chapters behind each door.
-    When you find the five chapters behind a door, come out and read them. No, not
-    to me, to yourself. Then we will go from there. Ummm, I will be waiting for you
-    when you come out of that yellow door.
+  - Do you see the Yellow, Green and Red door? There are five chapters behind each
+    door. So, you must complete the tasks and retrieve the five chapters behind each
+    door. When you find the five chapters behind a door, come out and read them.
+    No, not to me, to yourself. Then we will go from there. Ummm, I will be waiting
+    for you when you come out of that yellow door.
   - Now that we're standing here in this awkward silence, I think it's time for you
     to get going. I'll be waiting for you. Come now, scoot, scoot.
   nextBtn: {fileID: 928606291}
