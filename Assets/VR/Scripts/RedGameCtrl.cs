@@ -101,7 +101,7 @@ public class RedGameCtrl : MonoBehaviour
             Debug.Log("---- Questions Over");
             if (starCount == 2)
             {
-                headingText.text = "Blurb";
+                headingText.text = "";
                 textField.SetActive(false);
                 questionText.text = blurbMsg;
                 nextQuestionBtn.gameObject.SetActive(false);
