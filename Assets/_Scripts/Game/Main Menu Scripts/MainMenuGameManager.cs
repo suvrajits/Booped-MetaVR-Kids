@@ -122,6 +122,7 @@ public class MainMenuGameManager : MonoBehaviour
     }
     public void OnYellowDoorClick()
     {
+        PlayDoorOpenSound();
         GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Yellow");
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames);
     }
@@ -131,6 +132,7 @@ public class MainMenuGameManager : MonoBehaviour
         CancelInvoke(nameof(DisableWarn));
         if (StaticVariables.GreenDoorUnlocked == 1)
         {
+            PlayDoorOpenSound();
             GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Green");
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, StaticVariables.unlockedGreenDoorGames);
         }
@@ -148,6 +150,7 @@ public class MainMenuGameManager : MonoBehaviour
 
         if (StaticVariables.RedDoorUnlocked == 1)
         {
+            PlayDoorOpenSound();
             GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Red");
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 0);
         }
@@ -193,8 +196,7 @@ public class MainMenuGameManager : MonoBehaviour
         lockObj.GetComponent<Image>().color = new Color(color.r, color.g, color.b, 0);
         blackDoorAnim.SetBool("DoorOpen", true);
         blackDoorAnim.SetBool("DoorClose", false);
-        audioSource.clip = doorOpen;
-        audioSource.Play();
+        PlayDoorOpenSound();
         yield return new WaitForSeconds(1.5f);
         PlayScarySound();
         yield return new WaitForSeconds(2.5f);
@@ -204,7 +206,11 @@ public class MainMenuGameManager : MonoBehaviour
         yield return new WaitForSeconds(1);
         limboIntro.OnCloseCLick();
     }
-
+    public void PlayDoorOpenSound()
+    {
+        audioSource.clip = doorOpen;
+        audioSource.Play();
+    }
     void CloseBlackDoor()
     {
         blackDoorAnim.SetBool("DoorOpen", false);

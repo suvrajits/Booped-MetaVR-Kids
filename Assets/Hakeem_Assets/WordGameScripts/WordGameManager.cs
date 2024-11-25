@@ -206,7 +206,7 @@ public class WordGameManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "WordGame");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "WordGame");
 
         nextButton.onClick.AddListener(() => OnNexClick());
     }
