@@ -93,11 +93,16 @@ public class SpellGameManager : MonoBehaviour
             wordOptions[i].text = options[i];
             int index = i;  
             wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.RemoveAllListeners();
-            wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.AddListener(() => OnWordClick(wordOptions[index].text));
+            wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.AddListener(() =>
+            HandleWordClick(index));
         }
     }
-
-    void OnWordClick(string selectedWord)
+    [SerializeField] AudioSource correctAns;
+    void HandleWordClick(int index)
+    {
+        OnWordClick(wordOptions[index].text, wordOptions[index].gameObject);
+    }
+    void OnWordClick(string selectedWord,GameObject go)
     {
         if (selectedWord == currentCorrectWord)
         {
@@ -109,7 +114,8 @@ public class SpellGameManager : MonoBehaviour
             else
             {
                 messageText.text = "Correct!";
-                Invoke("SetWords", 2f); 
+                Invoke("SetWords", 0.5f);
+                correctAns.Play();
             }
         }
         else
@@ -122,6 +128,7 @@ public class SpellGameManager : MonoBehaviour
             else
             {
                 messageText.text = "Wrong! Attempts left: " + (3 - wrongAttempts);
+                iTween.ShakePosition(go.gameObject, iTween.Hash("x", 0.3f, "time", 0.2f));
             }
         }
     }

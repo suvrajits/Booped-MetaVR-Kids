@@ -1753,7 +1753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1307831625}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -2252,7 +2252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1126551310}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -2519,7 +2519,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 388246559}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -2832,7 +2832,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1583319097}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -3479,7 +3479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 448921200}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -4341,7 +4341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1000786457}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -5494,7 +5494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 822283978}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -6288,7 +6288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1255553559}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -6819,7 +6819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 458441632}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -7005,7 +7005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1657283302}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -7461,7 +7461,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1798740282}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -7647,7 +7647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1263942918}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -8201,7 +8201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 18536243}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -8514,7 +8514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 241369257}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -9573,7 +9573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 470217329}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -9759,7 +9759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 315474263}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -10200,7 +10200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 220611200}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -10513,7 +10513,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1235658033}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -11174,7 +11174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 882989476}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
@@ -11487,7 +11487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetObject: {fileID: 1386977401}
-  snappingDistance: 1
+  snappingDistance: 0.2
   winPanel: {fileID: 41664259}
   gameTimer: {fileID: 1128403760}
   stateImage: {fileID: 0}
