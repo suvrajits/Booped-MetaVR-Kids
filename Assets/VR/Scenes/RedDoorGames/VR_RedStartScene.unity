@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.0018581133, g: 0.0008816978, b: 0.0021840548, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -16668,12 +16668,12 @@ PrefabInstance:
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 3.95
+      value: 4.42
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 3.72
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}

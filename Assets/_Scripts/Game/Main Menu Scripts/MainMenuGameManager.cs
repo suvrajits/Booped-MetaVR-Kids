@@ -38,6 +38,11 @@ public class MainMenuGameManager : MonoBehaviour
         CheckandEnableScreen();
     }
 
+    void LoadSceneByPlayerProgress()
+    {
+
+    }
+
     void CheckandEnableScreen()
     {
         if (StaticVariables.isGameOver)
