@@ -1822,6 +1822,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 991739437728761235, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
+      propertyPath: pageHeight
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 991739437728761235, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: loadChunkSize
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 991739437728761235, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
       propertyPath: m_DoorFinishType
       value: 0
       objectReference: {fileID: 0}
@@ -1934,6 +1944,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Book
+      objectReference: {fileID: 0}
+    - target: {fileID: 7624435288986552445, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

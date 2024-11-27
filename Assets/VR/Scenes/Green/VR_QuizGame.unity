@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.20221049, g: 0.24410492, b: 0.24343929, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -37120,23 +37120,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questions:
-  - questionText: 4/2(8+2-5)-1
+  - questionText: 'Find the next term in the sequence. 4, 8, 12, '
+    correctAnswers:
+    - 16
+  - questionText: 'Solve the equation. x + 7 = 16 '
     correctAnswers:
     - 9
-  - questionText: 500*600/10
+  - questionText: 'Solve the equation. 3n = 24 '
     correctAnswers:
-    - 30000
-    - 30,000
-  - questionText: 'The triangle with two equal sides is caleed: Equilateral, Scalene,
-      or Isosceles'
+    - 8
+  - questionText: Covert the number to standard form. Sixteen and two-tenths
     correctAnswers:
-    - Isosceles
-  - questionText: if x/2=18  then find x
+    - 16.2
+  - questionText: Order the decimals from least to greatest. 4.21, 4.14, 4.9
     correctAnswers:
-    - 36
-  - questionText: -6-7+12 =?
+    - 4.14, 4.21, 4.9
+    - 4.14 4.21 4.9
+    - 4.14,4.21,4.9
+  - questionText: Find the value of the expression. |20|
     correctAnswers:
-    - -1
+    - 20
+  - questionText: Find the value of the expression.    |-5|
+    correctAnswers:
+    - 5
+  - questionText: 'Order the integers from least to greatest. 4, -17, 1, -1, 16 '
+    correctAnswers:
+    - -17, -1, 1, 4, 16
+    - -17,-1,1,4,16
+  - questionText: Simplify. -4 + 12
+    correctAnswers:
+    - 8
+  - questionText: 'Simplify. -5 x -3 '
+    correctAnswers:
+    - 15
+  - questionText: ' What is 25% of 100?'
+    correctAnswers:
+    - 25
+  - questionText: 'Convert the fraction to a percent. 2/5 '
+    correctAnswers:
+    - 40%
+    - 40
   questionText: {fileID: 475885115}
   incorrectMessageText: {fileID: 1401021250}
   correctMessageText: {fileID: 425883138}
