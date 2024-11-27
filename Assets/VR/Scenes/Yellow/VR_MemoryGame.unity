@@ -1935,6 +1935,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &743082145 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9185882504458467996, guid: 31eb423326737a9469248f3150ea68cc,
+    type: 3}
+  m_PrefabInstance: {fileID: 743082140}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &747594316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2036,7 +2048,7 @@ PrefabInstance:
     - target: {fileID: 7433939223324063859, guid: 39a129448d75af442872d31a5431b27b,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8619560286792140750, guid: 39a129448d75af442872d31a5431b27b,
         type: 3}
@@ -4446,6 +4458,7 @@ MonoBehaviour:
   - {fileID: 743082144}
   - {fileID: 743082143}
   - {fileID: 743082142}
+  scoreText: {fileID: 743082145}
 --- !u!1 &1917583495
 GameObject:
   m_ObjectHideFlags: 0
@@ -4582,6 +4595,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 1976479317}
   mobileControls: {fileID: 201458470}
+  canvas: {fileID: 0}
+  mobileCam: {fileID: 0}
 --- !u!4 &1947099695
 Transform:
   m_ObjectHideFlags: 0

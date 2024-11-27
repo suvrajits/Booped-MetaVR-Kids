@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+using TMPro;
 public class StarRating : MonoBehaviour
 {
     public static StarRating instance;
 
     public Image[] stars;
-
+    [SerializeField] TextMeshProUGUI scoreText;
     private void Awake()
     {
         if (!instance)
@@ -20,18 +20,24 @@ public class StarRating : MonoBehaviour
         if (timePercentage >= 50)
         {
             ShowStars(3);
+            scoreText.text = "Score : 30";
         }
         else if (timePercentage >= 30 && timePercentage < 50)
         {
             ShowStars(2);
+            scoreText.text = "Score : 20";
+
         }
         else if (timePercentage > 0 && timePercentage < 30)
         {
             ShowStars(1);
+            scoreText.text = "Score : 10";
+
         }
         else
         {
             ShowStars(0);
+            scoreText.text = "Score : 0";
         }
     }
 

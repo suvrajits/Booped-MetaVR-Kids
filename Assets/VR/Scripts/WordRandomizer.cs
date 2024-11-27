@@ -78,7 +78,8 @@ public class WordRandomizer : MonoBehaviour
         "Team",
         "Thee",
         "Them",
-        "Theme"
+        "Theme",
+        "Not"
     };
 
 

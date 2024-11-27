@@ -7361,6 +7361,7 @@ MonoBehaviour:
   - {fileID: 486683447}
   - {fileID: 391261497}
   - {fileID: 1354732248}
+  scoreText: {fileID: 884038071937361892}
 --- !u!1 &1849507126
 GameObject:
   m_ObjectHideFlags: 0
@@ -8461,6 +8462,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31eb423326737a9469248f3150ea68cc, type: 3}
+--- !u!114 &884038071937361892 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9185882504458467996, guid: 31eb423326737a9469248f3150ea68cc,
+    type: 3}
+  m_PrefabInstance: {fileID: 884038071937361891}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &943797866367582940
 RectTransform:
   m_ObjectHideFlags: 0

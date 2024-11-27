@@ -7514,7 +7514,7 @@ MonoBehaviour:
   blurbMsg: 'Life will bring you pain, hurt, and sadness. But it''s how and what
     you do about it to make yourself feel better. The meaning of this song, Finding
     Your Way Back Home is: Finding your way to peace and how you can turn it around
-    to feeling better.'
+    to feeling better. Be Kind!'
   questionText: {fileID: 1557475417}
   answerInput: {fileID: 1147718535}
   nextQuestionBtn: {fileID: 1875492946}

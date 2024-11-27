@@ -1619,6 +1619,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 83205329}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &83888259 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9185882504458467996, guid: 31eb423326737a9469248f3150ea68cc,
+    type: 3}
+  m_PrefabInstance: {fileID: 2120198608}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &85700174
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39027,7 +39039,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 737}
+  m_AnchoredPosition: {x: 0, y: 700}
   m_SizeDelta: {x: 500, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1654948019
@@ -47334,6 +47346,7 @@ MonoBehaviour:
   - {fileID: 2120198612}
   - {fileID: 2120198611}
   - {fileID: 2120198610}
+  scoreText: {fileID: 83888259}
 --- !u!1001 &2037459023
 PrefabInstance:
   m_ObjectHideFlags: 0
