@@ -16,7 +16,7 @@ public class StaticVariables
         GamePlay,LC,LF
     }
     public static e_GameState m_GameState;
-
+  
     public static int unlockedYellowDoorGames
     {
         get

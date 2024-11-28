@@ -16,7 +16,9 @@ public class MainMenuGameManager : MonoBehaviour
     [SerializeField] Button YellowDoorButton;
     [SerializeField] Button GreenDoorButton;
     [SerializeField] Animator yellowDoorAnim;
-    private void Awake()
+    [SerializeField] GameObject loadingObj;
+
+    private void Start()
     {
         #region Static instance declaration 
 
@@ -31,21 +33,66 @@ public class MainMenuGameManager : MonoBehaviour
 
         #endregion
         //if(!StaticVariables.canShowQuiz)
-        //StaticVariables.canShowQuizforGreen = true;
+        StaticVariables.GreenDoorUnlocked = 1;
+        StaticVariables.canShowQuizforGreen = true;
         //StaticVariables.canShowDoorLobby = true;
         //StaticVariables.canShowQuizforRed = true;
         //StaticVariables.isGameOver = true;
         CheckandEnableScreen();
     }
 
-    void LoadSceneByPlayerProgress()
-    {
-
-    }
-
     void CheckandEnableScreen()
     {
         if (StaticVariables.isGameOver)
+        {
+            doorLobby?.SetActive(true);
+            EnableDoorScreen();
+        }
+        else
+        {
+            if (StaticVariables.GreenDoorUnlocked == 1 && StaticVariables.canShowQuizforGreen)
+            {
+                doorLobby?.SetActive(true);
+                lockObj?.SetActive(false);
+                quizCanvasGreen.SetActive(true);
+                quizCanvasRed.SetActive(false);
+            }
+            if (StaticVariables.RedDoorUnlocked == 1 && StaticVariables.canShowQuizforRed)
+            {
+                quizCanvasGreen.SetActive(false);
+                limboIntro_GreenDoor.SetActive(false);
+                doorLobby?.SetActive(true);
+                lockObj?.SetActive(false);
+                quizCanvasRed.SetActive(true);
+            }
+
+            if (StaticVariables.GreenDoorUnlocked == 1 && !StaticVariables.canShowQuizforGreen)
+            {
+                // Direct Load Unlocked Green Door Game
+                // OnGreenDoorClick();
+                loadingObj.SetActive(true);
+                Debug.Log("---- Direct Load Green Game = " + StaticVariables.unlockedGreenDoorGames);
+                SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, StaticVariables.unlockedGreenDoorGames);
+            }
+            else if (StaticVariables.RedDoorUnlocked == 1 && !StaticVariables.canShowQuizforRed)
+            {
+                loadingObj.SetActive(true);
+                // Direct Load Unlocked Red Door Game
+                SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 0);
+            }
+            else
+            {
+                if (!StaticVariables.canShowQuizforGreen && !StaticVariables.canShowQuizforRed)
+                {
+                    loadingObj.SetActive(true);
+                    SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames);
+                }
+            }
+
+        }
+
+        #region Old_Code
+        /*if (StaticVariables.isGameOver)
         {
             doorLobby?.SetActive(true);
             EnableDoorScreen();
@@ -79,9 +126,10 @@ public class MainMenuGameManager : MonoBehaviour
             {
                 Invoke(nameof(EnableDirectionPopup), 1f);
             }
-        }
-
+        }*/
+        #endregion
     }
+
     void EnableDoorScreen()
     {
         for (int i = 0; i < allDoorObj.Length; i++)
