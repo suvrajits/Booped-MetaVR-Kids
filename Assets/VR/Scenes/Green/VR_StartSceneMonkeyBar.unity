@@ -33663,6 +33663,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4911171377647414985, guid: 6248bf299d73e464d8a1e3479a3a3239,
+        type: 3}
+      propertyPath: m_DoorFinishType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5110043441994989865, guid: 6248bf299d73e464d8a1e3479a3a3239,
         type: 3}
       propertyPath: m_Name
