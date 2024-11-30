@@ -48,6 +48,7 @@ public class HouseGameManager : MonoBehaviour
     {
         GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
         StaticVariables.isFirstTime = 1;
+        BGMCtrl.instance.Play_BGM(true);
         nextButton.onClick.AddListener(() =>
         {
             GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");

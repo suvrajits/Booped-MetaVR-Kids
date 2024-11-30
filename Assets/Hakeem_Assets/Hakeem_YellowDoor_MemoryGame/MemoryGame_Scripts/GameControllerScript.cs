@@ -58,6 +58,7 @@ public class GameControllerScript : MonoBehaviour
         winPanel.SetActive(false);
         StarRating.instance.UpdateStars(80,100);
         losePanel.SetActive(false);
+        BGMCtrl.instance.Play_BGM(true);
 
         int[] locations = { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7 };
         locations = Randomiser(locations);

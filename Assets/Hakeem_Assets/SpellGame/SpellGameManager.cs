@@ -37,6 +37,8 @@ public class SpellGameManager : MonoBehaviour
         StaticVariables.canStopTimer = true;
         restartButton.onClick.AddListener(StartGame); 
         StartGame();
+        BGMCtrl.instance.Play_BGM(true);
+
     }
     bool canTimerRun;
     void Update()

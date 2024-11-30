@@ -16,6 +16,8 @@ public class GameManagers : MonoBehaviour
     {
         totalPipes = pipes.Length;
         correctedPipes = 0;
+        BGMCtrl.instance.Play_BGM(true);
+
         //foreach (var pipe in pipes)
         //{
         //    pipe.CheckPlacement();

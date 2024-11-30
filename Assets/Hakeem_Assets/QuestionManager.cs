@@ -35,6 +35,8 @@ public class QuestionManager : MonoBehaviour
         }
 
         checkAnswerButton.onClick.AddListener(CheckAnswer);
+        BGMCtrl.instance.Play_BGM(true);
+
     }
 
     void DisplayQuestion()

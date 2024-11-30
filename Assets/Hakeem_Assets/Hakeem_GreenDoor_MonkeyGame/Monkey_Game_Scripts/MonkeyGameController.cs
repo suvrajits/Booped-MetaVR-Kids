@@ -33,6 +33,8 @@ public class MonkeyGameController : MonoBehaviour
         chancesLeftText.text = "Chances Left: 3";
         ShuffleNumbers();
         ResetGame();
+        BGMCtrl.instance.Play_BGM(true);
+
     }
 
     public void OnNumberClick(MonkeyNumberButton clickedButton)

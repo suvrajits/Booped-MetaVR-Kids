@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "BlockGame");
+        BGMCtrl.instance.Play_BGM(true);
 
         for (int i = 0; i < w; i++)
         {

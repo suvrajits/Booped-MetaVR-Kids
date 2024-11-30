@@ -15,6 +15,8 @@ public class ObjectFinderGame : MonoBehaviour
     private int foundObjectsCount = 0;
     void Start()
     {
+        BGMCtrl.instance.Play_BGM(true);
+
         Invoke(nameof(ActivateInitPopup), 5f);
         foreach (GameObject obj in hiddenObjects)
         {

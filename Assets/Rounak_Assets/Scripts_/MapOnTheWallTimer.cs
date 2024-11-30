@@ -26,6 +26,7 @@ public class GameTimer : MonoBehaviour
     void Start()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MapOnTheWall");
+        BGMCtrl.instance.Play_BGM(true);
 
         StaticVariables.canStopTimer = true;
         currentTime = startTime;
