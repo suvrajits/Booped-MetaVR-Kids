@@ -16,7 +16,17 @@ public class StaticVariables
         GamePlay,LC,LF
     }
     public static e_GameState m_GameState;
-  
+    public static int isFirstTime
+    {
+        get
+        {
+            return PlayerPrefs.GetInt("IsFirstTime", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetInt("IsFirstTime", value);
+        }
+    }
     public static int unlockedYellowDoorGames
     {
         get

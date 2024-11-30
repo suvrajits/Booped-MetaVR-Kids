@@ -33,8 +33,8 @@ public class MainMenuGameManager : MonoBehaviour
 
         #endregion
         //if(!StaticVariables.canShowQuiz)
-        StaticVariables.GreenDoorUnlocked = 1;
-        StaticVariables.canShowQuizforGreen = true;
+        //StaticVariables.GreenDoorUnlocked = 1;
+        //StaticVariables.canShowQuizforGreen = true;
         //StaticVariables.canShowDoorLobby = true;
         //StaticVariables.canShowQuizforRed = true;
         //StaticVariables.isGameOver = true;
@@ -69,7 +69,6 @@ public class MainMenuGameManager : MonoBehaviour
             if (StaticVariables.GreenDoorUnlocked == 1 && !StaticVariables.canShowQuizforGreen)
             {
                 // Direct Load Unlocked Green Door Game
-                // OnGreenDoorClick();
                 loadingObj.SetActive(true);
                 Debug.Log("---- Direct Load Green Game = " + StaticVariables.unlockedGreenDoorGames);
                 SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, StaticVariables.unlockedGreenDoorGames);
@@ -82,13 +81,25 @@ public class MainMenuGameManager : MonoBehaviour
             }
             else
             {
-                if (!StaticVariables.canShowQuizforGreen && !StaticVariables.canShowQuizforRed)
+                EnableDoorScreen();
+                if (StaticVariables.isFirstTime==0)
                 {
-                    loadingObj.SetActive(true);
-                    SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames);
+                    forestEnvi?.SetActive(!StaticVariables.canShowDoorLobby);
+                    lockObj?.SetActive(!StaticVariables.canShowDoorLobby);
+                    doorLobby?.SetActive(StaticVariables.canShowDoorLobby);
+                    limboIntro_GreenDoor.SetActive(StaticVariables.canShowDoorLobby);
+                }
+                else if(StaticVariables.isFirstTime == 1)
+                {
+                    if (!StaticVariables.canShowQuizforGreen && !StaticVariables.canShowQuizforRed)
+                    {
+                        loadingObj.SetActive(true);
+                        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(
+                            DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames
+                            );
+                    }
                 }
             }
-
         }
 
         #region Old_Code
