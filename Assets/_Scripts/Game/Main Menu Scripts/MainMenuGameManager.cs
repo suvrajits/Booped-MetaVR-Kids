@@ -17,7 +17,7 @@ public class MainMenuGameManager : MonoBehaviour
     [SerializeField] Button GreenDoorButton;
     [SerializeField] Animator yellowDoorAnim;
     [SerializeField] GameObject loadingObj;
-
+    
     private void Start()
     {
         #region Static instance declaration 
@@ -40,7 +40,7 @@ public class MainMenuGameManager : MonoBehaviour
         //StaticVariables.isGameOver = true;
         CheckandEnableScreen();
     }
-
+    
     void CheckandEnableScreen()
     {
         if (StaticVariables.isGameOver)
@@ -81,15 +81,16 @@ public class MainMenuGameManager : MonoBehaviour
             }
             else
             {
+                
                 EnableDoorScreen();
-                if (StaticVariables.isFirstTime==0)
+                if (StaticVariables.isFirstTime == 0) // for the first time
                 {
                     forestEnvi?.SetActive(!StaticVariables.canShowDoorLobby);
                     lockObj?.SetActive(!StaticVariables.canShowDoorLobby);
                     doorLobby?.SetActive(StaticVariables.canShowDoorLobby);
                     limboIntro_GreenDoor.SetActive(StaticVariables.canShowDoorLobby);
                 }
-                else if(StaticVariables.isFirstTime == 1)
+                else if (StaticVariables.isFirstTime == 1) /// It is Noot First Time
                 {
                     if (!StaticVariables.canShowQuizforGreen && !StaticVariables.canShowQuizforRed)
                     {
