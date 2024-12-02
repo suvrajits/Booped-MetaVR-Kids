@@ -2074,6 +2074,7 @@ MonoBehaviour:
   bookObj: {fileID: 957384652}
   bookPos: {fileID: 972243614}
   btnHome: {fileID: 1237399676}
+  m_FinishScene: 1
 --- !u!4 &1903295495
 Transform:
   m_ObjectHideFlags: 0

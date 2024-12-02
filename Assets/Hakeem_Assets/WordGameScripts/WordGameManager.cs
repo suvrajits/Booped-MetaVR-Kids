@@ -219,7 +219,7 @@ public class WordGameManager : MonoBehaviour
 
     public void OnTreasureClick()
     {
-        StaticVariables.canShowQuizforRed = true;
+        //StaticVariables.canShowQuizforRed = true;
         StaticVariables.unlockedGreenDoorGames = 4;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 4);
     }

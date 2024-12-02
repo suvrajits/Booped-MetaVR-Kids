@@ -8,7 +8,11 @@ public class FinishingSceneCtrl : MonoBehaviour
     [SerializeField] GameObject particleObj, btnBook, bookObj;
     [SerializeField] Transform bookPos;
     [SerializeField] Button btnHome;
-
+    public enum e_FinishScene
+    {
+        Yellow,Green,Red
+    }
+    [SerializeField] e_FinishScene m_FinishScene;
 
     private void Start()
     {
@@ -50,6 +54,8 @@ public class FinishingSceneCtrl : MonoBehaviour
 
     public void OnHomeClick()
     {
+        if(m_FinishScene==e_FinishScene.Green)
+            StaticVariables.canShowQuizforRed = true;
         StaticVariables.canShowDoorLobby = true;
         SceneManager.LoadSceneAsync("VR_StartSplashScreen");
         //SceneManager.LoadSceneAsync("VR_G_EntryGame");
