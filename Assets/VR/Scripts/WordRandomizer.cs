@@ -100,7 +100,7 @@ public class WordRandomizer : MonoBehaviour
         RandomizeLetters();
         clearButton.SetActive(false); // Hide clear button initially
         messageInfo.SetActive(false);
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
     }
 
     void RandomizeLetters()
