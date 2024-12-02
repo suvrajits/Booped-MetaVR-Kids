@@ -167,6 +167,7 @@ public class MainMenuGameManager : MonoBehaviour
         StaticVariables.canShowDoorLobby = false;
         PlayerPrefs.SetInt("audioStatus_" + 0, 0);
         PlayerPrefs.SetInt("audioStatus_" + 1, 0);
+        PlayerPrefs.DeleteAll();
         CheckandEnableScreen();
     }
 
