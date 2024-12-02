@@ -13,6 +13,7 @@ public class RedGameCtrl : MonoBehaviour
 
     private void Start()
     {
+        StaticVariables.canShowQuizforRed = false;
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Red", gameName: "RedGame");
         BGMCtrl.instance.Play_BGM(false);
         CheckBtnStatus();
