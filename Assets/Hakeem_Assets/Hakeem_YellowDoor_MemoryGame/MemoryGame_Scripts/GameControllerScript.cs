@@ -56,9 +56,8 @@ public class GameControllerScript : MonoBehaviour
         StaticVariables.canStopTimer = true;
         sendToFireButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
-        StarRating.instance.UpdateStars(80,100);
         losePanel.SetActive(false);
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
         int[] locations = { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7 };
         locations = Randomiser(locations);
@@ -152,7 +151,8 @@ public class GameControllerScript : MonoBehaviour
                     yield return new WaitForSeconds(1.5f);
                     StaticVariables.GreenDoorUnlocked = 1;
                     winPanel.SetActive(true);
-                    GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
+                    StarRating.instance.UpdateStars(80, 100);
+                    GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
                     nextButton.SetActive(true);
                 }
             }
@@ -220,7 +220,7 @@ public class GameControllerScript : MonoBehaviour
 
     public void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
 
         Button nextButtonComponent = nextButton.GetComponent<Button>();
         if (nextButtonComponent != null)
