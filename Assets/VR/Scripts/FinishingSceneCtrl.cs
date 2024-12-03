@@ -56,6 +56,9 @@ public class FinishingSceneCtrl : MonoBehaviour
     {
         if(m_FinishScene==e_FinishScene.Green)
             StaticVariables.canShowQuizforRed = true;
+        if (m_FinishScene == e_FinishScene.Red)
+            StaticVariables.isGameOver = true;
+
         StaticVariables.canShowDoorLobby = true;
         //StaticVariables.isGameOver = true;
         SceneManager.LoadSceneAsync("VR_StartSplashScreen");

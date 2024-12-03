@@ -157,11 +157,14 @@ public class MainMenuGameManager : MonoBehaviour
         {
             woodenDoorObj[i].SetActive(StaticVariables.isGameOver);
         }
+        if(StaticVariables.isGameOver)
+            StaticVariables.EnableBookBtn = 0;
     }
 
     public void InitScene()
     {
         StaticVariables.isGameOver = false;
+        StaticVariables.EnableBookBtn = 0;
         StaticVariables.canShowQuizforGreen = false;
         StaticVariables.canShowQuizforRed = false;
         StaticVariables.canShowDoorLobby = false;
