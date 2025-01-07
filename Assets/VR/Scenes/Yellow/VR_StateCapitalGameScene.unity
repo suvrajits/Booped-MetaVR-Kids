@@ -2346,6 +2346,7 @@ MonoBehaviour:
   currentTime: 0
   GameOverPanel: {fileID: 131618316}
   pausePanel: {fileID: 474375267}
+  retryButton: {fileID: 275851703}
 --- !u!4 &548048110
 Transform:
   m_ObjectHideFlags: 0
@@ -3340,7 +3341,7 @@ PrefabInstance:
     - target: {fileID: 4586322894827725962, guid: 838771700d2d691438557422f62e554f,
         type: 3}
       propertyPath: m_Name
-      value: Next
+      value: Retry
       objectReference: {fileID: 0}
     - target: {fileID: 6130354498001407109, guid: 838771700d2d691438557422f62e554f,
         type: 3}

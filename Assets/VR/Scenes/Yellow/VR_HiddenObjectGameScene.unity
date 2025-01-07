@@ -3285,6 +3285,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 838771700d2d691438557422f62e554f, type: 3}
+--- !u!114 &902143899 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 19328231606253398, guid: 838771700d2d691438557422f62e554f,
+    type: 3}
+  m_PrefabInstance: {fileID: 902143898}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &944615803
 GameObject:
   m_ObjectHideFlags: 0
@@ -5844,6 +5856,7 @@ MonoBehaviour:
   - {fileID: 211870098}
   - {fileID: 1504201689}
   activePanel: {fileID: 2033303548}
+  retryButton: {fileID: 902143899}
 --- !u!4 &1726831747
 Transform:
   m_ObjectHideFlags: 0

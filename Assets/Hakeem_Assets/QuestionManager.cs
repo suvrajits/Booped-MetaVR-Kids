@@ -136,7 +136,19 @@ public class QuestionManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
             checkAnswerButton.interactable = false;
+            CheckFail.CheckLF(OnRetryBtnListner);
         }
+    }
+    void OnRetryBtnListner()
+    {
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
+        Button restartButton = retryButton.GetComponent<Button>();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 3;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
+        });
     }
     public void OnNextClick()
     {

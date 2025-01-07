@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -12,7 +10,7 @@ public class GameTimer : MonoBehaviour
     public TextMeshProUGUI timerText;
     public GameObject losePanel;
     public GameObject activePanel;
-    public Button nextButton;
+    public Button nextButton, retryButton;
 
     private bool isTimerRunning = false;
     private bool isGameEnded = false;
@@ -46,6 +44,7 @@ public class GameTimer : MonoBehaviour
             nextButton.onClick.RemoveAllListeners();
             nextButton.onClick.AddListener(() =>
             {
+                GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
                 StaticVariables.unlockedYellowDoorGames = 4;
                 SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
             });
@@ -110,7 +109,18 @@ public class GameTimer : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             Debug.Log("Timer has ended!");
             losePanel.SetActive(true);
+            CheckFail.CheckLF(OnRetryBtnListner);
             isGameEnded = true;
         }
+    }
+    void OnRetryBtnListner()
+    {
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
+            StaticVariables.unlockedYellowDoorGames = 4;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+        });
     }
 }

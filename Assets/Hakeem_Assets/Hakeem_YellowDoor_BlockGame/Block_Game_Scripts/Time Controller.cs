@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using com.GoliveGames.common;
 
 public class TimerController : MonoBehaviour
 {
@@ -68,9 +69,24 @@ public class TimerController : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
+            CheckFail.CheckLF(OnRetryBtnListner);
         }
     }
-
+    void OnRetryBtnListner()
+    {
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            Time.timeScale = 1;
+#if UNITY_IOS
+        StaticVariables.unlockedYellowDoorGames = 10;
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+#else
+            StaticVariables.unlockedYellowDoorGames = 3;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+#endif
+        });
+    }
     public void ResetTimer()
     {
         currentTime = totalTime;

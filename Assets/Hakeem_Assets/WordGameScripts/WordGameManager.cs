@@ -69,8 +69,14 @@ public class WordGameManager : MonoBehaviour
             else
             {
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+                CheckFail.CheckLF(OnRetryBtnListner);
             }
         }
+    }
+    [SerializeField] Button restartButton;
+    void OnRetryBtnListner()
+    {
+        OnNexClick();
     }
     public void AddLetter(char letter)
     {

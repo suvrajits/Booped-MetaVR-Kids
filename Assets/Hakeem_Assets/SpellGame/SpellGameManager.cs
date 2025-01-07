@@ -155,7 +155,18 @@ public class SpellGameManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             canTimerRun = false;
             losePanel.SetActive(true);
+            CheckFail.CheckLF(OnRetryBtnListner);
         }
+    }
+    void OnRetryBtnListner()
+    {
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 2;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
+        });
     }
     private void OnEnable()
     {

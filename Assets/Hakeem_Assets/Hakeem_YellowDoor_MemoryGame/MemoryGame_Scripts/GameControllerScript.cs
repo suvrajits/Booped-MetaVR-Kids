@@ -181,10 +181,21 @@ public class GameControllerScript : MonoBehaviour
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
                 losePanel.SetActive(true);
                 restartButton.SetActive(true);
+                CheckFail.CheckLF(OnRetryBtnListner);
             }
         }
     }
-
+    void OnRetryBtnListner()
+    {
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+        Button retryButton = restartButton.GetComponent<Button>();
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 9;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9);
+        });
+    }
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);

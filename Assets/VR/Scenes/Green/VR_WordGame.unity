@@ -35761,6 +35761,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 838771700d2d691438557422f62e554f, type: 3}
+--- !u!114 &1455183572 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 19328231606253398, guid: 838771700d2d691438557422f62e554f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1455183571}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1455996179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46589,6 +46601,7 @@ MonoBehaviour:
   maxWrongLetterClicks: 3
   confirmationPanel: {fileID: 794303765}
   countdownTimer: {fileID: 1936613585}
+  restartButton: {fileID: 1455183572}
   tickMark: {fileID: 696777374}
   audioSource: {fileID: 696777378}
   treasureBox: {fileID: 1642208502}

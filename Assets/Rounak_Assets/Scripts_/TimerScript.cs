@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using com.GoliveGames.common;
 
 public class TimerScript : MonoBehaviour
 {
@@ -88,6 +89,18 @@ public class TimerScript : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losingPanel.SetActive(true);
+            CheckFail.CheckLF(OnRetryBtnListner);
         }
+    }
+    [SerializeField] Button retryButton;
+    void OnRetryBtnListner()
+    {
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
+            StaticVariables.unlockedYellowDoorGames = 5;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5);
+        });
     }
 }

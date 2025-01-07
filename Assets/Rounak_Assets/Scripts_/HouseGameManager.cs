@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class HouseGameManager : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class HouseGameManager : MonoBehaviour
     public GameObject IncorrectPanel;
     public string expectedText;
     public float delay = 2.0f;
-    public Button nextButton;
+    public Button nextButton,retryButton;
     public GameObject[] MailBoxPanels;
     private int levelNum = 0;
     public void CheckTextAndDisplayResult()
@@ -26,6 +27,7 @@ public class HouseGameManager : MonoBehaviour
             }
             else
             {
+                CheckFail.CheckLF(OnRetryBtnListner);
                 myText.text = "Incorrect!";
                 if (IncorrectPanel != null)
                 {
@@ -44,17 +46,32 @@ public class HouseGameManager : MonoBehaviour
         }
     }
 
+    void OnRetryBtnListner()
+    {
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
+            StaticVariables.unlockedYellowDoorGames = 1;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1);
+        });
+    }
+
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
         StaticVariables.isFirstTime = 1;
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
         nextButton.onClick.AddListener(() =>
         {
             GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
 
             StaticVariables.unlockedYellowDoorGames = 1;
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1);
+        });
+        retryButton.onClick.AddListener(() =>
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         });
     }
 

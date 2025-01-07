@@ -109,12 +109,22 @@ public class MonkeyGameController : MonoBehaviour
                     losePanel.SetActive(true);
                     restartButton.gameObject.SetActive(true);
                     ShuffleNumbers();
+                    CheckFail.CheckLF(OnRetryBtnListner);
                 }
             }
         }
         ResetSelection();
     }
-
+    void OnRetryBtnListner()
+    {
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MonkeyBarGame");
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 1;
+            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
+        });
+    }
     private void ResetSelection()
     {
         firstSelected = null;

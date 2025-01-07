@@ -14973,6 +14973,7 @@ MonoBehaviour:
   expectedText: (4689-986) Is this the correct house?
   delay: 2
   nextButton: {fileID: 95845702}
+  retryButton: {fileID: 19328231877088704}
   MailBoxPanels:
   - {fileID: 31432359}
   - {fileID: 467104647}

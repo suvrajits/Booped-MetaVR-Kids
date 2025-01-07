@@ -4944,6 +4944,7 @@ MonoBehaviour:
   losePanel: {fileID: 1659685300}
   activePanel: {fileID: 344731990}
   nextButton: {fileID: 1903704150}
+  retryButton: {fileID: 1734025972}
   correctAnsAudio: {fileID: 1128403762}
 --- !u!114 &1128403761
 MonoBehaviour:
@@ -9446,6 +9447,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 838771700d2d691438557422f62e554f, type: 3}
+--- !u!114 &1734025972 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 19328231606253398, guid: 838771700d2d691438557422f62e554f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1734025971}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1769561344
 GameObject:
   m_ObjectHideFlags: 0

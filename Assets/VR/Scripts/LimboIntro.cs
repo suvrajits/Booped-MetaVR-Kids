@@ -26,7 +26,9 @@ public class LimboIntro : MonoBehaviour
         {
             id++;
             fullText = introMsgs[id];
-            StartCoroutine(ShowText());
+            uiText.text = fullText;
+            nextBtn.interactable = true;
+            //StartCoroutine(ShowText());
         }
         else
         {
@@ -41,7 +43,7 @@ public class LimboIntro : MonoBehaviour
                 closeBtn.onClick.Invoke();
             id = 0;
         }
-        nextBtn.interactable = false;
+        //nextBtn.interactable = false;
     }
 
     public void OnCloseCLick()
