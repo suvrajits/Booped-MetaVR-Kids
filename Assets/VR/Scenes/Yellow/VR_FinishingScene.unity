@@ -1508,6 +1508,7 @@ MonoBehaviour:
   bookObj: {fileID: 957384652}
   bookPos: {fileID: 972243614}
   btnHome: {fileID: 1237399676}
+  m_FinishScene: 0
 --- !u!4 &1903295495
 Transform:
   m_ObjectHideFlags: 0
@@ -1820,10 +1821,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1591190873}
     m_Modifications:
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
       propertyPath: m_DoorFinishType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[0]
+      value: 
+      objectReference: {fileID: 4900000, guid: 2687f0698eabbab4b85dfd4084688858, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[1]
+      value: 
+      objectReference: {fileID: 4900000, guid: 06b8205c64c0d2b4e9abe7dfc9db6717, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[2]
+      value: 
+      objectReference: {fileID: 4900000, guid: a7f3c7dba60e0ac4ca4dfc5157052bbf, type: 3}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4407704354961943320, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
