@@ -2389,13 +2389,18 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
       propertyPath: m_Maskable
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
       propertyPath: m_isRichText
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
@@ -2432,6 +2437,46 @@ PrefabInstance:
       propertyPath: m_DoorFinishType
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[3]
+      value: 
+      objectReference: {fileID: 4900000, guid: a7f3c7dba60e0ac4ca4dfc5157052bbf, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[4]
+      value: 
+      objectReference: {fileID: 4900000, guid: a7f3c7dba60e0ac4ca4dfc5157052bbf, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[5]
+      value: 
+      objectReference: {fileID: 4900000, guid: 732e0a08ee17c874aa02da968003db34, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[6]
+      value: 
+      objectReference: {fileID: 4900000, guid: 182be8cc77c991148bffb1bec1ca71d4, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[7]
+      value: 
+      objectReference: {fileID: 4900000, guid: 230518c1bea731948a29ce33c66912b5, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[8]
+      value: 
+      objectReference: {fileID: 4900000, guid: 1117616ff332b344184c967ae6fcd015, type: 3}
+    - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: textFiles.Array.data[9]
+      value: 
+      objectReference: {fileID: 4900000, guid: 565064ca093151d45ae7075e9035318d, type: 3}
     - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
       propertyPath: m_Maskable
@@ -2440,7 +2485,7 @@ PrefabInstance:
     - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
       propertyPath: m_isRichText
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
@@ -2570,6 +2615,11 @@ PrefabInstance:
     - target: {fileID: 4407704354961943320, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4528793007801486519, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5637425019703172795, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
