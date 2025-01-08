@@ -2387,10 +2387,90 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1591190873}
     m_Modifications:
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_Maskable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_isRichText
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_overflowMode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_enableKerning
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_parseCtrlCharacters
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347454267632488544, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_useMaxVisibleDescender
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3288069332356949288, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
       propertyPath: m_DoorFinishType
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_Maskable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_isRichText
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_overflowMode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_enableKerning
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_parseCtrlCharacters
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298613600214912505, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
+        type: 3}
+      propertyPath: m_useMaxVisibleDescender
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4407704354961943320, guid: ea0fcd539c2d63d488ed2d1d0e7f8360,
         type: 3}
