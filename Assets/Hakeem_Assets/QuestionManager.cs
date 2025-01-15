@@ -35,7 +35,7 @@ public class QuestionManager : MonoBehaviour
         }
 
         checkAnswerButton.onClick.AddListener(CheckAnswer);
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
     }
 
@@ -83,6 +83,7 @@ public class QuestionManager : MonoBehaviour
     IEnumerator HandleCorrectAnswer()
     {
         correctMessageText.text = "Correct!"; // Show correct message
+        //UpdateScore();
         yield return new WaitForSeconds(2f); // Wait for 2 seconds
 
         currentQuestionIndex++;
@@ -98,7 +99,14 @@ public class QuestionManager : MonoBehaviour
             //GameOver(true);
         }
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
     [SerializeField] GameObject quizPanel, gameOverPanel, retryButton, quizMainCanvas;
     [SerializeField] TextMeshProUGUI textWinInfo;
 

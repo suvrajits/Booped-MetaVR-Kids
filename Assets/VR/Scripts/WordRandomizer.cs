@@ -79,7 +79,25 @@ public class WordRandomizer : MonoBehaviour
         "Thee",
         "Them",
         "Theme",
-        "Not"
+        "Not",
+        "Raw",
+        "Wards",
+        "Ads",
+        "Rad",
+        "Sad",
+        "Saw",
+        "Wad",
+        "War",
+        "Was",
+        "Draw",
+        "Rads",
+        "Wads",
+        "Ward",
+        "Wars",
+        "Award",
+        "Draws",
+        "Sward",
+        "Awards"
     };
 
 

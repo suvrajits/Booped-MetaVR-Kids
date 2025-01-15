@@ -58,8 +58,8 @@ public class QuizManager : MonoBehaviour
         correctAnsCount++;
         askedQuestions.Add(currentQuestionIndex); 
         selectedOption.GetComponent<Image>().sprite = correctAnswerSprite; 
-        correctPanel.SetActive(true); 
-
+        correctPanel.SetActive(true);
+        UpdateScore();
         yield return new WaitForSeconds(panelDisplayTime); 
 
         correctPanel.SetActive(false); 
@@ -73,7 +73,14 @@ public class QuizManager : MonoBehaviour
             GameOver(isWin);
         }
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
     private IEnumerator HandleWrongAnswer(GameObject selectedOption)
     {
         Debug.Log("Wrong function called");
