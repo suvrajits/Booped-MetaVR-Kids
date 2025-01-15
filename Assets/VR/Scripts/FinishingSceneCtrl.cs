@@ -57,12 +57,13 @@ public class FinishingSceneCtrl : MonoBehaviour
         if(m_FinishScene==e_FinishScene.Green)
             StaticVariables.canShowQuizforRed = true;
         if (m_FinishScene == e_FinishScene.Red)
+        {
             StaticVariables.isGameOver = true;
+            PlayerProgressionHelper.instance.UpdateProgression(2, 2);
+        }
 
         StaticVariables.canShowDoorLobby = true;
-        //StaticVariables.isGameOver = true;
         SceneManager.LoadSceneAsync("VR_StartSplashScreen");
-        //SceneManager.LoadSceneAsync("VR_G_EntryGame");
         btnHome.enabled = false;
     }
 }

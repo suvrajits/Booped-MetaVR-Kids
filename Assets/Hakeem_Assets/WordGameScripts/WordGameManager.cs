@@ -65,6 +65,7 @@ public class WordGameManager : MonoBehaviour
 
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                 StaticVariables.RedDoorUnlocked = 1;
+                PlayerProgressionHelper.instance.UpdateProgression(2, 0);
             }
             else
             {
@@ -227,6 +228,8 @@ public class WordGameManager : MonoBehaviour
     {
         //StaticVariables.canShowQuizforRed = true;
         StaticVariables.unlockedGreenDoorGames = 4;
+        PlayerProgressionHelper.instance.UpdateProgression(1, 4);
+
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 4);
     }
 }

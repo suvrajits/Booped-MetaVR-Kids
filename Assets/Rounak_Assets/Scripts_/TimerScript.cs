@@ -100,6 +100,8 @@ public class TimerScript : MonoBehaviour
         {
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
             StaticVariables.unlockedYellowDoorGames = 5;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 5);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5);
         });
     }

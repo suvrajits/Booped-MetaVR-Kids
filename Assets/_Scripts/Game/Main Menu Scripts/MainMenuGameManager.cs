@@ -17,7 +17,8 @@ public class MainMenuGameManager : MonoBehaviour
     [SerializeField] Button GreenDoorButton;
     [SerializeField] Animator yellowDoorAnim;
     [SerializeField] GameObject loadingObj;
-    
+    [SerializeField] GameObject loginPage, gameEnterPage;
+    [SerializeField] GoogleAuthManager authManager;
     private void Start()
     {
         #region Static instance declaration 
@@ -32,17 +33,99 @@ public class MainMenuGameManager : MonoBehaviour
         }
 
         #endregion
-        //if(!StaticVariables.canShowQuiz)
-        //StaticVariables.isFirstTime = 1;
-        //StaticVariables.RedDoorUnlocked = 1;
-        //StaticVariables.canShowQuizforRed = true;
-        //StaticVariables.unlockedGreenDoorGames = 4;
-        //StaticVariables.canShowQuizforGreen = true;
-        //StaticVariables.canShowDoorLobby = true;
-        //StaticVariables.isGameOver = true;
-        CheckandEnableScreen();
+
+        //CheckandEnableScreen();
+        //CheckGameProgress();
+        if (authManager.GoogleAuth.SavedAuth == null)
+            EnableLoginPage();
     }
-    
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.L))
+            PlayerProgressionHelper.instance.UpdateProgression(2, 2);
+    }
+
+    public void EnableLoginPage()
+    {
+        if (isGameOver)
+            return;
+        Debug.Log("---- EnableLoginPage");
+        //forestEnvi.SetActive(true);
+        loginPage.SetActive(true);
+        gameEnterPage.SetActive(false);
+    }
+    bool isGameOver;
+    void CheckGameProgress()
+    {
+        ServerPlayerProgress playerProgress = apiResponse.player_progress;
+        int door_id = int.Parse(playerProgress.door_id);
+        int game_id = int.Parse(playerProgress.game_id);
+        isGameOver = door_id == 2 && game_id == 2;
+        if (authManager.GoogleAuth.SavedAuth == null)
+        {
+            EnableLoginPage();
+        }
+        else
+        {
+            EnableDoorScreen();
+            loginPage.SetActive(false);
+            gameEnterPage.SetActive(true);
+
+            if (isGameOver) // Full GameOver
+            {
+                doorLobby?.SetActive(true);
+            }
+            else
+            {
+                bool status = (door_id == 1 && game_id == 0) || (door_id == 2 && game_id == 0);
+                forestEnvi?.SetActive(!status);
+                Debug.Log("---- forest Envi = " + !status);
+                lockObj?.SetActive(!status);
+                doorLobby?.SetActive(status);
+                if (!StaticVariables.canShowQuizforRed)
+                    limboIntro_GreenDoor.SetActive(status);
+
+                if (door_id == 1 && game_id == 0) // Green Door unlock Showing Quiz
+                {
+                    if(StaticVariables.canShowQuizforGreen)
+                        quizCanvasGreen.SetActive(true);
+
+                    doorLobby?.SetActive(true);
+                    lockObj?.SetActive(false);
+                    quizCanvasRed.SetActive(false);
+                }
+                else if (door_id == 2 && game_id == 0) // Red Door unlock Showing Quiz
+                {
+                    //if(StaticVariables.canShowQuizforRed)
+                    {
+                        quizCanvasGreen.SetActive(false);
+                        limboIntro_GreenDoor.SetActive(false);
+                        doorLobby?.SetActive(true);
+                        lockObj?.SetActive(false);
+                        quizCanvasRed.SetActive(true);
+                    }
+                    //else
+                    //{
+                    //    forestEnvi.SetActive(false);
+                    //    loadingObj.SetActive(true);
+                    //    LoadGameBasedOnServerResponse();
+                    //}
+                }
+                else
+                {
+                    bool isInit = door_id == 0 && game_id == 0;
+                    if (!isInit)
+                    {
+                        forestEnvi.SetActive(false);
+                        loadingObj.SetActive(true);
+                        LoadGameBasedOnServerResponse();
+                    }
+                }
+            }
+        }
+    }
+
     void CheckandEnableScreen()
     {
         EnableDoorScreen();
@@ -89,19 +172,32 @@ public class MainMenuGameManager : MonoBehaviour
                     //EnableDoorScreen();
                     if (StaticVariables.isFirstTime == 0) // for the first time
                     {
+                        if (authManager.GoogleAuth.SavedAuth == null)
+                        {
+                            loginPage.SetActive(true);
+                            gameEnterPage.SetActive(false);
+                        }
+                        else
+                        {
+                            loginPage.SetActive(false);
+                            gameEnterPage.SetActive(true);
+                        }
+
                         forestEnvi?.SetActive(!StaticVariables.canShowDoorLobby);
                         lockObj?.SetActive(!StaticVariables.canShowDoorLobby);
                         doorLobby?.SetActive(StaticVariables.canShowDoorLobby);
                         limboIntro_GreenDoor.SetActive(StaticVariables.canShowDoorLobby);
                     }
-                    else if (StaticVariables.isFirstTime == 1) /// It is Noot First Time
+                    else if (StaticVariables.isFirstTime == 1) /// It is Not First Time
                     {
                         if (!StaticVariables.canShowQuizforGreen && !StaticVariables.canShowQuizforRed)
                         {
                             loadingObj.SetActive(true);
-                            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(
-                                DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames
-                                );
+                            LoadGameBasedOnServerResponse();
+                            //SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(
+                            //    DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames
+                            //    );
+
                         }
                     }
                 }
@@ -146,18 +242,50 @@ public class MainMenuGameManager : MonoBehaviour
         }*/
         #endregion
     }
+    ApiResponse apiResponse;
+    public void UpdateAPIResponse(ApiResponse apiResponse)
+    {
+        this.apiResponse = apiResponse;
+
+        Debug.Log("#### Got Response from Server = " + apiResponse.player_progress.door_id +
+            " && " + apiResponse.player_progress.game_id);
+
+        CheckGameProgress();
+
+    }
+    private DoorColor GetDoorColor(string doorId)
+    {
+        return doorId switch
+        {
+            "0" => DoorColor.Yellow,
+            "1" => DoorColor.Green,
+            "2" => DoorColor.Red,
+            "3" => DoorColor.Black,
+            _ => throw new ArgumentException($"Invalid door_id: {doorId}")
+        };
+    }
+    public void LoadGameBasedOnServerResponse()
+    {
+        ServerPlayerProgress progress = this.apiResponse.player_progress;
+        Debug.Log("---- ServerPlayerProgress DoorID = " + progress.door_id + " && GameID = " + progress.game_id);
+        DoorColor doorColor = GetDoorColor(progress.door_id);
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(
+           doorColor, 0, int.Parse(progress.game_id)
+           );
+
+    }
 
     void EnableDoorScreen()
     {
         for (int i = 0; i < allDoorObj.Length; i++)
         {
-            allDoorObj[i].SetActive(!StaticVariables.isGameOver);
+            allDoorObj[i].SetActive(!isGameOver);
         }
         for (int i = 0; i < woodenDoorObj.Length; i++)
         {
-            woodenDoorObj[i].SetActive(StaticVariables.isGameOver);
+            woodenDoorObj[i].SetActive(isGameOver);
         }
-        if(StaticVariables.isGameOver)
+        if (isGameOver)
             StaticVariables.EnableBookBtn = 0;
     }
 
@@ -171,7 +299,8 @@ public class MainMenuGameManager : MonoBehaviour
         PlayerPrefs.SetInt("audioStatus_" + 0, 0);
         PlayerPrefs.SetInt("audioStatus_" + 1, 0);
         PlayerPrefs.DeleteAll();
-        CheckandEnableScreen();
+        //CheckandEnableScreen();
+        CheckGameProgress();
     }
 
     [SerializeField] GameObject directionPopup;

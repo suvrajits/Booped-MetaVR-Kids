@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/SimpleSignIn/Google/Example.unity
+    guid: ec8d31ae88495cc418fc0fa28b40d898
+  - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_StartSplashScreen.unity
     guid: 3d25449bbd9131246a7d43f56d076525
   - enabled: 1
@@ -14,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_StartSceneBlock.unity
     guid: 7d3ef011bf5ebc441b2cbcd4adc217c1
+  - enabled: 1
+    path: Assets/VR/Scenes/Yellow/VR_BlockGame.unity
+    guid: 7f14eec289147ba47aecde0e041cf645
   - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_MapOnTheWall.unity
     guid: 3c7f622b8105ca8448cb08828fa4af8f
@@ -42,8 +48,17 @@ EditorBuildSettings:
     path: Assets/VR/Scenes/Green/VR_StartSceneMonkeyBar.unity
     guid: 30a167baf595d0e4b937eeb55bcf3064
   - enabled: 1
+    path: Assets/VR/Scenes/Green/VR_MonkeyBarGame.unity
+    guid: 8e36f0a3312d0474eb888da6d5b3f9cf
+  - enabled: 1
     path: Assets/VR/Scenes/Green/VR_StartSceneMerryGoRound.unity
     guid: 143200d3962d7634b909e61f705a4730
+  - enabled: 1
+    path: Assets/VR/Scenes/Green/VR_MerryGoRoundGame.unity
+    guid: ce2686c5a46c5c6498966356303980b4
+  - enabled: 1
+    path: Assets/VR/Scenes/Green/VR_WordGame.unity
+    guid: e36f6cdfe142c7c49b8d189799055b56
   - enabled: 1
     path: Assets/VR/Scenes/Green/VR_QuizGame.unity
     guid: 7a55f9e2c80db9f488bac89d037406eb

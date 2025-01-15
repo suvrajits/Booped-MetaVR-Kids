@@ -53,6 +53,7 @@ public class HouseGameManager : MonoBehaviour
         {
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
             StaticVariables.unlockedYellowDoorGames = 1;
+            PlayerProgressionHelper.instance.UpdateProgression(0,1);
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1);
         });
     }
@@ -67,6 +68,8 @@ public class HouseGameManager : MonoBehaviour
             GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
 
             StaticVariables.unlockedYellowDoorGames = 1;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 1);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 1);
         });
         retryButton.onClick.AddListener(() =>

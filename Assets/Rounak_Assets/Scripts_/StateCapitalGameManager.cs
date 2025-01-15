@@ -93,12 +93,16 @@ public class StateCapitalGameManager : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
         }
         );
         nextButton2.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
         }
         );

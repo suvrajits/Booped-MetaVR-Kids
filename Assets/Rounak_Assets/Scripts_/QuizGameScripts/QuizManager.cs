@@ -153,9 +153,14 @@ public class QuizManager : MonoBehaviour
         if (isWin)
         {
             if(isGreenDoorQuiz)
+            {
                 textWinInfo.text = "Well, look at that! You got them all right. The Green door will open automatically";
+            }
             else
+            {
                 textWinInfo.text = "Well, look at that! You got them all right. The Red door will open automatically";
+                StaticVariables.canShowQuizforRed = false;
+            }
         }
         else
             textWinInfo.text = "Seems like you got some answers wrong... try again!";

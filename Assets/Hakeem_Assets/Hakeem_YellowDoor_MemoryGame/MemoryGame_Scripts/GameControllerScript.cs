@@ -150,6 +150,7 @@ public class GameControllerScript : MonoBehaviour
                     MoveMatchedImagesToFire();
                     yield return new WaitForSeconds(1.5f);
                     StaticVariables.GreenDoorUnlocked = 1;
+                    PlayerProgressionHelper.instance.UpdateProgression(1, 0);
                     winPanel.SetActive(true);
                     StarRating.instance.UpdateStars(80, 100);
                     GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
@@ -193,6 +194,8 @@ public class GameControllerScript : MonoBehaviour
         retryButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 9;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 9);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9);
         });
     }
@@ -240,6 +243,7 @@ public class GameControllerScript : MonoBehaviour
             nextButtonComponent.onClick.AddListener(() =>
             {
                 StaticVariables.unlockedYellowDoorGames = 9;
+                PlayerProgressionHelper.instance.UpdateProgression(0, 9);
                 SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9);
             }
             );;

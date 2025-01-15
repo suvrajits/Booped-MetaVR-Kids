@@ -21,6 +21,8 @@ public class MapOnTheWallGameManager : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 4;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 4);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
         }
         );

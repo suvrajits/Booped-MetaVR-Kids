@@ -46,6 +46,8 @@ public class GameTimer : MonoBehaviour
             {
                 GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
                 StaticVariables.unlockedYellowDoorGames = 4;
+                PlayerProgressionHelper.instance.UpdateProgression(0, 4);
+
                 SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
             });
         }
@@ -120,6 +122,8 @@ public class GameTimer : MonoBehaviour
         {
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
             StaticVariables.unlockedYellowDoorGames = 4;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 4);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
         });
     }

@@ -124,6 +124,7 @@ public class RedGameCtrl : MonoBehaviour
         StaticVariables.isGameOver = true;
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Red", gameName: "RedGame");
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 1);
+        PlayerProgressionHelper.instance.UpdateProgression(2, 1);
     }
     #endregion
 

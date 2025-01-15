@@ -76,6 +76,8 @@ public class GameManagers : MonoBehaviour
         Button.onClick.AddListener(() => 
         {
             StaticVariables.unlockedYellowDoorGames = 7;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 7);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
         }
         );

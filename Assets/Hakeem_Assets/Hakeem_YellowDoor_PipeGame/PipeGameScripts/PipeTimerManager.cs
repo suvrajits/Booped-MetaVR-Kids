@@ -63,6 +63,8 @@ public class PipeTimerManager : MonoBehaviour
         retryButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 7;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 7);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
         });
     }

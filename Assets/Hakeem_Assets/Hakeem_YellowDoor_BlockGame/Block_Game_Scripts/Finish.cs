@@ -55,6 +55,8 @@ public class Finish : MonoBehaviour
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
 #else
         StaticVariables.unlockedYellowDoorGames = 3;
+        PlayerProgressionHelper.instance.UpdateProgression(0, 3);
+
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
 #endif
     }

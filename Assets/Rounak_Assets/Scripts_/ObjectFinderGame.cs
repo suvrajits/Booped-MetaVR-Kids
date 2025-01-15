@@ -43,6 +43,8 @@ public class ObjectFinderGame : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 5;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 5);
+
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5);
         }
         );
