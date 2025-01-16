@@ -37,7 +37,7 @@ public class SpellGameManager : MonoBehaviour
         StaticVariables.canStopTimer = true;
         restartButton.onClick.AddListener(StartGame); 
         StartGame();
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
     }
     bool canTimerRun;
@@ -104,11 +104,20 @@ public class SpellGameManager : MonoBehaviour
     {
         OnWordClick(wordOptions[index].text, wordOptions[index].gameObject);
     }
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
     void OnWordClick(string selectedWord,GameObject go)
     {
         if (selectedWord == currentCorrectWord)
         {
             correctWordCount++;
+            UpdateScore();
             if (correctWordCount == correctWords.Count)
             {
                 WinGame();

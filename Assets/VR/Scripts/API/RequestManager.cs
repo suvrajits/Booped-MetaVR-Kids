@@ -60,8 +60,8 @@ public class RequestManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("---- Authenticate Error : " + request.error);
-                onError?.Invoke(request.error);
+                Debug.LogError("---- Authenticate Error : " + request.downloadHandler.text);
+                onError?.Invoke(request.downloadHandler.text);
             }
         }
     }

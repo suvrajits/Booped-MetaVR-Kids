@@ -24,7 +24,7 @@ public class GameTimer : MonoBehaviour
     void Start()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MapOnTheWall");
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
         StaticVariables.canStopTimer = true;
         currentTime = startTime;
@@ -35,6 +35,16 @@ public class GameTimer : MonoBehaviour
     {
         StarRating.instance.UpdateStars(currentTime,startTime);
     }
+
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
+
     #region Scene Changer
     private void OnEnable()
     {

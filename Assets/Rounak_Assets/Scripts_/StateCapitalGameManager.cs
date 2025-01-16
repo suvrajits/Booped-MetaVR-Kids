@@ -56,7 +56,14 @@ public class StateCapitalGameManager : MonoBehaviour
         }
         StaticVariables.canStopTimer = true;
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
 
     #region Dictionary
 
@@ -89,7 +96,7 @@ public class StateCapitalGameManager : MonoBehaviour
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
@@ -229,6 +236,7 @@ public class StateCapitalGameManager : MonoBehaviour
         if (answer.Equals(capitalName.ToLower()))
         {
             resultText.text = "Correct!";
+            UpdateScore();
             Debug.Log("Correct!");
             correctAnswersCount++;
             QuestionButtons[CurrentButtonNumber].interactable = false;

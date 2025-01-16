@@ -16,6 +16,42 @@ public class StaticVariables
         GamePlay,LC,LF
     }
     public static e_GameState m_GameState;
+
+
+    public static string userMail
+    {
+        get
+        {
+            return PlayerPrefs.GetString("UserMail", string.Empty);
+        }
+        set
+        {
+            PlayerPrefs.SetString("UserMail", value);
+        }
+    }
+    public static string userName
+    {
+        get
+        {
+            return PlayerPrefs.GetString("UserName", string.Empty);
+        }
+        set
+        {
+            PlayerPrefs.SetString("UserName", value);
+        }
+    }
+    public static string userPW
+    {
+        get
+        {
+            return PlayerPrefs.GetString("UserPW", string.Empty);
+        }
+        set
+        {
+            PlayerPrefs.SetString("UserPW", value);
+        }
+    }
+
     public static int isFirstTime
     {
         get

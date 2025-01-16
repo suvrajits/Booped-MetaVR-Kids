@@ -77,7 +77,7 @@ public class QuizManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI scoreText;
     void UpdateScore()
     {
-        score += 5;
+        score += 10;
         if (scoreText)
             scoreText.text = "Score: " + score;
     }

@@ -67,6 +67,7 @@ public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
             stateImage.color = orgColor;
             textObj.SetActive(false);
             gameTimer.correctAnsAudio.Play();
+            gameTimer.UpdateScore();
         }
         else
         {

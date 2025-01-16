@@ -1,4 +1,5 @@
 using com.GoliveGames.common;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,7 @@ public class ObjectFinderGame : MonoBehaviour
     private int foundObjectsCount = 0;
     void Start()
     {
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
         Invoke(nameof(ActivateInitPopup), 5f);
         foreach (GameObject obj in hiddenObjects)
@@ -53,13 +54,20 @@ public class ObjectFinderGame : MonoBehaviour
     public void ObjectFound()
     {
         foundObjectsCount++;
-
+        UpdateScore();
         if (foundObjectsCount == hiddenObjects.Length)
         {
             DisplayWinPanel();
         }
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
 
     void DisplayWinPanel()
     {

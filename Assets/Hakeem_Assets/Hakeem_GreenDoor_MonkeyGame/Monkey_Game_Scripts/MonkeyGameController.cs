@@ -33,7 +33,7 @@ public class MonkeyGameController : MonoBehaviour
         chancesLeftText.text = "Chances Left: 3";
         ShuffleNumbers();
         ResetGame();
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
     }
 
@@ -58,7 +58,7 @@ public class MonkeyGameController : MonoBehaviour
         {
             firstSelected.GetComponent<Button>().interactable = false;
             secondSelected.GetComponent<Button>().interactable = false;
-
+            UpdateScore();
             tallyTextInfo.text = "";
             correctAns.Play();
             Debug.Log("Matched!");
@@ -114,6 +114,15 @@ public class MonkeyGameController : MonoBehaviour
             }
         }
         ResetSelection();
+    }
+
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 5;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
     }
     void OnRetryBtnListner()
     {

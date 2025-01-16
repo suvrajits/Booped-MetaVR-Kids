@@ -1,30 +1,28 @@
-using System;
-
-[Serializable]
-public class ServerPlayerProgress
+[System.Serializable]
+public class PlayerData
 {
-    public string door_id;
-    public string game_id;
-}
-
-[Serializable]
-public class User
-{
-    public int id;
-    public string google_id;
+    public string message;
     public string name;
     public string email;
-    public string avatar;
-    public string created_at;
-    public string updated_at;
-    public string instagram_user_id;
     public ServerPlayerProgress player_progress;
 }
 
-[Serializable]
-public class ApiResponse
+[System.Serializable]
+public class ServerPlayerProgress
 {
-    public string access_token;
-    public User user;
-    public ServerPlayerProgress player_progress;
+    public int door_id;
+    public int game_id;
+}
+
+[System.Serializable]
+public class APIResponse
+{
+    public int status; // Represents the status of the response
+    public string message; // Stores the error message
+}
+[System.Serializable]
+public class ErrorResponse
+{
+    public int status; // Represents the status of the response
+    public string error; // Stores the error message
 }

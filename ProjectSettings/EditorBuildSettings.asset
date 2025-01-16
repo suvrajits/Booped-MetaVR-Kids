@@ -6,9 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/SimpleSignIn/Google/Example.unity
-    guid: ec8d31ae88495cc418fc0fa28b40d898
-  - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_StartSplashScreen.unity
     guid: 3d25449bbd9131246a7d43f56d076525
   - enabled: 1

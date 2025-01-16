@@ -83,7 +83,7 @@ public class QuestionManager : MonoBehaviour
     IEnumerator HandleCorrectAnswer()
     {
         correctMessageText.text = "Correct!"; // Show correct message
-        //UpdateScore();
+        UpdateScore();
         yield return new WaitForSeconds(2f); // Wait for 2 seconds
 
         currentQuestionIndex++;

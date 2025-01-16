@@ -18,7 +18,25 @@ public class MainMenuGameManager : MonoBehaviour
     [SerializeField] Animator yellowDoorAnim;
     [SerializeField] GameObject loadingObj;
     [SerializeField] GameObject loginPage, gameEnterPage;
-    [SerializeField] GoogleAuthManager authManager;
+    [SerializeField] LoginAPIHelper loginAPIHelper;
+    [SerializeField] GameObject apiBufferObj;
+    [SerializeField] GameObject apiResponseObj;
+    [SerializeField] TextMeshProUGUI apiResponseTxt;
+    public void SetAPIBufferObj(bool status)
+    {
+        apiBufferObj.SetActive(status);
+    }
+    public void EnableApiResponse(string msg)
+    {
+        apiResponseObj.SetActive(true);
+        apiResponseTxt.text = msg;
+        Invoke(nameof(DisableApiResponse), 1f);
+    }
+
+    void DisableApiResponse()
+    {
+        apiResponseObj.SetActive(false);
+    }
     private void Start()
     {
         #region Static instance declaration 
@@ -36,8 +54,20 @@ public class MainMenuGameManager : MonoBehaviour
 
         //CheckandEnableScreen();
         //CheckGameProgress();
-        if (authManager.GoogleAuth.SavedAuth == null)
+        //googleAuthHelper.Authenticate("");
+        //if (authManager.GoogleAuth.SavedAuth == null)
+        //    EnableLoginPage();
+
+        if (StaticVariables.userName == string.Empty)
+        {
             EnableLoginPage();
+        }
+        else
+        {
+            SetAPIBufferObj(true);
+            loginAPIHelper.Login(StaticVariables.userMail, StaticVariables.userPW);
+            Debug.Log("---- Load Game Based on Progress");
+        }
     }
 
     private void Update()
@@ -59,14 +89,14 @@ public class MainMenuGameManager : MonoBehaviour
     void CheckGameProgress()
     {
         ServerPlayerProgress playerProgress = apiResponse.player_progress;
-        int door_id = int.Parse(playerProgress.door_id);
-        int game_id = int.Parse(playerProgress.game_id);
+        int door_id = playerProgress.door_id;
+        int game_id = playerProgress.game_id;
         isGameOver = door_id == 2 && game_id == 2;
-        if (authManager.GoogleAuth.SavedAuth == null)
-        {
-            EnableLoginPage();
-        }
-        else
+        //if (authManager.GoogleAuth.SavedAuth == null)
+        //{
+        //    EnableLoginPage();
+        //}
+        //else
         {
             EnableDoorScreen();
             loginPage.SetActive(false);
@@ -88,7 +118,7 @@ public class MainMenuGameManager : MonoBehaviour
 
                 if (door_id == 1 && game_id == 0) // Green Door unlock Showing Quiz
                 {
-                    if(StaticVariables.canShowQuizforGreen)
+                    if (StaticVariables.canShowQuizforGreen)
                         quizCanvasGreen.SetActive(true);
 
                     doorLobby?.SetActive(true);
@@ -118,6 +148,7 @@ public class MainMenuGameManager : MonoBehaviour
                     if (!isInit)
                     {
                         forestEnvi.SetActive(false);
+                        SetAPIBufferObj(true);
                         loadingObj.SetActive(true);
                         LoadGameBasedOnServerResponse();
                     }
@@ -172,16 +203,16 @@ public class MainMenuGameManager : MonoBehaviour
                     //EnableDoorScreen();
                     if (StaticVariables.isFirstTime == 0) // for the first time
                     {
-                        if (authManager.GoogleAuth.SavedAuth == null)
-                        {
-                            loginPage.SetActive(true);
-                            gameEnterPage.SetActive(false);
-                        }
-                        else
-                        {
-                            loginPage.SetActive(false);
-                            gameEnterPage.SetActive(true);
-                        }
+                        //if (authManager.GoogleAuth.SavedAuth == null)
+                        //{
+                        //    loginPage.SetActive(true);
+                        //    gameEnterPage.SetActive(false);
+                        //}
+                        //else
+                        //{
+                        //    loginPage.SetActive(false);
+                        //    gameEnterPage.SetActive(true);
+                        //}
 
                         forestEnvi?.SetActive(!StaticVariables.canShowDoorLobby);
                         lockObj?.SetActive(!StaticVariables.canShowDoorLobby);
@@ -242,8 +273,8 @@ public class MainMenuGameManager : MonoBehaviour
         }*/
         #endregion
     }
-    ApiResponse apiResponse;
-    public void UpdateAPIResponse(ApiResponse apiResponse)
+    PlayerData apiResponse;
+    public void UpdateAPIResponse(PlayerData apiResponse)
     {
         this.apiResponse = apiResponse;
 
@@ -253,24 +284,25 @@ public class MainMenuGameManager : MonoBehaviour
         CheckGameProgress();
 
     }
-    private DoorColor GetDoorColor(string doorId)
+    private DoorColor GetDoorColor(int doorId)
     {
         return doorId switch
         {
-            "0" => DoorColor.Yellow,
-            "1" => DoorColor.Green,
-            "2" => DoorColor.Red,
-            "3" => DoorColor.Black,
+            0 => DoorColor.Yellow,
+            1 => DoorColor.Green,
+            2 => DoorColor.Red,
+            3 => DoorColor.Black,
             _ => throw new ArgumentException($"Invalid door_id: {doorId}")
         };
     }
     public void LoadGameBasedOnServerResponse()
     {
+        SetAPIBufferObj(false);
         ServerPlayerProgress progress = this.apiResponse.player_progress;
         Debug.Log("---- ServerPlayerProgress DoorID = " + progress.door_id + " && GameID = " + progress.game_id);
         DoorColor doorColor = GetDoorColor(progress.door_id);
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(
-           doorColor, 0, int.Parse(progress.game_id)
+           doorColor, 0, progress.game_id
            );
 
     }

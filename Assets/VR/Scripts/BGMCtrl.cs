@@ -15,8 +15,11 @@ public class BGMCtrl : MonoBehaviour
     {
         if (status)
         {
-            if (bgm.isPlaying == false)
-                bgm.Play();
+            if(bgm)
+            {
+                if (bgm.isPlaying == false)
+                    bgm.Play();
+            }
         }
         else
             bgm.Stop();
