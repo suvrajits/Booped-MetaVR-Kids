@@ -16,7 +16,7 @@ public class RegistrationAPIHelper : MonoBehaviour
             { "password", password },
         };
 
-        RequestManager.Instance.PostRequest(apiUrl, formData, OnSuccess, OnError);
+        RequestManager.Instance.PostRequest(apiUrl, formData, OnSuccess, OnError, OnTimeOut);
     }
 
     private void OnSuccess(string response)
@@ -29,5 +29,10 @@ public class RegistrationAPIHelper : MonoBehaviour
     {
         Debug.LogError("Error Registration: " + error);
         registrationPageCtrl.RegistrationFailureCallback(error);
+    }
+
+    private void OnTimeOut()
+    {
+        registrationPageCtrl.OnTimeOutCallback();
     }
 }

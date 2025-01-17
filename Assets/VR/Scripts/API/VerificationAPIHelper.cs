@@ -13,7 +13,7 @@ public class VerificationAPIHelper : MonoBehaviour
             { "code", code },
         };
 
-        RequestManager.Instance.PostRequest(apiUrl, formData, OnSuccess, OnError);
+        RequestManager.Instance.PostRequest(apiUrl, formData, OnSuccess, OnError, OnTimeOut);
     }
     [SerializeField] VerificationPageCtrl verificationPageCtrl;
     private void OnSuccess(string response)
@@ -26,5 +26,9 @@ public class VerificationAPIHelper : MonoBehaviour
     {
         Debug.LogError("Error Login: " + error);
         verificationPageCtrl.OnVerificationFailure(error);
+    }
+    public void OnTimeOut()
+    {
+        verificationPageCtrl.OnTimeOutCallback();
     }
 }

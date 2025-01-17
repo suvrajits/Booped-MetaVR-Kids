@@ -13,7 +13,7 @@ public class LoginAPIHelper : MonoBehaviour
             { "email", email },
             { "password", password },
         };
-        RequestManager.Instance.PostRequest(apiUrl, formData, OnSuccess, OnError);
+        RequestManager.Instance.PostRequest(apiUrl, formData, OnSuccess, OnError, OnTimeOut);
     }
 
     private void OnSuccess(string response)
@@ -26,5 +26,16 @@ public class LoginAPIHelper : MonoBehaviour
     {
         Debug.LogError("Error Login: " + error);
         loginPageCtrl.OnLoginFailure(error);
+    }
+    public void OnTimeOut()
+    {
+        if(string.IsNullOrEmpty(StaticVariables.userMail))// New Login
+        {
+            loginPageCtrl.OnTimeOutCallback();
+        }
+        else
+        {
+            MainMenuGameManager.Instance.CallAPItogetProgress();
+        }
     }
 }

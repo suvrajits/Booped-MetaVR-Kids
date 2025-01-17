@@ -64,12 +64,15 @@ public class MainMenuGameManager : MonoBehaviour
         }
         else
         {
-            SetAPIBufferObj(true);
-            loginAPIHelper.Login(StaticVariables.userMail, StaticVariables.userPW);
-            Debug.Log("---- Load Game Based on Progress");
+            CallAPItogetProgress();
         }
     }
-
+    public void CallAPItogetProgress()
+    {
+        SetAPIBufferObj(true);
+        loginAPIHelper.Login(StaticVariables.userMail, StaticVariables.userPW);
+        Debug.Log("---- Load Game Based on Progress");
+    }
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.L))

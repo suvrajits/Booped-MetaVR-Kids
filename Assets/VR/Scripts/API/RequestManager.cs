@@ -23,83 +23,129 @@ public class RequestManager : MonoBehaviour
         }
     }
 
+    // Timeout duration in seconds
+    private const float TimeoutDuration = 3f;
+
     // Generic method to make a POST request
-    public void PostRequest(string url, Dictionary<string, string> formData, Action<string> onSuccess, Action<string> onError)
+    public void PostRequest(string url, Dictionary<string, string> formData, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
-        StartCoroutine(PostCoroutine(url, formData, onSuccess, onError));
+        StartCoroutine(PostCoroutine(url, formData, onSuccess, onError, onTimeout));
     }
-    public void PostRequest(string url, WWWForm form, Action<string> onSuccess, Action<string> onError)
+
+    public void PostRequest(string url, WWWForm form, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
-        StartCoroutine(PostRequestCoroutine(url, form, onSuccess, onError));
+        StartCoroutine(PostRequestCoroutine(url, form, onSuccess, onError, onTimeout));
     }
 
     // Generic method to make a GET request
-    public void GetRequest(string url, Action<string> onSuccess, Action<string> onError)
+    public void GetRequest(string url, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
-        StartCoroutine(GetCoroutine(url, onSuccess, onError));
+        StartCoroutine(GetCoroutine(url, onSuccess, onError, onTimeout));
     }
 
-    // Coroutine for POST request
-    private IEnumerator PostCoroutine(string url, Dictionary<string, string> formData, Action<string> onSuccess, Action<string> onError)
+    // Coroutine for POST request with Dictionary
+    private IEnumerator PostCoroutine(string url, Dictionary<string, string> formData, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
-        Debug.Log("---- API = " + url);
+        Debug.Log("----POST: API: " + url);
         WWWForm form = new();
         foreach (var field in formData)
         {
             form.AddField(field.Key, field.Value);
+            Debug.Log($"----POST: Key: {field.Key}, Value: {field.Value}");
         }
 
         using (UnityWebRequest request = UnityWebRequest.Post(url, form))
         {
+            bool isTimeout = false;
+
+            // Start the timeout coroutine
+            Coroutine timeoutCoroutine = StartCoroutine(TimeoutCoroutine(() => isTimeout = true, onTimeout));
+
             yield return request.SendWebRequest();
 
-            if (request.result == UnityWebRequest.Result.Success)
+            // Stop the timeout coroutine if the request completes
+            StopCoroutine(timeoutCoroutine);
+
+            if (!isTimeout)
             {
-                Debug.Log("---- Authenticate : " + request.downloadHandler.text);
-                onSuccess?.Invoke(request.downloadHandler.text);
-            }
-            else
-            {
-                Debug.LogError("---- Authenticate Error : " + request.downloadHandler.text);
-                onError?.Invoke(request.downloadHandler.text);
+                if (request.result == UnityWebRequest.Result.Success)
+                {
+                    Debug.Log("---- Authenticate : " + request.downloadHandler.text);
+                    onSuccess?.Invoke(request.downloadHandler.text);
+                }
+                else
+                {
+                    Debug.LogError("---- Authenticate Error : " + request.downloadHandler.text);
+                    onError?.Invoke(request.downloadHandler.text);
+                }
             }
         }
     }
-    private IEnumerator PostRequestCoroutine(string url, WWWForm form, Action<string> onSuccess, Action<string> onError)
+
+    private IEnumerator PostRequestCoroutine(string url, WWWForm form, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
         using (UnityWebRequest www = UnityWebRequest.Post(url, form))
         {
+            bool isTimeout = false;
+
+            // Start the timeout coroutine
+            Coroutine timeoutCoroutine = StartCoroutine(TimeoutCoroutine(() => isTimeout = true, onTimeout));
+
             yield return www.SendWebRequest();
-            Debug.Log("result = " + www.result);
-            Debug.Log("www = " + www);
-            if (www.result == UnityWebRequest.Result.Success)
+
+            // Stop the timeout coroutine if the request completes
+            StopCoroutine(timeoutCoroutine);
+
+            if (!isTimeout)
             {
-                Debug.Log("ProgressionUpdated : " + www.downloadHandler.text);
-                onSuccess(www.downloadHandler.text);
-            }
-            else
-            {
-                Debug.LogError("Error ProgressionUpdated : " + www.downloadHandler.text);
-                onError(www.error);
+                if (www.result == UnityWebRequest.Result.Success)
+                {
+                    Debug.Log("ProgressionUpdated : " + www.downloadHandler.text);
+                    onSuccess?.Invoke(www.downloadHandler.text);
+                }
+                else
+                {
+                    Debug.LogError("Error ProgressionUpdated : " + www.downloadHandler.text);
+                    onError?.Invoke(www.downloadHandler.text);
+                }
             }
         }
     }
 
     // Coroutine for GET request
-    private IEnumerator GetCoroutine(string url, Action<string> onSuccess, Action<string> onError)
+    private IEnumerator GetCoroutine(string url, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
+            bool isTimeout = false;
+
+            // Start the timeout coroutine
+            Coroutine timeoutCoroutine = StartCoroutine(TimeoutCoroutine(() => isTimeout = true, onTimeout));
+
             yield return request.SendWebRequest();
 
-            if (request.result == UnityWebRequest.Result.Success)
+            // Stop the timeout coroutine if the request completes
+            StopCoroutine(timeoutCoroutine);
+
+            if (!isTimeout)
             {
-                onSuccess?.Invoke(request.downloadHandler.text);
-            }
-            else
-            {
-                onError?.Invoke(request.error);
+                if (request.result == UnityWebRequest.Result.Success)
+                {
+                    onSuccess?.Invoke(request.downloadHandler.text);
+                }
+                else
+                {
+                    onError?.Invoke(request.error);
+                }
             }
         }
+    }
+
+    // Timeout Coroutine
+    private IEnumerator TimeoutCoroutine(Action onTimeoutTriggered, Action onTimeout)
+    {
+        yield return new WaitForSeconds(TimeoutDuration);
+        onTimeoutTriggered?.Invoke();
+        onTimeout?.Invoke();
     }
 }

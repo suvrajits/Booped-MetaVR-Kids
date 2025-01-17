@@ -24,7 +24,7 @@ public class PlayerProgressionHelper : MonoBehaviour
         form.AddField("door_id", doorID);
         form.AddField("game_id", gameID);
 
-        RequestManager.Instance.PostRequest(apiUrl, form, OnSuccess, OnError);
+        RequestManager.Instance.PostRequest(apiUrl, form, OnSuccess, OnError, OnTimeOut);
     }
 
     private void OnSuccess(string response)
@@ -35,5 +35,9 @@ public class PlayerProgressionHelper : MonoBehaviour
     private void OnError(string error)
     {
         Debug.LogError("Error Authenticate: " + error);
+    }
+    public void OnTimeOut()
+    {
+        Debug.Log("TimeOut for Ressponse");
     }
 }

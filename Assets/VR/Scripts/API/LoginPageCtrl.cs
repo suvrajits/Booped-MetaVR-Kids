@@ -15,13 +15,14 @@ public class LoginPageCtrl : MonoBehaviour
             return;
         MainMenuGameManager.Instance.SetAPIBufferObj(true);
         apiHelper.Login(mailInput.text,passwordInput.text);
-        StaticVariables.userPW = passwordInput.text;
     }
-
     public void OnLoginSuccess(string response)
     {
         // Store in the PlayerPref- mail and pw
         PlayerData apiresponse = JsonUtility.FromJson<PlayerData>(response);
+        PlayerPrefs.DeleteAll();
+
+        StaticVariables.userPW = passwordInput.text;
         StaticVariables.userMail = apiresponse.email;
         StaticVariables.userName = apiresponse.name;
         MainMenuGameManager.Instance.UpdateAPIResponse(apiresponse);
@@ -37,7 +38,10 @@ public class LoginPageCtrl : MonoBehaviour
             verificationPage.SetActive(true);
         }
     }
-
+    public void OnTimeOutCallback()
+    {
+        LoginModule.instance.EnableLoginPage();
+    }
     public void OnLogout()
     {
         StaticVariables.userMail = string.Empty;
@@ -47,4 +51,6 @@ public class LoginPageCtrl : MonoBehaviour
         mailInput.text = "";
         passwordInput.text = "";
     }
+
+    
 }

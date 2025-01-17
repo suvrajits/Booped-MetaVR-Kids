@@ -29,4 +29,8 @@ public class VerificationPageCtrl : MonoBehaviour
         ErrorResponse errorResponse = JsonUtility.FromJson<ErrorResponse>(response);
         MainMenuGameManager.Instance.EnableApiResponse(errorResponse.error);
     }
+    public void OnTimeOutCallback()
+    {
+        LoginModule.instance.EnableVerificationPage();
+    }
 }
