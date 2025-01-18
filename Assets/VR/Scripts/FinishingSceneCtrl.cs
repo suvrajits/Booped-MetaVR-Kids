@@ -60,6 +60,7 @@ public class FinishingSceneCtrl : MonoBehaviour
         {
             StaticVariables.isGameOver = true;
             PlayerProgressionHelper.instance.UpdateProgression(2, 2);
+            PlayerProgressionHelper.instance.UpdateProgression(3, 0);
         }
 
         StaticVariables.canShowDoorLobby = true;

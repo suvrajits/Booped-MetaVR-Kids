@@ -11,17 +11,53 @@ public class BookController : MonoBehaviour
     }
 
     public e_DoorFinishType m_DoorFinishType;
-    [SerializeField] Button[] chapterBtns;
 
+    [SerializeField] Button[] chapterBtns;
     [SerializeField] Image leftPage;  // Reference to the left page Image
     [SerializeField] Image rightPage; // Reference to the right page Image
     [SerializeField] Button nextButton;  // Reference to the Next button
     [SerializeField] Button prevButton;  // Reference to the Prev button
-    [SerializeField] Sprite[] yellowFinishPages,greenFinishPages,redFinishPages;  // Array of Sprites for the pages
+    [SerializeField] Sprite[] yellowFinishPages, greenFinishPages, redFinishPages;  // Array of Sprites for the pages
 
     private int currentIndex = 0;  // Index to track current page pair
-    Sprite[] currentChapterPages;
+    private Sprite[] currentChapterPages;
+    [SerializeField] bool isHomePage;
+
     void Start()
+    {
+        // Assign button actions
+        for (int i = 0; i < chapterBtns.Length; i++)
+        {
+            int chapterIndex = i; // Cache the index to avoid closure issues
+            chapterBtns[chapterIndex].onClick.AddListener(() => OnChapterButtonClick(chapterIndex));
+        }
+        ConfigureChapterButtons();
+        LoadPagesForCurrentType(); // Load pages for the initial type
+    }
+
+    private void ConfigureChapterButtons()
+    {
+        if (!isHomePage)
+        {
+            for (int i = 0; i <= (int)m_DoorFinishType; i++)
+            {
+                chapterBtns[i].interactable = true;
+            }
+        }
+        else
+        {
+            if (MainMenuGameManager.Instance.playerProgress.game_id > 0)
+            {
+                m_DoorFinishType = (e_DoorFinishType)(MainMenuGameManager.Instance.playerProgress.game_id - 1);
+                for (int i = 0; i <= (int)m_DoorFinishType; i++)
+                {
+                    chapterBtns[i].interactable = true;
+                }
+            }
+        }
+    }
+
+    private void LoadPagesForCurrentType()
     {
         if (m_DoorFinishType == e_DoorFinishType.YellowFinish)
             currentChapterPages = yellowFinishPages;
@@ -30,8 +66,14 @@ public class BookController : MonoBehaviour
         else
             currentChapterPages = redFinishPages;
 
-        UpdatePages();  // Set initial pages
-        UpdateButtons(); // Update button states
+        ResetToFirstPage(); // Reset to the first page when type changes
+    }
+
+    private void ResetToFirstPage()
+    {
+        currentIndex = 0;
+        UpdatePages();
+        UpdateButtons();
     }
 
     public void NextPage()
@@ -87,6 +129,16 @@ public class BookController : MonoBehaviour
         prevButton.interactable = currentIndex > 0;
 
         // Disable Next button if no more pages
-        nextButton.interactable = currentIndex + 1 < currentChapterPages.Length-1;
+        nextButton.interactable = currentIndex + 1 < currentChapterPages.Length;
+    }
+
+    private void OnChapterButtonClick(int chapterIndex)
+    {
+        // Change the page set based on the chapter index
+        if (chapterIndex == 0) currentChapterPages = yellowFinishPages;
+        else if (chapterIndex == 1) currentChapterPages = greenFinishPages;
+        else if (chapterIndex == 2) currentChapterPages = redFinishPages;
+
+        ResetToFirstPage(); // Start from the beginning of the selected chapter
     }
 }

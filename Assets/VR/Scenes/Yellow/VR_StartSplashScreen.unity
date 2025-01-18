@@ -7805,6 +7805,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 176393386}
     m_Modifications:
+    - target: {fileID: 3766876456981816191, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068718919437039099, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1715.9998
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068718919437039099, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1198
+      objectReference: {fileID: 0}
     - target: {fileID: 4148868394468764597, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_Name
       value: NewBook
@@ -7908,6 +7920,34 @@ PrefabInstance:
     - target: {fileID: 4340718354056697206, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: isHomePage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987711399591982573, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1716
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987711399591982573, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1343
+      objectReference: {fileID: 0}
+    - target: {fileID: 7137712898145475257, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7483499096071154826, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604343187350997949, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1715.9998
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604343187350997949, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1055
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32317,6 +32357,9 @@ MonoBehaviour:
   apiBufferObj: {fileID: 163771840}
   apiResponseObj: {fileID: 598399428}
   apiResponseTxt: {fileID: 387909661}
+  playerProgress:
+    door_id: 0
+    game_id: 0
   directionPopup: {fileID: 8118859380073473295}
   limboIntroObj: {fileID: 8118859379954882873}
   Text_Warning: {fileID: 1859198641}
@@ -60953,6 +60996,10 @@ PrefabInstance:
     - target: {fileID: 5110043441994989865, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_Name
       value: BookwithBtn
+      objectReference: {fileID: 0}
+    - target: {fileID: 5110043441994989865, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6393861505809315339, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_IsActive

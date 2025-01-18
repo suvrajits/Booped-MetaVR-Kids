@@ -62,6 +62,13 @@ public class MainMenuGameManager : MonoBehaviour
         {
             EnableLoginPage();
         }
+        else if (StaticVariables.canShowDoorLobby)
+        {
+            doorLobby?.SetActive(true);
+            EnableDoorScreen();
+            loginPage.SetActive(false);
+            StaticVariables.canShowDoorLobby = false;
+        }
         else
         {
             CallAPItogetProgress();
@@ -89,9 +96,10 @@ public class MainMenuGameManager : MonoBehaviour
         gameEnterPage.SetActive(false);
     }
     bool isGameOver;
+    public ServerPlayerProgress playerProgress;
     void CheckGameProgress()
     {
-        ServerPlayerProgress playerProgress = apiResponse.player_progress;
+        playerProgress = apiResponse.player_progress;
         int door_id = playerProgress.door_id;
         int game_id = playerProgress.game_id;
         isGameOver = door_id == 2 && game_id == 2;
