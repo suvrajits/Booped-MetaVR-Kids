@@ -59,13 +59,18 @@ public class FinishingSceneCtrl : MonoBehaviour
         if (m_FinishScene == e_FinishScene.Red)
         {
             StaticVariables.isGameOver = true;
-            PlayerProgressionHelper.instance.UpdateProgression(2, 2);
-            PlayerProgressionHelper.instance.UpdateProgression(3, 0);
+            PlayerProgressionHelper.instance.UpdateProgression(2, 2, Dummy);
+            PlayerProgressionHelper.instance.UpdateProgression(3, 0, Dummy);
         }
 
         StaticVariables.canShowDoorLobby = true;
         SceneManager.LoadSceneAsync("VR_StartSplashScreen");
         btnHome.enabled = false;
+    }
+
+    void Dummy()
+    {
+
     }
 }
 

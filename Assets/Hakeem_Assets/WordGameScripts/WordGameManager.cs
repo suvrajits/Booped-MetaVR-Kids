@@ -45,6 +45,10 @@ public class WordGameManager : MonoBehaviour
         if (winPanel != null)
             winPanel.SetActive(false);
     }
+    void Dummy()
+    {
+
+    }
     public void ShowWinPanel(bool status)
     {
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
@@ -65,7 +69,7 @@ public class WordGameManager : MonoBehaviour
 
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                 StaticVariables.RedDoorUnlocked = 1;
-                PlayerProgressionHelper.instance.UpdateProgression(2, 0);
+                PlayerProgressionHelper.instance.UpdateProgression(2, 0, Dummy);
             }
             else
             {
@@ -228,8 +232,10 @@ public class WordGameManager : MonoBehaviour
     {
         //StaticVariables.canShowQuizforRed = true;
         StaticVariables.unlockedGreenDoorGames = 4;
-        PlayerProgressionHelper.instance.UpdateProgression(1, 4);
-
+        PlayerProgressionHelper.instance.UpdateProgression(1, 4, LoadNextScene);
+    }
+    void LoadNextScene()
+    {
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 4);
     }
 }

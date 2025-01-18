@@ -56,9 +56,8 @@ public class GameTimer : MonoBehaviour
             {
                 GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
                 StaticVariables.unlockedYellowDoorGames = 4;
-                PlayerProgressionHelper.instance.UpdateProgression(0, 4);
+                PlayerProgressionHelper.instance.UpdateProgression(0, 4, LoadNextScene);
 
-                SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
             });
         }
         else
@@ -67,7 +66,10 @@ public class GameTimer : MonoBehaviour
         }
     }
     #endregion
-
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+    }
     void Update()
     {
         if (StaticVariables.canStopTimer || StaticVariables.m_GameState!=StaticVariables.e_GameState.GamePlay)
@@ -132,9 +134,7 @@ public class GameTimer : MonoBehaviour
         {
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
             StaticVariables.unlockedYellowDoorGames = 4;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 4);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 4, LoadNextScene);
         });
     }
 }

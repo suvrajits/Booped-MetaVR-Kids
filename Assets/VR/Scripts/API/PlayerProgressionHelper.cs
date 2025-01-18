@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System;
 public class PlayerProgressionHelper : MonoBehaviour
 {
     public static PlayerProgressionHelper instance;
@@ -13,8 +13,8 @@ public class PlayerProgressionHelper : MonoBehaviour
     {
         if (instance) instance = null;
     }
-
-    public void UpdateProgression(int doorID, int gameID)
+    Action OnAPIResponse;
+    public void UpdateProgression(int doorID, int gameID, Action OnAPIResponse)
     {
         string apiUrl = "http://13.61.176.180/api/update-progress";
         
@@ -23,12 +23,13 @@ public class PlayerProgressionHelper : MonoBehaviour
         form.AddField("password", StaticVariables.userPW);
         form.AddField("door_id", doorID);
         form.AddField("game_id", gameID);
-
+        this.OnAPIResponse = OnAPIResponse;
         RequestManager.Instance.PostRequest(apiUrl, form, OnSuccess, OnError, OnTimeOut);
     }
 
     private void OnSuccess(string response)
     {
+        this.OnAPIResponse?.Invoke();
         Debug.Log("UpdateProgression successfully: " + response);
     }
 

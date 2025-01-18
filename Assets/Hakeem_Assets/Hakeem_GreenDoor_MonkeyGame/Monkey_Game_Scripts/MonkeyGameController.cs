@@ -131,10 +131,10 @@ public class MonkeyGameController : MonoBehaviour
         restartButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 1;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 1);
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 1, LoadNextScene);
         });
     }
+   
     private void ResetSelection()
     {
         firstSelected = null;
@@ -171,9 +171,12 @@ public class MonkeyGameController : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 1;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 1);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 1, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
     }
 }

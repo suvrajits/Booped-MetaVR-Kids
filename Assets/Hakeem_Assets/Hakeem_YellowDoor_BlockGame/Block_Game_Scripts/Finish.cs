@@ -53,14 +53,21 @@ public class Finish : MonoBehaviour
 #if UNITY_IOS
         StaticVariables.unlockedYellowDoorGames = 10;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+        PlayerProgressionHelper.instance.UpdateProgression(0, 10,LoadNextSceneIOS);
 #else
         StaticVariables.unlockedYellowDoorGames = 3;
-        PlayerProgressionHelper.instance.UpdateProgression(0, 3);
+        PlayerProgressionHelper.instance.UpdateProgression(0, 3,LoadNextScene);
 
-        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
 #endif
     }
-
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+    }
+    void LoadNextSceneIOS()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+    }
     public void ResetWinState()
     {
         winPanel.SetActive(false);

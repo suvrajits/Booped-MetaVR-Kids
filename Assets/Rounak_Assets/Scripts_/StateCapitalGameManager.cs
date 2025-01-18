@@ -100,19 +100,19 @@ public class StateCapitalGameManager : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
         }
         );
         nextButton2.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
         }
         );
+    }
+    void  LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
     }
     // Start is called before the first frame update
     void Start()

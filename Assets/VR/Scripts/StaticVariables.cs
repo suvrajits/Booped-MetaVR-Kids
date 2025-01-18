@@ -22,7 +22,7 @@ public class StaticVariables
     {
         get
         {
-            return PlayerPrefs.GetString("UserMail", string.Empty);
+            return PlayerPrefs.GetString("UserMail", "");
         }
         set
         {
@@ -33,7 +33,7 @@ public class StaticVariables
     {
         get
         {
-            return PlayerPrefs.GetString("UserName", string.Empty);
+            return PlayerPrefs.GetString("UserName", "");
         }
         set
         {
@@ -44,7 +44,7 @@ public class StaticVariables
     {
         get
         {
-            return PlayerPrefs.GetString("UserPW", string.Empty);
+            return PlayerPrefs.GetString("UserPW", "");
         }
         set
         {

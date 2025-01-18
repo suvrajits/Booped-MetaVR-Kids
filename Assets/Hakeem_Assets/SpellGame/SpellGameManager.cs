@@ -174,10 +174,13 @@ public class SpellGameManager : MonoBehaviour
         restartButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 2;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 2);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 2, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
     }
     private void OnEnable()
     {
@@ -186,9 +189,7 @@ public class SpellGameManager : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 2;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 2);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 2, LoadNextScene);
         }
         );
     }

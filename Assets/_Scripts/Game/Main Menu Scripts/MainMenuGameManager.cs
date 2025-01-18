@@ -52,38 +52,35 @@ public class MainMenuGameManager : MonoBehaviour
 
         #endregion
 
-        //CheckandEnableScreen();
-        //CheckGameProgress();
-        //googleAuthHelper.Authenticate("");
-        //if (authManager.GoogleAuth.SavedAuth == null)
-        //    EnableLoginPage();
-
-        if (StaticVariables.userName == string.Empty)
+        if(InternetChecker.IsInternetAvailable())
         {
-            EnableLoginPage();
-        }
-        else if (StaticVariables.canShowDoorLobby)
-        {
-            doorLobby?.SetActive(true);
-            EnableDoorScreen();
-            loginPage.SetActive(false);
-            StaticVariables.canShowDoorLobby = false;
+            if (StaticVariables.userName == string.Empty)
+            {
+                EnableLoginPage();
+            }
+            else if (StaticVariables.canShowDoorLobby)
+            {
+                doorLobby?.SetActive(true);
+                EnableDoorScreen();
+                loginPage.SetActive(false);
+                StaticVariables.canShowDoorLobby = false;
+            }
+            else
+            {
+                CallAPItogetProgress();
+            }
         }
         else
         {
-            CallAPItogetProgress();
+            EnableLoginPage();
         }
     }
+
     public void CallAPItogetProgress()
     {
         SetAPIBufferObj(true);
+        Debug.LogError("----PW : " + StaticVariables.userPW);
         loginAPIHelper.Login(StaticVariables.userMail, StaticVariables.userPW);
-        Debug.Log("---- Load Game Based on Progress");
-    }
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.L))
-            PlayerProgressionHelper.instance.UpdateProgression(2, 2);
     }
 
     public void EnableLoginPage()

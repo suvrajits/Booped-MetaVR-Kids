@@ -155,19 +155,21 @@ public class QuestionManager : MonoBehaviour
         restartButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 3;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 3);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
     }
     public void OnNextClick()
     {
         //quizMainCanvas?.SetActive(false);
         StaticVariables.unlockedGreenDoorGames = 3;
-        PlayerProgressionHelper.instance.UpdateProgression(1, 3);
-
-        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
+        PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
     }
+
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");

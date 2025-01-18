@@ -123,11 +123,13 @@ public class RedGameCtrl : MonoBehaviour
         StaticVariables.canShowQuizforRed = false;
         StaticVariables.isGameOver = true;
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Red", gameName: "RedGame");
-        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 1);
-        PlayerProgressionHelper.instance.UpdateProgression(2, 1);
+        PlayerProgressionHelper.instance.UpdateProgression(2, 1, LoadNextScene);
     }
     #endregion
-
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 1);
+    }
     private void Update()
     {
         if (questionsCanvas.activeSelf)
