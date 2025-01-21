@@ -69,7 +69,7 @@ public class WordGameManager : MonoBehaviour
 
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                 StaticVariables.RedDoorUnlocked = 1;
-                PlayerProgressionHelper.instance.UpdateProgression(2, 0, Dummy);
+                //PlayerProgressionHelper.instance.UpdateProgression(2, 0, Dummy);
             }
             else
             {

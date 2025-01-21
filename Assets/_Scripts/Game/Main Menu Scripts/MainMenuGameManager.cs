@@ -64,6 +64,7 @@ public class MainMenuGameManager : MonoBehaviour
                 EnableDoorScreen();
                 loginPage.SetActive(false);
                 StaticVariables.canShowDoorLobby = false;
+                CallAPItogetProgress();
             }
             else
             {
@@ -99,7 +100,7 @@ public class MainMenuGameManager : MonoBehaviour
         playerProgress = apiResponse.player_progress;
         int door_id = playerProgress.door_id;
         int game_id = playerProgress.game_id;
-        isGameOver = door_id == 2 && game_id == 2;
+        isGameOver = (door_id == 2 && game_id == 2)|| (door_id == 3 && game_id == 0);
         //if (authManager.GoogleAuth.SavedAuth == null)
         //{
         //    EnableLoginPage();
@@ -123,7 +124,7 @@ public class MainMenuGameManager : MonoBehaviour
                 doorLobby?.SetActive(status);
                 if (!StaticVariables.canShowQuizforRed)
                     limboIntro_GreenDoor.SetActive(status);
-
+                loginPage.SetActive(false);
                 if (door_id == 1 && game_id == 0) // Green Door unlock Showing Quiz
                 {
                     if (StaticVariables.canShowQuizforGreen)
@@ -338,9 +339,16 @@ public class MainMenuGameManager : MonoBehaviour
         StaticVariables.canShowDoorLobby = false;
         PlayerPrefs.SetInt("audioStatus_" + 0, 0);
         PlayerPrefs.SetInt("audioStatus_" + 1, 0);
-        PlayerPrefs.DeleteAll();
+        //PlayerPrefs.DeleteAll();
         //CheckandEnableScreen();
-        CheckGameProgress();
+        //CallAPItogetProgress();
+        ShowGameStartDoor();
+    }
+
+    void ShowGameStartDoor()
+    {
+        forestEnvi.SetActive(true);
+        doorLobby.SetActive(false);
     }
 
     [SerializeField] GameObject directionPopup;
@@ -358,10 +366,13 @@ public class MainMenuGameManager : MonoBehaviour
         //GreenDoorButton.onClick.AddListener(() => handler.LoadGameLevelByChapter(DoorColor.Green, 0, 0));
     }
     [SerializeField] GameObject limboIntroObj;
-    public void OnWoodenDoorClick()
+    
+    void OnWoodenDoorClick()
     {
-        limboIntroObj.SetActive(StaticVariables.unlockedYellowDoorGames == 0);
-        SetLock(StaticVariables.unlockedYellowDoorGames == 0);
+        //limboIntroObj.SetActive(StaticVariables.unlockedYellowDoorGames == 0);
+        //SetLock(StaticVariables.unlockedYellowDoorGames == 0);
+        limboIntroObj.SetActive(apiResponse.player_progress.door_id == 0 && apiResponse.player_progress.game_id == 0);
+        SetLock(apiResponse.player_progress.door_id == 0 && apiResponse.player_progress.game_id == 0);
     }
     public void OnYellowDoorClick()
     {

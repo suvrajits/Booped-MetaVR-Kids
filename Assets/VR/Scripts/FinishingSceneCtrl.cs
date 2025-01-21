@@ -10,7 +10,7 @@ public class FinishingSceneCtrl : MonoBehaviour
     [SerializeField] Button btnHome;
     public enum e_FinishScene
     {
-        Yellow,Green,Red
+        Yellow, Green, Red
     }
     [SerializeField] e_FinishScene m_FinishScene;
 
@@ -19,7 +19,7 @@ public class FinishingSceneCtrl : MonoBehaviour
         StartCoroutine(EnableBook());
         btnHome.gameObject.SetActive(false);
 
-        if(SceneManager.GetActiveScene().name== "VR_FinishingScene")
+        if (SceneManager.GetActiveScene().name == "VR_FinishingScene")
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Yellow");
         else if (SceneManager.GetActiveScene().name == "VR_FinishingScene_Green")
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.DoorComplete, door: "Green");
@@ -54,12 +54,19 @@ public class FinishingSceneCtrl : MonoBehaviour
 
     public void OnHomeClick()
     {
-        if(m_FinishScene==e_FinishScene.Green)
+        if (m_FinishScene == e_FinishScene.Yellow)
+        {
+            PlayerProgressionHelper.instance.UpdateProgression(1, 0, Dummy);
+        }
+        else if (m_FinishScene == e_FinishScene.Green)
+        {
             StaticVariables.canShowQuizforRed = true;
-        if (m_FinishScene == e_FinishScene.Red)
+            PlayerProgressionHelper.instance.UpdateProgression(2, 0, Dummy);
+        }
+        else if (m_FinishScene == e_FinishScene.Red)
         {
             StaticVariables.isGameOver = true;
-            PlayerProgressionHelper.instance.UpdateProgression(2, 2, Dummy);
+            //PlayerProgressionHelper.instance.UpdateProgression(2, 2, Dummy);
             PlayerProgressionHelper.instance.UpdateProgression(3, 0, Dummy);
         }
 

@@ -8,6 +8,7 @@ public class LoginPageCtrl : MonoBehaviour
     [SerializeField] TMP_InputField mailInput, passwordInput;
     [SerializeField] Button loginBtn;
     [SerializeField] GameObject verificationPage,logInPage;
+    [SerializeField] VerificationPageCtrl verificationPageCtrl;
 
     public void OnLoginClick()
     {
@@ -16,7 +17,7 @@ public class LoginPageCtrl : MonoBehaviour
             if (string.IsNullOrEmpty(mailInput.text) || string.IsNullOrEmpty(passwordInput.text))
                 return;
             StaticVariables.userPW = passwordInput.text;
-
+            verificationPageCtrl.email = mailInput.text;// Incase of not verified account
             MainMenuGameManager.Instance.SetAPIBufferObj(true);
             apiHelper.Login(mailInput.text, passwordInput.text);
         }

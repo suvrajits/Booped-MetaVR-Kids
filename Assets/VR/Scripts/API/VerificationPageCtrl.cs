@@ -7,7 +7,10 @@ public class VerificationPageCtrl : MonoBehaviour
     [SerializeField] TMP_InputField verificationCodeInput;
     public string email;
     [SerializeField] GameObject loginPage,verifcationPage;
-
+    private void Start()
+    {
+        
+    }
     public void OnVerifyClick()
     {
         if (string.IsNullOrEmpty(verificationCodeInput.text))

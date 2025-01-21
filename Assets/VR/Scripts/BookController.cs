@@ -45,10 +45,11 @@ public class BookController : MonoBehaviour
             }
         }
         else
-        {
-            if (MainMenuGameManager.Instance.playerProgress.game_id > 0)
+        { 
+            Debug.Log(" #### door_id =" + MainMenuGameManager.Instance.playerProgress.door_id);
+            if (MainMenuGameManager.Instance.playerProgress.door_id > 0)
             {
-                m_DoorFinishType = (e_DoorFinishType)(MainMenuGameManager.Instance.playerProgress.game_id - 1);
+                m_DoorFinishType = (e_DoorFinishType)(MainMenuGameManager.Instance.playerProgress.door_id - 1);
                 for (int i = 0; i <= (int)m_DoorFinishType; i++)
                 {
                     chapterBtns[i].interactable = true;

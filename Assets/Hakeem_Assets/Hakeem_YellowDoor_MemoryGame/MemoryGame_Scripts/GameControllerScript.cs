@@ -150,7 +150,7 @@ public class GameControllerScript : MonoBehaviour
                     MoveMatchedImagesToFire();
                     yield return new WaitForSeconds(1.5f);
                     StaticVariables.GreenDoorUnlocked = 1;
-                    PlayerProgressionHelper.instance.UpdateProgression(1, 0,Dummy);
+                    //PlayerProgressionHelper.instance.UpdateProgression(1, 0,Dummy);
                     winPanel.SetActive(true);
                     StarRating.instance.UpdateStars(80, 100);
                     GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
@@ -251,6 +251,7 @@ public class GameControllerScript : MonoBehaviour
             {
                 StaticVariables.unlockedYellowDoorGames = 9;
                 PlayerProgressionHelper.instance.UpdateProgression(0, 9, LoadNetScene);
+                //PlayerProgressionHelper.instance.UpdateProgression(1, 0, Dummy);
             }
             );;
         }
