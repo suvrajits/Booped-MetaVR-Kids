@@ -81,6 +81,7 @@ public class Timer : MonoBehaviour
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
+        retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {

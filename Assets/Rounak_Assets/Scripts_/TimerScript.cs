@@ -95,6 +95,7 @@ public class TimerScript : MonoBehaviour
     [SerializeField] Button retryButton;
     void OnRetryBtnListner()
     {
+        retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {

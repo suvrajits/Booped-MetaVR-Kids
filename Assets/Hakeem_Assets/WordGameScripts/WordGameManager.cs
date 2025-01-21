@@ -81,7 +81,14 @@ public class WordGameManager : MonoBehaviour
     [SerializeField] Button restartButton;
     void OnRetryBtnListner()
     {
-        OnNexClick();
+        Debug.LogError("###########################");
+        restartButton.onClick = new Button.ButtonClickedEvent();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            losePanel.SetActive(false);
+            OnNexClick();
+        });
     }
     public void AddLetter(char letter)
     {

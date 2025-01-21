@@ -170,6 +170,7 @@ public class SpellGameManager : MonoBehaviour
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {

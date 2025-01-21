@@ -151,6 +151,7 @@ public class QuestionManager : MonoBehaviour
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
         Button restartButton = retryButton.GetComponent<Button>();
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {

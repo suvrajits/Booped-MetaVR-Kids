@@ -48,6 +48,7 @@ public class HouseGameManager : MonoBehaviour
 
     void OnRetryBtnListner()
     {
+        retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {

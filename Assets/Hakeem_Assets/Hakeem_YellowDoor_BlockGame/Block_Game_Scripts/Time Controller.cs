@@ -74,6 +74,7 @@ public class TimerController : MonoBehaviour
     }
     void OnRetryBtnListner()
     {
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {

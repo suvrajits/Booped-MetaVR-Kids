@@ -163,9 +163,23 @@ public class QuizManager : MonoBehaviour
             }
         }
         else
+        {
             textWinInfo.text = "Seems like you got some answers wrong... try again!";
+            CheckFail.CheckLF(OnRetryBtnListner);
+        }
     }
-
+    void OnRetryBtnListner()
+    {
+        retryButton.onClick = new Button.ButtonClickedEvent();
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            if (isGreenDoorQuiz)
+                OnNextClickforGreenDoor();
+            else
+                OnNextClickforRedDoor();
+        });
+    }
     private void OnEnable()
     {
         //nextButton?.onClick.AddListener(() => OnNextClick());

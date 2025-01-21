@@ -1,106 +1,10 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
 using TMPro;
 
 public class WordRandomizer : MonoBehaviour
 {
-    private List<string> allWords = new()
-    {
-        "Ant",
-        "Rat",
-        "Ten",
-        "Son",
-        "Net",
-        "Eat",
-        "Ran",
-        "Are",
-        "Set",
-        "Sat",
-        "Art",
-        "Ore",
-        "Era",
-        "Rate",
-        "Sane",
-        "Tear",
-        "Rent",
-        "Note",
-        "Earn",
-        "Rose",
-        "Oats",
-        "Nest",
-        "Nose",
-        "Stare",
-        "Rates",
-        "Notes",
-        "Roast",
-        "Earns",
-        "Tones",
-        "Stone",
-        "Stern",
-        "Astern",
-        "Toners",
-        "Sensors",
-        "Fit",
-        "Ifs",
-        "Its",
-        "Oft",
-        "Sis",
-        "Sit",
-        "Sot",
-        "Fist",
-        "Fits",
-        "Sift",
-        "Sits",
-        "Soft",
-        "Sots",
-        "Toss",
-        "Fists",
-        "Foist",
-        "Sifts",
-        "Foists",
-        "Helmet",
-        "Eel",
-        "Elm",
-        "Hew",
-        "Lee",
-        "Let",
-        "Met",
-        "Tee",
-        "The",
-        "Heel",
-        "Helm",
-        "Heme",
-        "Meet",
-        "Melt",
-        "Mete",
-        "Team",
-        "Thee",
-        "Them",
-        "Theme",
-        "Not",
-        "Raw",
-        "Wards",
-        "Ads",
-        "Rad",
-        "Sad",
-        "Saw",
-        "Wad",
-        "War",
-        "Was",
-        "Draw",
-        "Rads",
-        "Wads",
-        "Ward",
-        "Wars",
-        "Award",
-        "Draws",
-        "Sward",
-        "Awards"
-    };
-
-
     public TextMeshProUGUI[] buttonTextFields;
     [SerializeField] private TextMeshProUGUI displayWordText, hintText, timerText, scoreText;
     [SerializeField] private GameObject tickMark, clearButton, messageInfo;
@@ -110,17 +14,25 @@ public class WordRandomizer : MonoBehaviour
     private string formedWord = "";
     private List<char> selectedLetters;
     private float timer = 180f;
-    public int score = -1;
+    public int score = 0;
+
+    // Predefined valid words
+    private List<string> validWords = new List<string>
+    {
+        "raw", "wards", "ads", "rad", "sad", "saw", "wad", "war", "was",
+        "draw", "rads", "wads", "ward", "wars", "award", "draws", "sward", "awards"
+    };
 
     void Start()
     {
-        //UpdateScore(0);
         RandomizeLetters();
         clearButton.SetActive(false); // Hide clear button initially
         messageInfo.SetActive(false);
-        BGMCtrl.instance?.Play_BGM(true);
     }
-
+    public bool isAllWordsFormed()
+    {
+        return matchedWords.Count == validWords.Count;
+    }
     void RandomizeLetters()
     {
         displayWordText.text = "";
@@ -128,7 +40,9 @@ public class WordRandomizer : MonoBehaviour
         audioSource.Stop();
 
         matchedWords.Clear();
-        selectedLetters = GetRandomValidLetters(7);
+
+        // Predefined letters R, A, S, A, D, W
+        selectedLetters = new List<char> { 'R', 'A', 'S', 'A', 'D', 'W' };
 
         for (int i = 0; i < buttonTextFields.Length; i++)
         {
@@ -144,24 +58,6 @@ public class WordRandomizer : MonoBehaviour
 
         formedWord = "";
         clearButton.SetActive(false); // Hide the clear button when letters are randomized
-    }
-
-    List<char> GetRandomValidLetters(int letterCount)
-    {
-        HashSet<char> selectedLettersSet = new HashSet<char>();
-
-        while (selectedLettersSet.Count < letterCount)
-        {
-            string randomWord = allWords[Random.Range(0, allWords.Count)];
-            foreach (char letter in randomWord.ToLower())
-            {
-                selectedLettersSet.Add(letter);
-                if (selectedLettersSet.Count >= letterCount)
-                    break;
-            }
-        }
-
-        return selectedLettersSet.ToList().OrderBy(c => Random.value).ToList();
     }
 
     public void OnButtonPressed(int buttonIndex)
@@ -184,9 +80,8 @@ public class WordRandomizer : MonoBehaviour
     IEnumerator CheckIfWordMatches()
     {
         string formedWordLower = formedWord.ToLower();
-        List<string> lowerCaseAllWords = allWords.Select(word => word.ToLower()).ToList();
 
-        if (lowerCaseAllWords.Contains(formedWordLower) && !matchedWords.Contains(formedWordLower))
+        if (validWords.Contains(formedWordLower) && !matchedWords.Contains(formedWordLower))
         {
             messageInfo.SetActive(false);
 
@@ -220,18 +115,18 @@ public class WordRandomizer : MonoBehaviour
     {
         switch (length)
         {
-            case 3: return 1;
-            case 4: return 2;
-            case 5: return 3;
-            case 6: return 5;
-            case 7: return 10;
+            case 3: return 10;
+            case 4: return 20;
+            case 5: return 50;
+            case 6: return 80;
+            case 7: return 120;
             default: return 0;
         }
     }
 
     void UpdateScore(int points)
     {
-        score += 1;
+        score += points;
         scoreText.text = "Score: " + score;
     }
 
@@ -246,12 +141,11 @@ public class WordRandomizer : MonoBehaviour
 
     public void OnHintPressed()
     {
-        // Show a random hint from the word list
-        //List<string> lowerCaseAllWords = allWords.Select(word => word.ToLower()).ToList();
-        //string randomHint = lowerCaseAllWords[Random.Range(0, lowerCaseAllWords.Count)];
-        //hintText.text = randomHint;
-        //audioSource.Play();
-        //Invoke(nameof(DisableHint), 2f);
+        // Show a random hint from the valid word list
+        string randomHint = validWords[Random.Range(0, validWords.Count)];
+        hintText.text = "Hint: " + randomHint;
+        audioSource.Play();
+        Invoke(nameof(DisableHint), 2f);
     }
 
     void DisableHint()
