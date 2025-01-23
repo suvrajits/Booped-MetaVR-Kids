@@ -1,5 +1,6 @@
 using com.GoliveGames.common;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PipeTimerManager : MonoBehaviour
@@ -52,7 +53,7 @@ public class PipeTimerManager : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             restartButton.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     [SerializeField] Button retryButton;

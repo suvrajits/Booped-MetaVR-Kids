@@ -97,6 +97,8 @@ public class StateCapitalGameManager : MonoBehaviour
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
         BGMCtrl.instance?.Play_BGM(true);
+        CheckFail.ResetLFCount();
+
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;

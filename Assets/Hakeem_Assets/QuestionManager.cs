@@ -144,7 +144,7 @@ public class QuestionManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
             checkAnswerButton.interactable = false;
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()

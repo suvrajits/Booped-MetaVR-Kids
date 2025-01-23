@@ -165,7 +165,7 @@ public class QuizManager : MonoBehaviour
         else
         {
             textWinInfo.text = "Seems like you got some answers wrong... try again!";
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()

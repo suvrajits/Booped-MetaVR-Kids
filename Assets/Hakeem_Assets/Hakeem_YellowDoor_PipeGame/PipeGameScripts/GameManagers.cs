@@ -72,6 +72,7 @@ public class GameManagers : MonoBehaviour
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        CheckFail.ResetLFCount();
 
         Button.onClick.AddListener(() => 
         {

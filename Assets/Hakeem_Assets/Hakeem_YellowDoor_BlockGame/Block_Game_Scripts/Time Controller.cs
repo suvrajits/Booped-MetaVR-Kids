@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class TimerController : MonoBehaviour
 {
@@ -69,7 +70,7 @@ public class TimerController : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()

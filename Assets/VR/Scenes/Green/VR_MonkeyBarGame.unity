@@ -11884,7 +11884,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &522461745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32190,6 +32190,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4340718354056697206, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_DoorFinishType
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

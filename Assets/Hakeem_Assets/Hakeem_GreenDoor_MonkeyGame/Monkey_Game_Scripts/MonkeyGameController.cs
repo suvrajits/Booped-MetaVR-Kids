@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class MonkeyGameController : MonoBehaviour
 {
@@ -109,7 +110,7 @@ public class MonkeyGameController : MonoBehaviour
                     losePanel.SetActive(true);
                     restartButton.gameObject.SetActive(true);
                     ShuffleNumbers();
-                    CheckFail.CheckLF(OnRetryBtnListner);
+                    CheckFail.CheckLF(OnRetryBtnListner,SceneManager.GetActiveScene().name);
                 }
             }
         }

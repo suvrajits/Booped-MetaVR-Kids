@@ -14,8 +14,10 @@ public class PlayerProgressionHelper : MonoBehaviour
         if (instance) instance = null;
     }
     Action OnAPIResponse;
+    int game_id;
     public void UpdateProgression(int doorID, int gameID, Action OnAPIResponse)
     {
+       // game_id = gameID;
         string apiUrl = "http://13.61.176.180/api/update-progress";
         
         WWWForm form = new();
@@ -31,6 +33,7 @@ public class PlayerProgressionHelper : MonoBehaviour
     {
         this.OnAPIResponse?.Invoke();
         Debug.Log("UpdateProgression successfully: " + response);
+        //GetGameProgression.SetGameID(game_id);
     }
 
     private void OnError(string error)

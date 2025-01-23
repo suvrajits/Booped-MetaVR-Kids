@@ -15,6 +15,7 @@ public class WordRandomizer : MonoBehaviour
     private List<char> selectedLetters;
     private float timer = 180f;
     public int score = 0;
+    public WordGameManager wordGameManager;
 
     // Predefined valid words
     private List<string> validWords = new List<string>
@@ -76,7 +77,8 @@ public class WordRandomizer : MonoBehaviour
             StartCoroutine(CheckIfWordMatches());
         }
     }
-
+    [SerializeField] TextMeshProUGUI textWordsMatched;
+    int wordsMatched;
     IEnumerator CheckIfWordMatches()
     {
         string formedWordLower = formedWord.ToLower();
@@ -88,11 +90,16 @@ public class WordRandomizer : MonoBehaviour
             tickMark.SetActive(true);
             clearButton.SetActive(false);
             audioSource.Play();
-
+            wordsMatched++;
+            textWordsMatched.text = wordsMatched + " / 18";
             UpdateScore(GetPointsForWordLength(formedWord.Length));
 
             matchedWords.Add(formedWordLower);
-
+            if(isAllWordsFormed())
+            {
+                StaticVariables.canStopTimer = true;
+                wordGameManager.ShowWinPanel(isAllWordsFormed());
+            }
             yield return new WaitForSeconds(1f);
             formedWord = "";
             displayWordText.text = "";

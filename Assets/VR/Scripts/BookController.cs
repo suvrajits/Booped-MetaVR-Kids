@@ -22,9 +22,16 @@ public class BookController : MonoBehaviour
     private int currentIndex = 0;  // Index to track current page pair
     private Sprite[] currentChapterPages;
     [SerializeField] bool isHomePage;
-
+    private void OnEnable()
+    {
+        for (int i = 0; i < chapterBtns.Length; i++)
+        {
+            chapterBtns[i].interactable = false;
+        }
+    }
     void Start()
     {
+        
         // Assign button actions
         for (int i = 0; i < chapterBtns.Length; i++)
         {

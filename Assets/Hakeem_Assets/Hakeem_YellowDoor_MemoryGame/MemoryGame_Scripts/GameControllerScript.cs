@@ -53,6 +53,8 @@ public class GameControllerScript : MonoBehaviour
 
     private void Start()
     {
+        CheckFail.ResetLFCount();
+
         StaticVariables.canStopTimer = true;
         sendToFireButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
@@ -182,7 +184,7 @@ public class GameControllerScript : MonoBehaviour
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
                 losePanel.SetActive(true);
                 restartButton.SetActive(true);
-                CheckFail.CheckLF(OnRetryBtnListner);
+                CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
             }
         }
     }

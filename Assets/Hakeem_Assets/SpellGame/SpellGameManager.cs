@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI; 
 using System.Collections.Generic;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class SpellGameManager : MonoBehaviour
 {
@@ -164,7 +165,7 @@ public class SpellGameManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             canTimerRun = false;
             losePanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()

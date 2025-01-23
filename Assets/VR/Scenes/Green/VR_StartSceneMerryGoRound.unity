@@ -22074,6 +22074,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_DoorFinishType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6987711399591982573, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0

@@ -7940,6 +7940,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 176393386}
     m_Modifications:
+    - target: {fileID: 1360208781982043100, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2667854189579791378}
+    - target: {fileID: 1360208781982043100, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnCloseBook
+      objectReference: {fileID: 0}
+    - target: {fileID: 1360208781982043100, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CheckBookStatus, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441998851600184343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962247827131939695, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 237.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962247827131939695, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 142.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3766876456981816191, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_Interactable
       value: 0
@@ -31619,7 +31643,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1111063693
 RectTransform:
   m_ObjectHideFlags: 0
@@ -61303,6 +61327,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2847669332110052519, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
   m_PrefabInstance: {fileID: 2667854189579791376}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2667854189579791378 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8424819783323439187, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
+  m_PrefabInstance: {fileID: 2667854189579791376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea38072790c3b54892371e1c16ad0e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2780586406672667973
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class Timer : MonoBehaviour
 {
@@ -72,7 +73,7 @@ public class Timer : MonoBehaviour
             isTimerRunning = false;
             isGameEnded = true;
             GameOverPanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
 

@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class GameTimer : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class GameTimer : MonoBehaviour
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MapOnTheWall");
         BGMCtrl.instance?.Play_BGM(true);
+        CheckFail.ResetLFCount();
 
         StaticVariables.canStopTimer = true;
         currentTime = startTime;
@@ -123,7 +125,7 @@ public class GameTimer : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             Debug.Log("Timer has ended!");
             losePanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
             isGameEnded = true;
         }
     }

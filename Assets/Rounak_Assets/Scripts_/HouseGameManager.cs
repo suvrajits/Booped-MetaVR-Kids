@@ -27,7 +27,7 @@ public class HouseGameManager : MonoBehaviour
             }
             else
             {
-                CheckFail.CheckLF(OnRetryBtnListner);
+                CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
                 myText.text = "Incorrect!";
                 if (IncorrectPanel != null)
                 {
@@ -62,6 +62,8 @@ public class HouseGameManager : MonoBehaviour
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
         StaticVariables.isFirstTime = 1;
+        CheckFail.ResetLFCount();
+
         BGMCtrl.instance?.Play_BGM(true);
         nextButton.onClick.AddListener(() =>
         {

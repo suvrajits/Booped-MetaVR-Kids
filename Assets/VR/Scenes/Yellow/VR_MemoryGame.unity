@@ -1478,6 +1478,7 @@ MonoBehaviour:
   buttonComponent: {fileID: 700071278}
   gameController: {fileID: 146065182}
   fireTarget: {fileID: 0}
+  _spriteId: 0
   imageUnknown: {fileID: 21300000, guid: ed35d245a0473c1469b886d96ac5479d, type: 3}
 --- !u!114 &700071278
 MonoBehaviour:

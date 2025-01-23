@@ -3,6 +3,7 @@ using TMPro;
 using System.Collections;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class WordGameManager : MonoBehaviour
 {
@@ -74,7 +75,7 @@ public class WordGameManager : MonoBehaviour
             else
             {
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
-                CheckFail.CheckLF(OnRetryBtnListner);
+                CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
             }
         }
     }

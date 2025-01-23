@@ -71,7 +71,7 @@ public class RedGameCtrl : MonoBehaviour
     [SerializeField] GameObject tickMark;
     [SerializeField] AudioSource tickAudio;
     [SerializeField] TextMeshProUGUI headingText;
-    [SerializeField] GameObject textField,nextSceneBtn;
+    [SerializeField] GameObject textField, nextSceneBtn;
 
     int currentQuestionIndex;
 
@@ -87,8 +87,14 @@ public class RedGameCtrl : MonoBehaviour
         answerInput.text = "";
     }
     int songID, starCount;
+    [SerializeField] RedDoorGameAPIHelper redDoorGameAPIHelper;
     public void OnNextClick()
     {
+        string starName = songID == 0 ? "Find My Way" : "Eazy Peazy";
+        string ans = answerInput.text;
+        int qnNum = (currentQuestionIndex + 1);
+        redDoorGameAPIHelper.SubmitAnswer(starName, qnNum.ToString(), ans);
+
         currentQuestionIndex++;
         answerInput.text = string.Empty;
         int totalQn = songID == 0 ? questionsFindHome.Length : questionsEeazyPeazy.Length;

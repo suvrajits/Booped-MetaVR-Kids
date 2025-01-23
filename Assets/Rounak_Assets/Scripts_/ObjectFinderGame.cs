@@ -40,6 +40,7 @@ public class ObjectFinderGame : MonoBehaviour
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
+        CheckFail.ResetLFCount();
 
         nextButton.onClick.AddListener(() =>
         {
