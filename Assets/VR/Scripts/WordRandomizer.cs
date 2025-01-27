@@ -109,7 +109,7 @@ public class WordRandomizer : MonoBehaviour
         else if (matchedWords.Contains(formedWordLower))
         {
             // Word already matched, show message
-            messageInfo.SetActive(true);
+            //messageInfo.SetActive(true);
         }
         else if (formedWord.Length >= selectedLetters.Count + 1)
         {

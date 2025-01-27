@@ -22,6 +22,8 @@ public class MainMenuGameManager : MonoBehaviour
     [SerializeField] GameObject apiBufferObj;
     [SerializeField] GameObject apiResponseObj;
     [SerializeField] TextMeshProUGUI apiResponseTxt;
+
+ 
     public void SetAPIBufferObj(bool status)
     {
         apiBufferObj.SetActive(status);
@@ -106,6 +108,7 @@ public class MainMenuGameManager : MonoBehaviour
         //    EnableLoginPage();
         //}
         //else
+    
         {
             EnableDoorScreen();
             loginPage.SetActive(false);
@@ -113,6 +116,7 @@ public class MainMenuGameManager : MonoBehaviour
 
             if (isGameOver) // Full GameOver
             {
+             
                 doorLobby?.SetActive(true);
             }
             else
@@ -318,6 +322,7 @@ public class MainMenuGameManager : MonoBehaviour
 
     void EnableDoorScreen()
     {
+        
         for (int i = 0; i < allDoorObj.Length; i++)
         {
             allDoorObj[i].SetActive(!isGameOver);
@@ -332,6 +337,7 @@ public class MainMenuGameManager : MonoBehaviour
 
     public void InitScene()
     {
+        
         StaticVariables.isGameOver = false;
         StaticVariables.EnableBookBtn = 0;
         StaticVariables.canShowQuizforGreen = false;
@@ -339,16 +345,27 @@ public class MainMenuGameManager : MonoBehaviour
         StaticVariables.canShowDoorLobby = false;
         PlayerPrefs.SetInt("audioStatus_" + 0, 0);
         PlayerPrefs.SetInt("audioStatus_" + 1, 0);
+        PlayerProgressionHelper.instance.UpdateProgression(0, 0, ShowGameStartDoor);
         //PlayerPrefs.DeleteAll();
         //CheckandEnableScreen();
         //CallAPItogetProgress();
-        ShowGameStartDoor();
+        //ShowGameStartDoor();
     }
+
+
 
     void ShowGameStartDoor()
     {
         forestEnvi.SetActive(true);
         doorLobby.SetActive(false);
+        for (int i = 0; i < woodenDoorObj.Length; i++)
+        {
+            woodenDoorObj[i].SetActive(false);
+        }
+        for (int i = 0; i < allDoorObj.Length; i++)
+        {
+            allDoorObj[i].SetActive(true);
+        }
     }
 
     [SerializeField] GameObject directionPopup;

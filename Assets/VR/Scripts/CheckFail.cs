@@ -13,7 +13,7 @@ public class CheckFail : MonoBehaviour
         }
 
         lfCount++;
-        if (lfCount == 2)
+        if (lfCount == 3)
         {
             lfCount = 0;
             OnRetryBtn?.Invoke();
