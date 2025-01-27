@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class MonkeyGameController : MonoBehaviour
 {
@@ -109,7 +110,7 @@ public class MonkeyGameController : MonoBehaviour
                     losePanel.SetActive(true);
                     restartButton.gameObject.SetActive(true);
                     ShuffleNumbers();
-                    CheckFail.CheckLF(OnRetryBtnListner);
+                    CheckFail.CheckLF(OnRetryBtnListner,SceneManager.GetActiveScene().name);
                 }
             }
         }
@@ -127,14 +128,15 @@ public class MonkeyGameController : MonoBehaviour
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MonkeyBarGame");
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 1;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 1);
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 1, LoadNextScene);
         });
     }
+   
     private void ResetSelection()
     {
         firstSelected = null;
@@ -171,9 +173,12 @@ public class MonkeyGameController : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 1;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 1);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 1, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
     }
 }

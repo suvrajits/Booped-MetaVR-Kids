@@ -72,14 +72,18 @@ public class GameManagers : MonoBehaviour
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        CheckFail.ResetLFCount();
 
         Button.onClick.AddListener(() => 
         {
             StaticVariables.unlockedYellowDoorGames = 7;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 7);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 7,LoadNextScene);
         }
         );
+    }
+
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
     }
 }

@@ -71,5 +71,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/VR/Scenes/RedDoorGames/VR_FinishingScene_Red.unity
     guid: 3e64075198f8b4949841b469d6f7619e
+  - enabled: 1
+    path: Assets/VR/Scenes/Yellow/VR_PipeGame.unity
+    guid: 426fefe7a2ac0ca4baccf4ac5225e917
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c03119c8b39fc9e408d76c588036aa55, type: 2}

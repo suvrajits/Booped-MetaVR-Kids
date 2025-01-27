@@ -40,17 +40,19 @@ public class ObjectFinderGame : MonoBehaviour
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
+        CheckFail.ResetLFCount();
 
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 5;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 5);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 5,LoadNextScene);
         }
         );
     }
-
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 5);
+    }
     public void ObjectFound()
     {
         foundObjectsCount++;

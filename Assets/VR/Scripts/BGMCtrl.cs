@@ -22,6 +22,12 @@ public class BGMCtrl : MonoBehaviour
             }
         }
         else
-            bgm.Stop();
+        {
+            if (bgm)
+            {
+                bgm.Stop();
+            }
+        }
+            
     }
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class Timer : MonoBehaviour
 {
@@ -72,7 +73,7 @@ public class Timer : MonoBehaviour
             isTimerRunning = false;
             isGameEnded = true;
             GameOverPanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
 
@@ -81,14 +82,17 @@ public class Timer : MonoBehaviour
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
+        retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
     }
     public void PauseTimer()
     {

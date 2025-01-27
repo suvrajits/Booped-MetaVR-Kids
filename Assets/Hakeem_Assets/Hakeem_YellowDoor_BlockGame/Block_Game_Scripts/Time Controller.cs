@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class TimerController : MonoBehaviour
 {
@@ -69,11 +70,12 @@ public class TimerController : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()
     {
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {
@@ -81,13 +83,20 @@ public class TimerController : MonoBehaviour
 #if UNITY_IOS
         StaticVariables.unlockedYellowDoorGames = 10;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+        PlayerProgressionHelper.instance.UpdateProgression(0, 10,LoadNextSceneIOS);
 #else
             StaticVariables.unlockedYellowDoorGames = 3;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 3);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 3, LoadNextScene);
 #endif
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+    }
+    void LoadNextSceneIOS()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
     }
     public void ResetTimer()
     {

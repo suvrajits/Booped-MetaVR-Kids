@@ -5,7 +5,7 @@ public class StartSceneMonkeyBar : MonoBehaviour
 {
     private void Start()
     {
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
     }
     public void OnStartButtonClick()
     {

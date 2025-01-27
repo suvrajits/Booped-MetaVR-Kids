@@ -10,6 +10,7 @@ public class CheckBookStatus : MonoBehaviour
 //        StaticVariables.EnableBookBtn = 1;
 //#endif
         btnBook.SetActive(StaticVariables.EnableBookBtn == 1);
+        //btnBook.SetActive(StaticVariables.EnableBookBtn == 1);
     }
 
     public void OnOpenBook()

@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI; 
 using System.Collections.Generic;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class SpellGameManager : MonoBehaviour
 {
@@ -164,20 +165,24 @@ public class SpellGameManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             canTimerRun = false;
             losePanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 2;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 2);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 2, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
     }
     private void OnEnable()
     {
@@ -186,9 +191,7 @@ public class SpellGameManager : MonoBehaviour
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 2;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 2);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 2, LoadNextScene);
         }
         );
     }

@@ -1,5 +1,6 @@
 using com.GoliveGames.common;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PipeTimerManager : MonoBehaviour
@@ -52,21 +53,25 @@ public class PipeTimerManager : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             restartButton.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     [SerializeField] Button retryButton;
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 7;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 7);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 7, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
     }
     public void RestartGame()
     {

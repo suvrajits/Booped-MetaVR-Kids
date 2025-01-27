@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public static bool canCheckRay;
     void Start()
     {
+        CheckFail.ResetLFCount();
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "BlockGame");
         BGMCtrl.instance?.Play_BGM(true);
 

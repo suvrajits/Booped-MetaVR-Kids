@@ -97,22 +97,24 @@ public class StateCapitalGameManager : MonoBehaviour
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
         BGMCtrl.instance?.Play_BGM(true);
+        CheckFail.ResetLFCount();
+
         nextButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
         }
         );
         nextButton2.onClick.AddListener(() =>
         {
             StaticVariables.unlockedYellowDoorGames = 6;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 6);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
         }
         );
+    }
+    void  LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
     }
     // Start is called before the first frame update
     void Start()

@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class GameTimer : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class GameTimer : MonoBehaviour
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MapOnTheWall");
         BGMCtrl.instance?.Play_BGM(true);
+        CheckFail.ResetLFCount();
 
         StaticVariables.canStopTimer = true;
         currentTime = startTime;
@@ -56,9 +58,8 @@ public class GameTimer : MonoBehaviour
             {
                 GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
                 StaticVariables.unlockedYellowDoorGames = 4;
-                PlayerProgressionHelper.instance.UpdateProgression(0, 4);
+                PlayerProgressionHelper.instance.UpdateProgression(0, 4, LoadNextScene);
 
-                SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
             });
         }
         else
@@ -67,7 +68,10 @@ public class GameTimer : MonoBehaviour
         }
     }
     #endregion
-
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+    }
     void Update()
     {
         if (StaticVariables.canStopTimer || StaticVariables.m_GameState!=StaticVariables.e_GameState.GamePlay)
@@ -121,20 +125,19 @@ public class GameTimer : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             Debug.Log("Timer has ended!");
             losePanel.SetActive(true);
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
             isGameEnded = true;
         }
     }
     void OnRetryBtnListner()
     {
+        retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {
             GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
             StaticVariables.unlockedYellowDoorGames = 4;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 4);
-
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 4);
+            PlayerProgressionHelper.instance.UpdateProgression(0, 4, LoadNextScene);
         });
     }
 }

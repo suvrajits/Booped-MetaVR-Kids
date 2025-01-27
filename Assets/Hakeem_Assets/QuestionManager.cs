@@ -144,30 +144,33 @@ public class QuestionManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
             checkAnswerButton.interactable = false;
-            CheckFail.CheckLF(OnRetryBtnListner);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
     }
     void OnRetryBtnListner()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
         Button restartButton = retryButton.GetComponent<Button>();
+        restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
         restartButton.onClick.AddListener(() =>
         {
             StaticVariables.unlockedGreenDoorGames = 3;
-            PlayerProgressionHelper.instance.UpdateProgression(1, 3);
+            PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
 
-            SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
         });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
     }
     public void OnNextClick()
     {
         //quizMainCanvas?.SetActive(false);
         StaticVariables.unlockedGreenDoorGames = 3;
-        PlayerProgressionHelper.instance.UpdateProgression(1, 3);
-
-        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
+        PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
     }
+
     private void OnEnable()
     {
         GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");

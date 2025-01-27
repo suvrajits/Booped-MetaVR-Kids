@@ -8,21 +8,33 @@ public class LoginPageCtrl : MonoBehaviour
     [SerializeField] TMP_InputField mailInput, passwordInput;
     [SerializeField] Button loginBtn;
     [SerializeField] GameObject verificationPage,logInPage;
+    [SerializeField] VerificationPageCtrl verificationPageCtrl;
 
     public void OnLoginClick()
     {
-        if (string.IsNullOrEmpty(mailInput.text) || string.IsNullOrEmpty(passwordInput.text))
-            return;
-        MainMenuGameManager.Instance.SetAPIBufferObj(true);
-        apiHelper.Login(mailInput.text,passwordInput.text);
+        if(InternetChecker.IsInternetAvailable())
+        {
+            if (string.IsNullOrEmpty(mailInput.text) || string.IsNullOrEmpty(passwordInput.text))
+                return;
+            StaticVariables.userPW = passwordInput.text;
+            verificationPageCtrl.email = mailInput.text;// Incase of not verified account
+            MainMenuGameManager.Instance.SetAPIBufferObj(true);
+            apiHelper.Login(mailInput.text, passwordInput.text);
+        }
+        else
+        {
+            InternetPopup.instance.EnableInternetPopup();
+        }
+        
     }
     public void OnLoginSuccess(string response)
     {
         // Store in the PlayerPref- mail and pw
         PlayerData apiresponse = JsonUtility.FromJson<PlayerData>(response);
-        PlayerPrefs.DeleteAll();
-
-        StaticVariables.userPW = passwordInput.text;
+        //PlayerPrefs.DeleteAll();
+        //if(StaticVariables.userPW == "")
+        //StaticVariables.userPW = passwordInput.text;
+        Debug.LogError("####  userPW = " + StaticVariables.userPW + " && "+ passwordInput.text);
         StaticVariables.userMail = apiresponse.email;
         StaticVariables.userName = apiresponse.name;
         MainMenuGameManager.Instance.UpdateAPIResponse(apiresponse);
@@ -44,9 +56,9 @@ public class LoginPageCtrl : MonoBehaviour
     }
     public void OnLogout()
     {
-        StaticVariables.userMail = string.Empty;
-        StaticVariables.userName = string.Empty;
-        StaticVariables.userPW = string.Empty;
+        StaticVariables.userMail = "";
+        StaticVariables.userName = "";
+        StaticVariables.userPW = "";
         logInPage.SetActive(true);
         mailInput.text = "";
         passwordInput.text = "";

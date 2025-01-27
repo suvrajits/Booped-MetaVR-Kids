@@ -29,12 +29,28 @@ public class RequestManager : MonoBehaviour
     // Generic method to make a POST request
     public void PostRequest(string url, Dictionary<string, string> formData, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
-        StartCoroutine(PostCoroutine(url, formData, onSuccess, onError, onTimeout));
+        if (InternetChecker.IsInternetAvailable())
+            StartCoroutine(PostCoroutine(url, formData, onSuccess, onError, onTimeout));
+        else
+        {
+            Debug.Log("---- Show No Internet Popup");
+            InternetPopup.instance.EnableInternetPopup(() =>
+            PostRequest(url, formData, onSuccess, onError, onTimeout)
+            );
+        }
     }
 
     public void PostRequest(string url, WWWForm form, Action<string> onSuccess, Action<string> onError, Action onTimeout)
     {
-        StartCoroutine(PostRequestCoroutine(url, form, onSuccess, onError, onTimeout));
+        if (InternetChecker.IsInternetAvailable())
+            StartCoroutine(PostRequestCoroutine(url, form, onSuccess, onError, onTimeout));
+        else
+        {
+            Debug.Log("---- Show No Internet Popup");
+            InternetPopup.instance.EnableInternetPopup(() =>
+            PostRequest(url, form, onSuccess, onError, onTimeout)
+            );
+        }
     }
 
     // Generic method to make a GET request
