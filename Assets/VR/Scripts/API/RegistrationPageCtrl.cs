@@ -10,7 +10,8 @@ public class RegistrationPageCtrl : MonoBehaviour
     [SerializeField] GameObject registrationPage, verificationPage;
 
     [SerializeField] VerificationPageCtrl verificationPageCtrl;
-    
+    [SerializeField] ResendVerificationPageCtrl resendverificationPageCtrl;
+
     public void OnEmailInputChanged()
     {
         passwordInput.interactable = true;
@@ -33,6 +34,9 @@ public class RegistrationPageCtrl : MonoBehaviour
         {
             Debug.Log("---- Open Login Page");
             verificationPageCtrl.email = mailInput.text;
+         
+
+
             MainMenuGameManager.Instance.SetAPIBufferObj(true);
             registrationAPIHelper.Register(nameInput.text, mailInput.text, password);
         }

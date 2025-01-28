@@ -151,7 +151,7 @@ public class RequestManager : MonoBehaviour
                 }
                 else
                 {
-                    onError?.Invoke(request.error);
+                    onError?.Invoke(request.downloadHandler.text);
                 }
             }
         }

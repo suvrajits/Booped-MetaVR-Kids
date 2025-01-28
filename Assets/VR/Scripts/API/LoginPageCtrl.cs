@@ -9,6 +9,7 @@ public class LoginPageCtrl : MonoBehaviour
     [SerializeField] Button loginBtn;
     [SerializeField] GameObject verificationPage,logInPage;
     [SerializeField] VerificationPageCtrl verificationPageCtrl;
+    [SerializeField] ResendVerificationPageCtrl resendverificationPageCtrl;
 
     public void OnLoginClick()
     {
