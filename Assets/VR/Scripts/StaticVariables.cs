@@ -9,7 +9,7 @@ public class StaticVariables
 
     public static int totalYellowDoorGames = 10;
     public static int totalGreenDoorGames = 4;
-
+    
 
     public enum e_GameState
     {
@@ -61,6 +61,18 @@ public class StaticVariables
         set
         {
             PlayerPrefs.SetInt("IsFirstTime", value);
+        }
+    }
+
+    public static int isYellowGameStarted
+    {
+        get
+        {
+            return PlayerPrefs.GetInt("isYellowGameStarted", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetInt("isYellowGameStarted", value);
         }
     }
     public static int unlockedYellowDoorGames

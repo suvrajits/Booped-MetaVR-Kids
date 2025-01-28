@@ -165,6 +165,16 @@ public class MainMenuGameManager : MonoBehaviour
                         loadingObj.SetActive(true);
                         LoadGameBasedOnServerResponse();
                     }
+                    else
+                    {
+                        if (StaticVariables.isYellowGameStarted == 1)
+                        {
+                            forestEnvi.SetActive(false);
+                            SetAPIBufferObj(true);
+                            loadingObj.SetActive(true);
+                            LoadGameBasedOnServerResponse();
+                        }
+                    }
                 }
             }
         }
