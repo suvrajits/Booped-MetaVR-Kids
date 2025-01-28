@@ -3,16 +3,18 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.unity3d.player"
     xmlns:tools="http://schemas.android.com/tools">
+
 	<uses-feature android:name="oculus.software.overlay_keyboard" android:required="true" />
-	<application>
-        <activity android:name="com.unity3d.player.UnityPlayerActivity"
+
+	<application android:extractNativeLibs="true">
+		<activity android:name="com.unity3d.player.UnityPlayerActivity"
                   android:theme="@style/UnityThemeSelector">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
-			<meta-data android:name="com.oculus.vr.focusaware" android:value="true="/>
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+			<meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+			<meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
 			<intent-filter>
 				<action android:name="android.intent.action.VIEW" />
 				<category android:name="android.intent.category.DEFAULT" />
@@ -20,5 +22,5 @@
 				<data android:scheme="com.creatersefzco.booped" />
 			</intent-filter>
 		</activity>
-    </application>
+	</application>
 </manifest>
