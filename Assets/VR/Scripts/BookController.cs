@@ -28,10 +28,6 @@ public class BookController : MonoBehaviour
         {
             chapterBtns[i].interactable = false;
         }
-    }
-    void Start()
-    {
-        
         // Assign button actions
         for (int i = 0; i < chapterBtns.Length; i++)
         {
@@ -41,7 +37,6 @@ public class BookController : MonoBehaviour
         ConfigureChapterButtons();
         LoadPagesForCurrentType(); // Load pages for the initial type
     }
-
     private void ConfigureChapterButtons()
     {
         if (!isHomePage)

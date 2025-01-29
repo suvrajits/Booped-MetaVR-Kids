@@ -347,7 +347,6 @@ public class MainMenuGameManager : MonoBehaviour
 
     public void InitScene()
     {
-        
         StaticVariables.isGameOver = false;
         StaticVariables.EnableBookBtn = 0;
         StaticVariables.canShowQuizforGreen = false;
@@ -356,6 +355,8 @@ public class MainMenuGameManager : MonoBehaviour
         PlayerPrefs.SetInt("audioStatus_" + 0, 0);
         PlayerPrefs.SetInt("audioStatus_" + 1, 0);
         PlayerProgressionHelper.instance.UpdateProgression(0, 0, ShowGameStartDoor);
+        apiResponse.player_progress.door_id = 0;
+        apiResponse.player_progress.game_id = 0;
         //PlayerPrefs.DeleteAll();
         //CheckandEnableScreen();
         //CallAPItogetProgress();
@@ -398,6 +399,7 @@ public class MainMenuGameManager : MonoBehaviour
     {
         //limboIntroObj.SetActive(StaticVariables.unlockedYellowDoorGames == 0);
         //SetLock(StaticVariables.unlockedYellowDoorGames == 0);
+        //Debug.LogError("apiResponse" + apiResponse.player_progress.door_id + " && " + apiResponse.player_progress.game_id);
         limboIntroObj.SetActive(apiResponse.player_progress.door_id == 0 && apiResponse.player_progress.game_id == 0);
         SetLock(apiResponse.player_progress.door_id == 0 && apiResponse.player_progress.game_id == 0);
     }
