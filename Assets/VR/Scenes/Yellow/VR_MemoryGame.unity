@@ -1245,11 +1245,11 @@ PrefabInstance:
       propertyPath: m_text
       value: "A series of cards will flash in front of you. Watch carefully! When
         they flip back over, you\u2019ll need to match pairs. Click on two cards
-        to flip them and see if they match"
+        to flip them and see if they match \"Throw them in the fire\""
       objectReference: {fileID: 0}
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
       propertyPath: m_fontSize
-      value: 63.1
+      value: 60.3
       objectReference: {fileID: 0}
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
       propertyPath: m_enableAutoSizing

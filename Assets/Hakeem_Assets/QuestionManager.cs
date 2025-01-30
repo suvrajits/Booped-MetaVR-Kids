@@ -103,7 +103,7 @@ public class QuestionManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI scoreText;
     void UpdateScore()
     {
-        score += 5;
+        score += 1000;
         if (scoreText)
             scoreText.text = "Score: " + score;
     }
@@ -157,7 +157,6 @@ public class QuestionManager : MonoBehaviour
         {
             StaticVariables.unlockedGreenDoorGames = 3;
             PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
-
         });
     }
     void LoadNextScene()

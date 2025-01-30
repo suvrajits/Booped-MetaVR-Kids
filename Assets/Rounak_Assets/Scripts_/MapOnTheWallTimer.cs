@@ -42,7 +42,7 @@ public class GameTimer : MonoBehaviour
     [SerializeField] TextMeshProUGUI scoreText;
     public void UpdateScore()
     {
-        score += 5;
+        score += 1000;
         if (scoreText)
             scoreText.text = "Score: " + score;
     }

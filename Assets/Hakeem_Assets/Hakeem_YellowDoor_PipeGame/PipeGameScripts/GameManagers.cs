@@ -16,7 +16,7 @@ public class GameManagers : MonoBehaviour
     {
         totalPipes = pipes.Length;
         correctedPipes = 0;
-        BGMCtrl.instance.Play_BGM(true);
+        BGMCtrl.instance?.Play_BGM(true);
 
         //foreach (var pipe in pipes)
         //{
@@ -71,7 +71,7 @@ public class GameManagers : MonoBehaviour
 
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
         CheckFail.ResetLFCount();
 
         Button.onClick.AddListener(() => 
