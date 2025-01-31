@@ -52,7 +52,7 @@ public class CanvasImageScript : MonoBehaviour
 
     public void SetToUnknownState()
     {
-        Debug.Log("Setting to unknown state.");
+        //Debug.Log("Setting to unknown state.");
         imageComponent.sprite = imageUnknown;
         imageComponent.enabled = true;
         isOpen = false;

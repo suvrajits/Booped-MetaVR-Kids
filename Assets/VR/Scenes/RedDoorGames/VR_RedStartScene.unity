@@ -7549,10 +7549,11 @@ MonoBehaviour:
   - How do you feel when you hear this instrumental piece?
   - When you hear this, do you want to close your eyes and listen? Do you want to
     lay back and relax?
-  blurbMsg: 'Life will bring you pain, hurt, and sadness. But it''s how and what
-    you do about it to make yourself feel better. The meaning of this song, Finding
-    Your Way Back Home is: Finding your way to peace and how you can turn it around
-    to feeling better. Be Kind!'
+  blurbMsg: "Life isn\u2019t always easy-you\u2019ll face pain, sadness, and many
+    tough moments. But what matters most is how you choose to handle these moments.
+    \u201CFind Your Way,\u201D is about discovering your own path to peace and learning
+    how to turn things around. Be kind to others, but don\u2019t forget to be kind
+    to yourself. You have the power to rise, heal, and shine."
   questionText: {fileID: 1557475417}
   answerInput: {fileID: 1147718535}
   nextQuestionBtn: {fileID: 1875492946}
