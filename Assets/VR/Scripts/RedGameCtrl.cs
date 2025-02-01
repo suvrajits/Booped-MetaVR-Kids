@@ -140,9 +140,9 @@ public class RedGameCtrl : MonoBehaviour
     {
         if (questionsCanvas.activeSelf)
         {
-            nextQuestionBtn.interactable = answerInput.text.Length > 3;
-            tickMark.SetActive(answerInput.text.Length > 3);
-            if (answerInput.text.Length == 3)
+            nextQuestionBtn.interactable = answerInput.text.Length > 6;
+            tickMark.SetActive(answerInput.text.Length > 6);
+            if (answerInput.text.Length == 6)
                 tickAudio.Play();
             else
                 tickAudio.Stop();

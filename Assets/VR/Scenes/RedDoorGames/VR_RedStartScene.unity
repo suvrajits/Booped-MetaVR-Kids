@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.020398054, g: 0.009778276, b: 0.023877723, a: 1}
+  m_IndirectSpecularColor: {r: 0.020399181, g: 0.009779339, b: 0.023882363, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -7542,7 +7542,7 @@ MonoBehaviour:
   - {fileID: 7782250207568101281}
   questionsCanvas: {fileID: 1445833912}
   questionsFindHome:
-  - Can you relate to this song, and why?
+  - "What did u like or did not like about\_this\_song."
   - When you feel sad, how do you change it to feel better?
   - What is the meaning of the title " Find Your Way Home?"
   questionsEeazyPeazy:
@@ -8031,7 +8031,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Songwriter :
 
-    James Franklin'
+    James Franklin Wade'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08, type: 2}
@@ -10514,7 +10514,8 @@ PrefabInstance:
       objectReference: {fileID: 1801793749}
     - target: {fileID: 1008640315860834857, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
       propertyPath: m_text
-      value: Click on the stars to listen to the songs and answer the questions
+      value: Listen to both songs in its entirety, and answer questions in order
+        to get the last 5 chapters.
       objectReference: {fileID: 0}
     - target: {fileID: 3879893139259176932, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
       propertyPath: m_Pivot.x
@@ -10615,6 +10616,10 @@ PrefabInstance:
     - target: {fileID: 6403405470488836275, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
       propertyPath: m_SizeDelta.x
       value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6403405470488836275, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 119
       objectReference: {fileID: 0}
     - target: {fileID: 8118859380182088675, guid: e6e1586a8a222e34e97a9db17b40d042, type: 3}
       propertyPath: m_Name
@@ -16625,6 +16630,10 @@ PrefabInstance:
     - target: {fileID: 1175679084401703654, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 608
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321017088987932126, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2847669332110052519, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_Pivot.x
