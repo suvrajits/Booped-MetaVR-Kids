@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 public enum GameState
 {
     Playing,
@@ -107,8 +107,9 @@ public class StateCapitalGameManager : MonoBehaviour
         );
         nextButton2.onClick.AddListener(() =>
         {
-            StaticVariables.unlockedYellowDoorGames = 6;
-            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            //StaticVariables.unlockedYellowDoorGames = 6;
+            //PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
         }
         );
     }

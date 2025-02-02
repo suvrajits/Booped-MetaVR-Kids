@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.44402242, g: 0.49316543, b: 0.5722324, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -3259,6 +3259,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stars (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2317023005657103857, guid: 31eb423326737a9469248f3150ea68cc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6517728562984369229, guid: 31eb423326737a9469248f3150ea68cc, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -5682,6 +5686,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -50
       objectReference: {fileID: 0}
+    - target: {fileID: 1391351925168247147, guid: 39a129448d75af442872d31a5431b27b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1540504065859690480, guid: 39a129448d75af442872d31a5431b27b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -5702,6 +5710,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2913822180485497834, guid: 39a129448d75af442872d31a5431b27b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3769370349402341769, guid: 39a129448d75af442872d31a5431b27b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -5733,6 +5745,10 @@ PrefabInstance:
     - target: {fileID: 4206463295303530950, guid: 39a129448d75af442872d31a5431b27b, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6075514708303217717, guid: 39a129448d75af442872d31a5431b27b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7433939223324063859, guid: 39a129448d75af442872d31a5431b27b, type: 3}
       propertyPath: m_Name

@@ -97,6 +97,7 @@ public class MainMenuGameManager : MonoBehaviour
     }
     bool isGameOver;
     public ServerPlayerProgress playerProgress;
+    [SerializeField] bool isTempGameOver;
     void CheckGameProgress()
     {
         playerProgress = apiResponse.player_progress;
@@ -108,7 +109,7 @@ public class MainMenuGameManager : MonoBehaviour
         //    EnableLoginPage();
         //}
         //else
-    
+        //isGameOver = isTempGameOver;
         {
             EnableDoorScreen();
             loginPage.SetActive(false);
@@ -116,7 +117,6 @@ public class MainMenuGameManager : MonoBehaviour
 
             if (isGameOver) // Full GameOver
             {
-             
                 doorLobby?.SetActive(true);
             }
             else
@@ -257,44 +257,6 @@ public class MainMenuGameManager : MonoBehaviour
                 }
             }
         }
-
-        #region Old_Code
-        /*if (StaticVariables.isGameOver)
-        {
-            doorLobby?.SetActive(true);
-            EnableDoorScreen();
-        }
-        else
-        {
-            EnableDoorScreen();
-            if (!StaticVariables.canShowQuizforGreen && !StaticVariables.canShowQuizforRed)
-            {
-                forestEnvi?.SetActive(!StaticVariables.canShowDoorLobby);
-                lockObj?.SetActive(!StaticVariables.canShowDoorLobby);
-                doorLobby?.SetActive(StaticVariables.canShowDoorLobby);
-                limboIntro_GreenDoor.SetActive(StaticVariables.canShowDoorLobby);
-            }
-            if (StaticVariables.canShowQuizforGreen)
-            {
-                doorLobby?.SetActive(true);
-                lockObj?.SetActive(false);
-                quizCanvasGreen.SetActive(true);
-                quizCanvasRed.SetActive(false);
-            }
-            if (StaticVariables.canShowQuizforRed)
-            {
-                quizCanvasGreen.SetActive(false);
-                limboIntro_GreenDoor.SetActive(false);
-                doorLobby?.SetActive(true);
-                lockObj?.SetActive(false);
-                quizCanvasRed.SetActive(true);
-            }
-            if (!StaticVariables.canShowDoorLobby && !StaticVariables.canShowQuizforGreen)
-            {
-                Invoke(nameof(EnableDirectionPopup), 1f);
-            }
-        }*/
-        #endregion
     }
     PlayerData apiResponse;
     public void UpdateAPIResponse(PlayerData apiResponse)
@@ -332,7 +294,6 @@ public class MainMenuGameManager : MonoBehaviour
 
     void EnableDoorScreen()
     {
-        
         for (int i = 0; i < allDoorObj.Length; i++)
         {
             allDoorObj[i].SetActive(!isGameOver);
@@ -352,6 +313,8 @@ public class MainMenuGameManager : MonoBehaviour
         StaticVariables.canShowQuizforGreen = false;
         StaticVariables.canShowQuizforRed = false;
         StaticVariables.canShowDoorLobby = false;
+        StaticVariables.isYellowGameStarted = 0;
+        StaticVariables.isFirstTime = 0;
         PlayerPrefs.SetInt("audioStatus_" + 0, 0);
         PlayerPrefs.SetInt("audioStatus_" + 1, 0);
         PlayerProgressionHelper.instance.UpdateProgression(0, 0, ShowGameStartDoor);

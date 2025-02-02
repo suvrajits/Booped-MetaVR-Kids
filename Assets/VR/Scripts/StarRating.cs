@@ -20,18 +20,18 @@ public class StarRating : MonoBehaviour
         if (timePercentage >= 50)
         {
             ShowStars(3);
-            scoreText.text = "Score : 30";
+            scoreText.text = "Score : 3000";
         }
         else if (timePercentage >= 30 && timePercentage < 50)
         {
             ShowStars(2);
-            scoreText.text = "Score : 20";
+            scoreText.text = "Score : 2000";
 
         }
         else if (timePercentage > 0 && timePercentage < 30)
         {
             ShowStars(1);
-            scoreText.text = "Score : 10";
+            scoreText.text = "Score : 1000";
 
         }
         else
