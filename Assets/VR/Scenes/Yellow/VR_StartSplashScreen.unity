@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 161471979}
-  m_IndirectSpecularColor: {r: 0.48308754, g: 0.5290419, b: 0.53247976, a: 1}
+  m_IndirectSpecularColor: {r: 0.48361707, g: 0.52906096, b: 0.53251773, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -33800,6 +33800,7 @@ MonoBehaviour:
   playerProgress:
     door_id: 0
     game_id: 0
+  isTempGameOver: 0
   directionPopup: {fileID: 8118859380073473295}
   limboIntroObj: {fileID: 8118859379954882873}
   Text_Warning: {fileID: 1859198641}
