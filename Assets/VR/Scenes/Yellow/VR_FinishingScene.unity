@@ -1274,6 +1274,10 @@ PrefabInstance:
       propertyPath: m_DoorFinishType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: redFinishPages.Array.data[11]
+      value: 
+      objectReference: {fileID: 21300000, guid: 997c2b4d5cf7c0c4094d3243a4646500, type: 3}
     - target: {fileID: 6987711399591982573, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 1694

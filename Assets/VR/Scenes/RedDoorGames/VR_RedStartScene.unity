@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.020399181, g: 0.009779339, b: 0.023882363, a: 1}
+  m_IndirectSpecularColor: {r: 0.020398054, g: 0.009778276, b: 0.023877723, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -7547,8 +7547,7 @@ MonoBehaviour:
   - What is the meaning of the title " Find Your Way Home?"
   questionsEeazyPeazy:
   - How do you feel when you hear this instrumental piece?
-  - When you hear this, do you want to close your eyes and listen? Do you want to
-    lay back and relax?
+  - When you lay back and relax, what do you hear and feel?
   blurbMsg: "Life isn\u2019t always easy-you\u2019ll face pain, sadness, and many
     tough moments. But what matters most is how you choose to handle these moments.
     \u201CFind Your Way,\u201D is about discovering your own path to peace and learning
