@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.48308754, g: 0.5290419, b: 0.53247976, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1230,8 +1230,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 941212806}
   mobileControls: {fileID: 1237081181}
-  canvas: {fileID: 0}
-  mobileCam: {fileID: 0}
+  canvas: {fileID: 186886688}
+  mobileCam: {fileID: 820200085}
 --- !u!4 &70572392
 Transform:
   m_ObjectHideFlags: 0
@@ -14309,6 +14309,7 @@ GameObject:
   - component: {fileID: 820200085}
   - component: {fileID: 820200084}
   - component: {fileID: 820200087}
+  - component: {fileID: 820200088}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -14402,6 +14403,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &820200088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820200083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80687b694a377564fb377d58ed0304ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 0.5
+  zoomSpeed: 0.5
+  minFOV: 20
+  maxFOV: 60
+  dragSpeed: 0.5
+  offsetX: 2
+  offsetY: 2
 --- !u!1001 &824269582
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16198,7 +16218,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7313654230448209575, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20839,7 +20859,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1237081182
 Transform:
   m_ObjectHideFlags: 0

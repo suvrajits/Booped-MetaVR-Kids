@@ -6,10 +6,11 @@ public class StaticVariables
     public static bool canShowQuizforRed = false;
     public static bool isGameOver = false;
     public static bool canStopTimer = false;
+    public static bool isBookOpened = false;
 
     public static int totalYellowDoorGames = 10;
     public static int totalGreenDoorGames = 4;
-    
+
 
     public enum e_GameState
     {

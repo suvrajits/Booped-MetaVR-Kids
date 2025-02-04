@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 161471979}
-  m_IndirectSpecularColor: {r: 0.48361707, g: 0.52906096, b: 0.53251773, a: 1}
+  m_IndirectSpecularColor: {r: 0.48339683, g: 0.5292768, b: 0.53205, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2890,7 +2890,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7313654230448209575, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22675,6 +22675,7 @@ GameObject:
   - component: {fileID: 816184935}
   - component: {fileID: 816184937}
   - component: {fileID: 816184936}
+  - component: {fileID: 816184938}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -22756,6 +22757,25 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &816184938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 816184934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80687b694a377564fb377d58ed0304ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 0.5
+  zoomSpeed: 0.5
+  minFOV: 20
+  maxFOV: 60
+  dragSpeed: 0.5
+  offsetX: 2
+  offsetY: 1
 --- !u!1 &817604944
 GameObject:
   m_ObjectHideFlags: 0
@@ -47114,8 +47134,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 111557637}
   mobileControls: {fileID: 2116416013}
-  canvas: {fileID: 0}
-  mobileCam: {fileID: 0}
+  canvas: {fileID: 1404127246}
+  mobileCam: {fileID: 816184937}
 --- !u!4 &1647067569
 Transform:
   m_ObjectHideFlags: 0
@@ -61728,7 +61748,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2116416014
 Transform:
   m_ObjectHideFlags: 0

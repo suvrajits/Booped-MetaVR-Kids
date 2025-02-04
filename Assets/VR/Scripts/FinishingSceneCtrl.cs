@@ -43,11 +43,13 @@ public class FinishingSceneCtrl : MonoBehaviour
         btnBook.GetComponent<Button>().interactable = false;
         particleObj.SetActive(false);
         bookObj.SetActive(true);
+        StaticVariables.isBookOpened = true;
     }
 
     public void OnCloseBook()
     {
         Debug.Log("---- OnCloseBook");
+        StaticVariables.isBookOpened = false;
         btnBook.GetComponent<Button>().interactable = true;
         bookObj.SetActive(false);
     }
