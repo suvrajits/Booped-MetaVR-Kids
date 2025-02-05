@@ -74,5 +74,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_PipeGame.unity
     guid: 426fefe7a2ac0ca4baccf4ac5225e917
+  - enabled: 1
+    path: Assets/Hakeem_Assets/_Scenes/BlockGame.unity
+    guid: a69dc29a1dc0e482fb25df621e581fc1
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c03119c8b39fc9e408d76c588036aa55, type: 2}

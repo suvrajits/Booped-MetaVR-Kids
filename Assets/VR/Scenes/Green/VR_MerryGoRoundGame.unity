@@ -7703,7 +7703,7 @@ MonoBehaviour:
   maxFOV: 60
   dragSpeed: 0.5
   offsetX: 2
-  offsetY: 2
+  offsetY: 1
 --- !u!1001 &466546212
 PrefabInstance:
   m_ObjectHideFlags: 0

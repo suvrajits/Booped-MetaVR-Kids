@@ -80,8 +80,8 @@ public class TimerController : MonoBehaviour
         restartButton.onClick.AddListener(() =>
         {
             Time.timeScale = 1;
-#if UNITY_IOS
-        StaticVariables.unlockedYellowDoorGames = 10;
+#if UNITY_IOS || UNITY_ANDROID
+            StaticVariables.unlockedYellowDoorGames = 10;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
         PlayerProgressionHelper.instance.UpdateProgression(0, 10,LoadNextSceneIOS);
 #else

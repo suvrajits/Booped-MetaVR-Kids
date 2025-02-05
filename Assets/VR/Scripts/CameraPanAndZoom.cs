@@ -29,8 +29,8 @@ public class CameraPanAndZoom : MonoBehaviour
 
     void Update()
     {
-        if (!StaticVariables.isBookOpened)
-            return;
+        //if (!StaticVariables.isBookOpened)
+        //    return;
 
         //HandleTouchInput();
         HandleMouseInput();

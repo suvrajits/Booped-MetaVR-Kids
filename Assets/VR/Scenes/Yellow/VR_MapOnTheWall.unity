@@ -852,6 +852,7 @@ GameObject:
   - component: {fileID: 130964592}
   - component: {fileID: 130964591}
   - component: {fileID: 130964590}
+  - component: {fileID: 130964594}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -945,6 +946,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1834001867}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &130964594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130964589}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80687b694a377564fb377d58ed0304ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 0.5
+  zoomSpeed: 0.5
+  minFOV: 20
+  maxFOV: 60
+  dragSpeed: 0.5
+  offsetX: 1.5
+  offsetY: 1.5
 --- !u!1001 &194940750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7235,7 +7255,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7313654230448209575, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10212,7 +10232,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1834001867
 Transform:
   m_ObjectHideFlags: 0
@@ -11562,8 +11582,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 1442339214}
   mobileControls: {fileID: 1834001866}
-  canvas: {fileID: 0}
-  mobileCam: {fileID: 0}
+  canvas: {fileID: 318602870}
+  mobileCam: {fileID: 130964592}
 --- !u!4 &2146669426
 Transform:
   m_ObjectHideFlags: 0

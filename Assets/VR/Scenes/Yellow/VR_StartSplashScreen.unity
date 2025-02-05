@@ -22774,7 +22774,7 @@ MonoBehaviour:
   minFOV: 20
   maxFOV: 60
   dragSpeed: 0.5
-  offsetX: 2
+  offsetX: 1.5
   offsetY: 1
 --- !u!1 &817604944
 GameObject:
@@ -47135,6 +47135,7 @@ MonoBehaviour:
   vrControls: {fileID: 111557637}
   mobileControls: {fileID: 2116416013}
   canvas: {fileID: 1404127246}
+  canvas1: {fileID: 0}
   mobileCam: {fileID: 816184937}
 --- !u!4 &1647067569
 Transform:

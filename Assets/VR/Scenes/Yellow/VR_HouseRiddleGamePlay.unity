@@ -10096,8 +10096,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 1691161517}
   mobileControls: {fileID: 1306201787}
-  canvas: {fileID: 0}
-  mobileCam: {fileID: 0}
+  canvas: {fileID: 381963478}
+  mobileCam: {fileID: 1287281156}
 --- !u!4 &1289660317
 Transform:
   m_ObjectHideFlags: 0

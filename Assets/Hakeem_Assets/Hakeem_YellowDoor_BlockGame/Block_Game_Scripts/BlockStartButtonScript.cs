@@ -9,7 +9,7 @@ public class BlockStartButtonScript : MonoBehaviour
     }
     public void OnStartButtonClick()
     {
-#if UNITY_IOS
+#if UNITY_IOS || UNITY_ANDROID
         SceneManager.LoadScene("BlockGame");
 #else
         SceneManager.LoadScene("VR_BlockGame");

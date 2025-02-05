@@ -50,7 +50,7 @@ public class Finish : MonoBehaviour
     private void OnNextButtonClicked()
     {
         Time.timeScale = 1;
-#if UNITY_IOS
+#if UNITY_IOS || UNITY_ANDROID
         StaticVariables.unlockedYellowDoorGames = 10;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
         PlayerProgressionHelper.instance.UpdateProgression(0, 10,LoadNextSceneIOS);

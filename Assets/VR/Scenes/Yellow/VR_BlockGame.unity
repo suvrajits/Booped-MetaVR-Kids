@@ -7597,7 +7597,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2000635962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7613,6 +7613,7 @@ MonoBehaviour:
   vrControls: {fileID: 1588903023}
   mobileControls: {fileID: 1210383315}
   canvas: {fileID: 0}
+  canvas1: {fileID: 0}
   mobileCam: {fileID: 0}
 --- !u!4 &2000635963
 Transform:
