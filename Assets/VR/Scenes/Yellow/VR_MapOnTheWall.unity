@@ -953,7 +953,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 130964589}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80687b694a377564fb377d58ed0304ce, type: 3}
   m_Name: 
@@ -11583,6 +11583,7 @@ MonoBehaviour:
   vrControls: {fileID: 1442339214}
   mobileControls: {fileID: 1834001866}
   canvas: {fileID: 318602870}
+  canvas1: {fileID: 0}
   mobileCam: {fileID: 130964592}
 --- !u!4 &2146669426
 Transform:

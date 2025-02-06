@@ -31,9 +31,11 @@ public class CameraPanAndZoom : MonoBehaviour
     {
         //if (!StaticVariables.isBookOpened)
         //    return;
-
-        //HandleTouchInput();
+#if UNITY_EDITOR
         HandleMouseInput();
+#else
+        HandleTouchInput();
+#endif
     }
 
     void HandleTouchInput()
