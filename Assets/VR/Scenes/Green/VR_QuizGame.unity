@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.48361707, g: 0.52906096, b: 0.53251773, a: 1}
+  m_IndirectSpecularColor: {r: 0.48339683, g: 0.5292768, b: 0.53205, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -893,7 +893,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7313654230448209575, guid: 895f6f3c2d334633b5800312285058d2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2004,7 +2004,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &97187954
 Transform:
   m_ObjectHideFlags: 0
@@ -23495,7 +23495,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 480789644785304072, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2
+      value: -1.849
       objectReference: {fileID: 0}
     - target: {fileID: 480789644785304072, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -23503,7 +23503,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 480789644785304072, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.233
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480789644785304072, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 624170239095737423, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_LocalPosition.z
@@ -23675,11 +23679,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 3.26
+      value: 4.1
       objectReference: {fileID: 0}
     - target: {fileID: 7910697253122106645, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.55
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 8206450253019613340, guid: 6248bf299d73e464d8a1e3479a3a3239, type: 3}
       propertyPath: m_LocalPosition.z
@@ -33359,6 +33363,7 @@ GameObject:
   - component: {fileID: 1702155098}
   - component: {fileID: 1702155097}
   - component: {fileID: 1702155096}
+  - component: {fileID: 1702155099}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -33434,12 +33439,31 @@ Transform:
   m_GameObject: {fileID: 1702155095}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.36144, z: -5}
+  m_LocalPosition: {x: 0, y: 2, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 97187954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1702155099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702155095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80687b694a377564fb377d58ed0304ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 0.5
+  zoomSpeed: 0.5
+  minFOV: 20
+  maxFOV: 60
+  dragSpeed: 0.5
+  offsetX: 2
+  offsetY: 1.5
 --- !u!1001 &1707706995
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37257,8 +37281,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vrControls: {fileID: 34975470}
   mobileControls: {fileID: 97187953}
-  canvas: {fileID: 0}
-  mobileCam: {fileID: 0}
+  canvas: {fileID: 1356129081}
+  mobileCam: {fileID: 1702155097}
 --- !u!4 &1931792341
 Transform:
   m_ObjectHideFlags: 0
