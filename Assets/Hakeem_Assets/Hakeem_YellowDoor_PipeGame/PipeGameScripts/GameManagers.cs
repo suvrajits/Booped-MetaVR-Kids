@@ -42,7 +42,7 @@ public class GameManagers : MonoBehaviour
                 waterEffect.SetActive(true);
                 NextButton.SetActive(true);
                 StopGame(gameWon);
-                GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "PipeGame");
+                //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "PipeGame");
 
             }
         }
@@ -71,7 +71,7 @@ public class GameManagers : MonoBehaviour
 
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
         CheckFail.ResetLFCount();
 
         Button.onClick.AddListener(() => 

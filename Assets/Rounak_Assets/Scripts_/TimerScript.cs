@@ -100,7 +100,7 @@ public class TimerScript : MonoBehaviour
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {
-            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "HiddenObjecct");
             StaticVariables.unlockedYellowDoorGames = 5;
             PlayerProgressionHelper.instance.UpdateProgression(0, 5, LoadNextScene);
         });

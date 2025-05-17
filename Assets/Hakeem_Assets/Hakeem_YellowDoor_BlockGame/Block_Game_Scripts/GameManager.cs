@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         CheckFail.ResetLFCount();
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "BlockGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "BlockGame");
         BGMCtrl.instance?.Play_BGM(true);
 
         for (int i = 0; i < w; i++)

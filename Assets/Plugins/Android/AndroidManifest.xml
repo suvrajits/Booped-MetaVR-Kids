@@ -8,19 +8,26 @@
 
 	<application android:extractNativeLibs="true">
 		<activity android:name="com.unity3d.player.UnityPlayerActivity"
-                  android:theme="@style/UnityThemeSelector">
+                  android:theme="@style/UnityThemeSelector"
+                  android:resizeableActivity="true"
+                  android:screenOrientation="fullSensor"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
 				<category android:name="android.intent.category.LAUNCHER" />
 			</intent-filter>
+
 			<meta-data android:name="unityplayer.UnityActivity" android:value="true" />
 			<meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
+
 			<intent-filter>
 				<action android:name="android.intent.action.VIEW" />
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 				<data android:scheme="com.creatersefzco.booped" />
 			</intent-filter>
+
 		</activity>
 	</application>
 </manifest>

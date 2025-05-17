@@ -66,7 +66,7 @@ public class WordGameManager : MonoBehaviour
 
             if (status)
             {
-                GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "WordGame");
+                //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "WordGame");
 
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                 StaticVariables.RedDoorUnlocked = 1;
@@ -225,7 +225,7 @@ public class WordGameManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "WordGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "WordGame");
 
         nextButton.onClick.AddListener(() => OnNexClick());
     }

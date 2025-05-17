@@ -59,7 +59,7 @@ public class PipeTimerManager : MonoBehaviour
     [SerializeField] Button retryButton;
     void OnRetryBtnListner()
     {
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
         retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>

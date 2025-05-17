@@ -131,7 +131,7 @@ public class QuestionManager : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             winPanel.SetActive(true);
-            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "QuizGame");
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "QuizGame");
 
             checkAnswerButton.interactable = false;
         }
@@ -149,7 +149,7 @@ public class QuestionManager : MonoBehaviour
     }
     void OnRetryBtnListner()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
         Button restartButton = retryButton.GetComponent<Button>();
         restartButton.onClick = new Button.ButtonClickedEvent();
         restartButton.onClick.RemoveAllListeners();
@@ -172,7 +172,7 @@ public class QuestionManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
 
         retryButton.GetComponent<Button>().onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
     }

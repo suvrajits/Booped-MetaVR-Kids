@@ -369,7 +369,7 @@ public class MainMenuGameManager : MonoBehaviour
     public void OnYellowDoorClick()
     {
         PlayDoorOpenSound();
-        GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Yellow");
+        //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Yellow");
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, StaticVariables.unlockedYellowDoorGames);
     }
     [SerializeField] TextMeshProUGUI Text_Warning;
@@ -379,7 +379,7 @@ public class MainMenuGameManager : MonoBehaviour
         if (StaticVariables.GreenDoorUnlocked == 1)
         {
             PlayDoorOpenSound();
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Green");
+            //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Green");
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, StaticVariables.unlockedGreenDoorGames);
         }
         else
@@ -397,7 +397,7 @@ public class MainMenuGameManager : MonoBehaviour
         if (StaticVariables.RedDoorUnlocked == 1)
         {
             PlayDoorOpenSound();
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Red");
+            //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.DoorEnter, door: "Red");
             SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Red, 0, 0);
         }
         else

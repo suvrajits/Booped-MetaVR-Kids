@@ -155,7 +155,7 @@ public class GameControllerScript : MonoBehaviour
                     //PlayerProgressionHelper.instance.UpdateProgression(1, 0,Dummy);
                     winPanel.SetActive(true);
                     StarRating.instance.UpdateStars(80, 100);
-                    GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
+                    //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
                     nextButton.SetActive(true);
                 }
             }
@@ -198,7 +198,7 @@ public class GameControllerScript : MonoBehaviour
     }
     void OnRetryBtnListner()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
         Button retryButton = restartButton.GetComponent<Button>();
         retryButton.onClick = new Button.ButtonClickedEvent();
         retryButton.onClick.RemoveAllListeners();
@@ -244,7 +244,7 @@ public class GameControllerScript : MonoBehaviour
 
     public void OnEnable()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
 
         Button nextButtonComponent = nextButton.GetComponent<Button>();
         if (nextButtonComponent != null)

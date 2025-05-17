@@ -14,7 +14,7 @@ public class RedGameCtrl : MonoBehaviour
     private void Start()
     {
         StaticVariables.canShowQuizforRed = false;
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Red", gameName: "RedGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Red", gameName: "RedGame");
         BGMCtrl.instance?.Play_BGM(false);
         CheckBtnStatus();
     }
@@ -128,7 +128,7 @@ public class RedGameCtrl : MonoBehaviour
         StaticVariables.canShowQuizforGreen = false;
         StaticVariables.canShowQuizforRed = false;
         StaticVariables.isGameOver = true;
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Red", gameName: "RedGame");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Red", gameName: "RedGame");
         PlayerProgressionHelper.instance.UpdateProgression(2, 1, LoadNextScene);
     }
     #endregion

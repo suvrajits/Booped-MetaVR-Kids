@@ -52,7 +52,7 @@ public class HouseGameManager : MonoBehaviour
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {
-            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
             StaticVariables.unlockedYellowDoorGames = 1;
             PlayerProgressionHelper.instance.UpdateProgression(0,1, LoadNextScene);
         });
@@ -60,7 +60,7 @@ public class HouseGameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow",gameName:"HouseRiddle");
         StaticVariables.isFirstTime = 1;
         StaticVariables.isYellowGameStarted = 1;
         CheckFail.ResetLFCount();
@@ -68,7 +68,7 @@ public class HouseGameManager : MonoBehaviour
         BGMCtrl.instance?.Play_BGM(true);
         nextButton.onClick.AddListener(() =>
         {
-            GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
+            //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "HouseRiddle");
             StaticVariables.unlockedYellowDoorGames = 1;
             PlayerProgressionHelper.instance.UpdateProgression(0, 1,LoadNextScene);
         });

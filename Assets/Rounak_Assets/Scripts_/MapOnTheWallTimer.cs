@@ -24,7 +24,7 @@ public class GameTimer : MonoBehaviour
     }
     void Start()
     {
-        GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MapOnTheWall");
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MapOnTheWall");
         BGMCtrl.instance?.Play_BGM(true);
         CheckFail.ResetLFCount();
 
@@ -56,7 +56,7 @@ public class GameTimer : MonoBehaviour
             nextButton.onClick.RemoveAllListeners();
             nextButton.onClick.AddListener(() =>
             {
-                GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
+                //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
                 StaticVariables.unlockedYellowDoorGames = 4;
                 PlayerProgressionHelper.instance.UpdateProgression(0, 4, LoadNextScene);
 
@@ -135,7 +135,7 @@ public class GameTimer : MonoBehaviour
         retryButton.onClick.RemoveAllListeners();
         retryButton.onClick.AddListener(() =>
         {
-            GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOntheWall");
             StaticVariables.unlockedYellowDoorGames = 4;
             PlayerProgressionHelper.instance.UpdateProgression(0, 4, LoadNextScene);
         });
