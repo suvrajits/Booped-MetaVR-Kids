@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 161471979}
-  m_IndirectSpecularColor: {r: 0.48361707, g: 0.52906096, b: 0.53251773, a: 1}
+  m_IndirectSpecularColor: {r: 0.48308754, g: 0.5290419, b: 0.53247976, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -215,7 +215,7 @@ RectTransform:
   m_GameObject: {fileID: 5505692}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -3.5}
-  m_LocalScale: {x: 0.0018000001, y: 0.0018000001, z: 0.0018000001}
+  m_LocalScale: {x: 0.0020068202, y: 0.0020068202, z: 0.0020068202}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 144204274}
@@ -11536,7 +11536,7 @@ RectTransform:
   m_GameObject: {fileID: 385494273}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1.0302961, y: 1.0302961, z: 0.85858}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1355537302}
@@ -11549,7 +11549,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 71}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &385494275

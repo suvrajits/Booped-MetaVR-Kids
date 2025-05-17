@@ -1,7 +1,5 @@
 fileFormatVersion: 2
-guid: 14338063180a4626be53643cb2ab5d69
-labels:
-- gvh
+guid: f82518a8e09c3754eaa23ab077157976
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
@@ -16,20 +14,14 @@ PluginImporter:
   - first:
       Any: 
     second:
-      enabled: 0
+      enabled: 1
       settings: {}
   - first:
       Editor: Editor
     second:
-      enabled: 1
-      settings:
-        DefaultValueInitialized: true
-  - first:
-      Windows Store Apps: WindowsStoreApps
-    second:
       enabled: 0
       settings:
-        CPU: AnyCPU
+        DefaultValueInitialized: true
   userData: 
   assetBundleName: 
   assetBundleVariant: 
