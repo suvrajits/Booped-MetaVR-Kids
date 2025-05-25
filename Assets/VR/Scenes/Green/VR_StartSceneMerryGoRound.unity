@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.48339683, g: 0.5292768, b: 0.53205, a: 1}
+  m_IndirectSpecularColor: {r: 0.48311907, g: 0.5290021, b: 0.5324391, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -7235,6 +7235,7 @@ MonoBehaviour:
   vrControls: {fileID: 1003031169}
   mobileControls: {fileID: 463318361}
   canvas: {fileID: 561918923}
+  canvas1: {fileID: 0}
   mobileCam: {fileID: 973647052}
 --- !u!4 &430588448
 Transform:
@@ -22102,6 +22103,182 @@ PrefabInstance:
       propertyPath: m_DoorFinishType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.size
+      value: 43
+      objectReference: {fileID: 0}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[0]
+      value: 
+      objectReference: {fileID: 21300000, guid: 13366c324e933d74499f85b01814b694, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: c03819b94ce1e9d4ea67f943ea2a11eb, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[2]
+      value: 
+      objectReference: {fileID: 21300000, guid: bc231f8b10c375c4e9e605040063c99f, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[3]
+      value: 
+      objectReference: {fileID: 21300000, guid: fc3efab1bc2df2441bf9e98aa116efde, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[4]
+      value: 
+      objectReference: {fileID: 21300000, guid: fc6a11704b56f05448c10c6eaac4e355, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[5]
+      value: 
+      objectReference: {fileID: 21300000, guid: 83ea6634dc314b34d85910b38aeb1809, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[6]
+      value: 
+      objectReference: {fileID: 21300000, guid: 01f8d15b057a6ab429a90c5e06b5376d, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[7]
+      value: 
+      objectReference: {fileID: 21300000, guid: 6bb029d5cb9d7b44ab3709574331cc59, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[8]
+      value: 
+      objectReference: {fileID: 21300000, guid: 7049ccc3fe4cef54c92c0a5b3d7c196a, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[9]
+      value: 
+      objectReference: {fileID: 21300000, guid: 13adfc3580dda294cb67332c3001373d, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[10]
+      value: 
+      objectReference: {fileID: 21300000, guid: 76936be9e17ef364a9e112aa8d787393, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[11]
+      value: 
+      objectReference: {fileID: 21300000, guid: 2f33105b3384e5047bbede0cb62368a3, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[12]
+      value: 
+      objectReference: {fileID: 21300000, guid: 2453c29cbb3c4d94393fca213ae2a94a, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[13]
+      value: 
+      objectReference: {fileID: 21300000, guid: 30274307434b66d4aa766fed0027ecb1, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[14]
+      value: 
+      objectReference: {fileID: 21300000, guid: 1ae21717382577246b913cb07315a739, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[15]
+      value: 
+      objectReference: {fileID: 21300000, guid: 167b72ef24e1a234388fdcb9e0b2c767, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[16]
+      value: 
+      objectReference: {fileID: 21300000, guid: 8f59d3363d8c6574fa87a5de4a3ca28c, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[17]
+      value: 
+      objectReference: {fileID: 21300000, guid: 5b1a5988973d3124da3d9723d301ae94, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[18]
+      value: 
+      objectReference: {fileID: 21300000, guid: 624e0b303a570f24bb670ecf76a429c3, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[19]
+      value: 
+      objectReference: {fileID: 21300000, guid: a036cc71b1ad80642a19ccd1580d0dd3, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[20]
+      value: 
+      objectReference: {fileID: 21300000, guid: 869fd62029afb8649a8b6a9b08c8fe6d, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[21]
+      value: 
+      objectReference: {fileID: 21300000, guid: eecbf901f47f0b949b32b5ca173397a8, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[22]
+      value: 
+      objectReference: {fileID: 21300000, guid: a9ab725d159229241b284a39b39366de, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[23]
+      value: 
+      objectReference: {fileID: 21300000, guid: d88c3eef405531f468c1d6edbd35cb12, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[24]
+      value: 
+      objectReference: {fileID: 21300000, guid: 57fdcbea4e55d33409541f525d668f55, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[25]
+      value: 
+      objectReference: {fileID: 21300000, guid: 25c96d55a8127c34799380fdb80f968a, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[26]
+      value: 
+      objectReference: {fileID: 21300000, guid: 56d1c66e943851a449098581acdd322c, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[27]
+      value: 
+      objectReference: {fileID: 21300000, guid: 6724405cace86f64f9714e0ba6b7f78d, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[28]
+      value: 
+      objectReference: {fileID: 21300000, guid: 5d041501a1462c64b9172459a4976951, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[29]
+      value: 
+      objectReference: {fileID: 21300000, guid: bf0ef4c3fba1699479b8a308d4bb48ab, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[30]
+      value: 
+      objectReference: {fileID: 21300000, guid: 8f521fa9f86b85b46a41285dfb19f88f, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[31]
+      value: 
+      objectReference: {fileID: 21300000, guid: e30794f015b94e5469436d50e954ed49, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[32]
+      value: 
+      objectReference: {fileID: 21300000, guid: a826ec68127f07740ad176c3fd8e4945, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[33]
+      value: 
+      objectReference: {fileID: 21300000, guid: d3daccdc9fbace94e8a88f2b77138ff1, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[34]
+      value: 
+      objectReference: {fileID: 21300000, guid: 228153094a91a8d45b14fc1129dd24a1, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[35]
+      value: 
+      objectReference: {fileID: 21300000, guid: 6c1933224ee32ff4abba7e234595ed01, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[36]
+      value: 
+      objectReference: {fileID: 21300000, guid: 530e9a306064c4e4f96263f317b77844, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[37]
+      value: 
+      objectReference: {fileID: 21300000, guid: f8cdeaf395f39054181e78a85aed033b, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[38]
+      value: 
+      objectReference: {fileID: 21300000, guid: 16ddb66a2666d364aace06d9eca43c57, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[39]
+      value: 
+      objectReference: {fileID: 21300000, guid: 3fe4e887a5f6f164790492d032fd5024, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[40]
+      value: 
+      objectReference: {fileID: 21300000, guid: d03df044e6f554245a6b2844760ed152, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[41]
+      value: 
+      objectReference: {fileID: 21300000, guid: 57e9704b64368c3418e345cd5f2cc550, type: 3}
+    - target: {fileID: 5685410830306437343, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
+      propertyPath: yellowFinishPages.Array.data[42]
+      value: 
+      objectReference: {fileID: 21300000, guid: 4afb749c2f6cdee4eb5c0825a5c2dcb3, type: 3}
     - target: {fileID: 6987711399591982573, guid: ade2d771b69faec4283be181e8486dc5, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0

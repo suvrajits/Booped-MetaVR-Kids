@@ -2450,7 +2450,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\u201CTo find the correct house you have to do subtraction of the numbers
-    on each mailbox. \nHere is the answer: 3921\u201D"
+    on each mailbox. \nHere is the answer: 3703\u201D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 020791698ff5464438529209bf624d08, type: 2}
   m_sharedMaterial: {fileID: -5662289710137790802, guid: 020791698ff5464438529209bf624d08, type: 2}
@@ -7281,7 +7281,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 15.54, y: 15.54}
+    oldSize: {x: 15.539999, y: 15.539999}
     newSize: {x: 15.54, y: 15.54}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -10097,6 +10097,7 @@ MonoBehaviour:
   vrControls: {fileID: 1691161517}
   mobileControls: {fileID: 1306201787}
   canvas: {fileID: 381963478}
+  canvas1: {fileID: 0}
   mobileCam: {fileID: 1287281156}
 --- !u!4 &1289660317
 Transform:
