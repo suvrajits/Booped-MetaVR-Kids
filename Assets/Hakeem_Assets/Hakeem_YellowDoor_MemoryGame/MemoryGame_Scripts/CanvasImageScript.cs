@@ -8,7 +8,7 @@ public class CanvasImageScript : MonoBehaviour
     [SerializeField] private Button buttonComponent;
     public GameControllerScript gameController;
     public Transform fireTarget;
-    private int _spriteId;
+    [SerializeField]private int _spriteId;
     private float moveSpeed = 30f;  
     private bool isOpen = false;
 
@@ -52,7 +52,7 @@ public class CanvasImageScript : MonoBehaviour
 
     public void SetToUnknownState()
     {
-        Debug.Log("Setting to unknown state.");
+        //Debug.Log("Setting to unknown state.");
         imageComponent.sprite = imageUnknown;
         imageComponent.enabled = true;
         isOpen = false;

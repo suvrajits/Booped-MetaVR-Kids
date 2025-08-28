@@ -1,16 +1,13 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlatformCtrl : MonoBehaviour
 {
     [SerializeField] GameObject vrControls,mobileControls;
-    [SerializeField] Canvas canvas;
+    [SerializeField] Canvas canvas,canvas1;
     [SerializeField] Camera mobileCam;
     void Start()
     {
-#if UNITY_IOS
+#if UNITY_IOS || UNITY_ANDROID
         EnableMobileControls();
 #else
         EnableVRControls();
@@ -25,6 +22,9 @@ public class PlatformCtrl : MonoBehaviour
         {
             canvas.worldCamera = mobileCam;
         }
+        if(canvas1)
+            canvas1.worldCamera = mobileCam;
+
     }
 
     void EnableVRControls()

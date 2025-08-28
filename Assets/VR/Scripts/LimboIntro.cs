@@ -6,14 +6,15 @@ using TMPro;
 
 public class LimboIntro : MonoBehaviour
 {
+    public bool isLimboIntro;
     public List<string> introMsgs;
     public Button nextBtn, closeBtn;
     public TextMeshProUGUI uiText;
     public string fullText = "This is the typewriter effect.";
     public float delay = 0.01f; // Time between each character
     int id = -1;
-    [SerializeField] bool isInit;
-    [SerializeField] AudioSource scarySound;
+    [SerializeField] GameObject popup;
+
     private void Start()
     {
         OnNextClick();
@@ -24,26 +25,30 @@ public class LimboIntro : MonoBehaviour
         if (id < introMsgs.Count - 1)
         {
             id++;
-
-            if (id == 11 && isInit)
-                Invoke(nameof(PlayScarySound), 1f);
-            else
-                if(scarySound)scarySound.Stop();
-
             fullText = introMsgs[id];
-            StartCoroutine(ShowText());
+            uiText.text = fullText;
+            nextBtn.interactable = true;
+            //StartCoroutine(ShowText());
         }
         else
         {
-            closeBtn.onClick.Invoke();
+            Debug.Log("---- ");
+            if (isLimboIntro)
+            {
+                MainMenuGameManager.Instance.StartCoroutine(MainMenuGameManager.Instance.OpenBlackDoor());
+                popup.SetActive(false);
+               // Invoke(nameof(MainMenuGameManager.Instance.PlayScarySound), 1.5f);
+            }
+            else
+                closeBtn.onClick.Invoke();
             id = 0;
         }
-        nextBtn.interactable = false;
+        //nextBtn.interactable = false;
     }
-    void PlayScarySound()
+
+    public void OnCloseCLick()
     {
-        Debug.Log("---- Scary Sound");
-        scarySound.Play();
+        closeBtn.onClick.Invoke();
     }
     IEnumerator ShowText()
     {

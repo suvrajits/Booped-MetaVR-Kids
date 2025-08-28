@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit; // For XR Ray Interactor
 using UnityEngine.EventSystems;
 using System.Linq;
+using UnityEngine.UI;
 
 public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -15,13 +16,19 @@ public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
     private XRRayInteractor rayInteractor; // Reference to the ray interactor
     Vector3 startPos;
+    [SerializeField] Image stateImage;
+    GameObject textObj;
+    Color orgColor;
     private void Start()
     {
+        orgColor = GetComponent<Image>().color;
+        stateImage = GetComponent<Image>();
+        textObj = transform.GetChild(0).transform.gameObject;
         if (winPanel != null)
         {
             winPanel.SetActive(false);
         }
-
+        stateImage.color = new Color(orgColor.r,orgColor.g,orgColor.b,0);
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
         startPos = transform.localPosition;
@@ -57,10 +64,17 @@ public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         if (distanceToTarget <= snappingDistance)
         {
             rectTransform.position = targetObject.position;
+            stateImage.color = orgColor;
+            textObj.SetActive(false);
+            gameTimer.correctAnsAudio.Play();
+            gameTimer.UpdateScore();
         }
         else
         {
             rectTransform.localPosition = startPos; // Reset to start position
+            textObj.SetActive(true);
+            stateImage.color = new Color(orgColor.r, orgColor.g, orgColor.b, 0);
+            gameTimer.correctAnsAudio.Stop();
         }
 
         CheckForWinCondition();
@@ -80,6 +94,8 @@ public class DraggableVR : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
                 if(StaticVariables.m_GameState==StaticVariables.e_GameState.GamePlay)
                 {
                     StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+                    //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MapOnTheWall");
+
                     gameTimer.StopTimer();
                     winPanel.SetActive(true);
                     GameTimer.instance.UpdateStars();

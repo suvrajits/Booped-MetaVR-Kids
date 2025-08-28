@@ -10,11 +10,13 @@ public class CheckBookStatus : MonoBehaviour
 //        StaticVariables.EnableBookBtn = 1;
 //#endif
         btnBook.SetActive(StaticVariables.EnableBookBtn == 1);
+        //btnBook.SetActive(StaticVariables.EnableBookBtn == 1);
     }
 
     public void OnOpenBook()
     {
         StaticVariables.canStopTimer = true;
+        StaticVariables.isBookOpened = true;
         if (gamePlayObj)
             gamePlayObj.SetActive(false);
         bookObj.SetActive(true);
@@ -23,6 +25,8 @@ public class CheckBookStatus : MonoBehaviour
     public void OnCloseBook()
     {
         StaticVariables.canStopTimer = false;
+        StaticVariables.isBookOpened = false;
+
         if (gamePlayObj)
             gamePlayObj.SetActive(true);
         bookObj.SetActive(false);

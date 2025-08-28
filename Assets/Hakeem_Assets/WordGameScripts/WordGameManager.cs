@@ -3,6 +3,7 @@ using TMPro;
 using System.Collections;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class WordGameManager : MonoBehaviour
 {
@@ -45,6 +46,10 @@ public class WordGameManager : MonoBehaviour
         if (winPanel != null)
             winPanel.SetActive(false);
     }
+    void Dummy()
+    {
+
+    }
     public void ShowWinPanel(bool status)
     {
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
@@ -61,14 +66,30 @@ public class WordGameManager : MonoBehaviour
 
             if (status)
             {
+                //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "WordGame");
+
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                 StaticVariables.RedDoorUnlocked = 1;
+                //PlayerProgressionHelper.instance.UpdateProgression(2, 0, Dummy);
             }
             else
             {
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
+                CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
             }
         }
+    }
+    [SerializeField] Button restartButton;
+    void OnRetryBtnListner()
+    {
+        Debug.LogError("###########################");
+        restartButton.onClick = new Button.ButtonClickedEvent();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            losePanel.SetActive(false);
+            OnNexClick();
+        });
     }
     public void AddLetter(char letter)
     {
@@ -204,6 +225,8 @@ public class WordGameManager : MonoBehaviour
     }
     private void OnEnable()
     {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "WordGame");
+
         nextButton.onClick.AddListener(() => OnNexClick());
     }
     [SerializeField] GameObject treasureBox;
@@ -215,7 +238,12 @@ public class WordGameManager : MonoBehaviour
 
     public void OnTreasureClick()
     {
-        StaticVariables.canShowQuizforRed = true;
+        //StaticVariables.canShowQuizforRed = true;
+        StaticVariables.unlockedGreenDoorGames = 4;
+        PlayerProgressionHelper.instance.UpdateProgression(1, 4, LoadNextScene);
+    }
+    void LoadNextScene()
+    {
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 4);
     }
 }

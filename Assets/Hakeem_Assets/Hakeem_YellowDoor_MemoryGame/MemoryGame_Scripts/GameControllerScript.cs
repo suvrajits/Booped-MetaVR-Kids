@@ -53,11 +53,13 @@ public class GameControllerScript : MonoBehaviour
 
     private void Start()
     {
+        CheckFail.ResetLFCount();
+
         StaticVariables.canStopTimer = true;
         sendToFireButton.gameObject.SetActive(false);
         winPanel.SetActive(false);
-        StarRating.instance.UpdateStars(80,100);
         losePanel.SetActive(false);
+        BGMCtrl.instance?.Play_BGM(true);
 
         int[] locations = { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7 };
         locations = Randomiser(locations);
@@ -150,7 +152,10 @@ public class GameControllerScript : MonoBehaviour
                     MoveMatchedImagesToFire();
                     yield return new WaitForSeconds(1.5f);
                     StaticVariables.GreenDoorUnlocked = 1;
+                    //PlayerProgressionHelper.instance.UpdateProgression(1, 0,Dummy);
                     winPanel.SetActive(true);
+                    StarRating.instance.UpdateStars(80, 100);
+                    //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "MemoryGame");
                     nextButton.SetActive(true);
                 }
             }
@@ -179,10 +184,31 @@ public class GameControllerScript : MonoBehaviour
                 StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
                 losePanel.SetActive(true);
                 restartButton.SetActive(true);
+                CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
             }
         }
     }
+    void Dummy()
+    {
 
+    }
+    void LoadNetScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9);
+    }
+    void OnRetryBtnListner()
+    {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+        Button retryButton = restartButton.GetComponent<Button>();
+        retryButton.onClick = new Button.ButtonClickedEvent();
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 9;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 9, LoadNetScene);
+
+        });
+    }
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -218,11 +244,19 @@ public class GameControllerScript : MonoBehaviour
 
     public void OnEnable()
     {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "MemoryGame");
+
         Button nextButtonComponent = nextButton.GetComponent<Button>();
         if (nextButtonComponent != null)
         {
             //StaticVariables.canShowQuizforGreen = true;
-            nextButtonComponent.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 9));
+            nextButtonComponent.onClick.AddListener(() =>
+            {
+                StaticVariables.unlockedYellowDoorGames = 9;
+                PlayerProgressionHelper.instance.UpdateProgression(0, 9, LoadNetScene);
+                //PlayerProgressionHelper.instance.UpdateProgression(1, 0, Dummy);
+            }
+            );;
         }
         else
         {

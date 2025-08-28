@@ -35,6 +35,8 @@ public class QuestionManager : MonoBehaviour
         }
 
         checkAnswerButton.onClick.AddListener(CheckAnswer);
+        BGMCtrl.instance?.Play_BGM(true);
+
     }
 
     void DisplayQuestion()
@@ -81,6 +83,7 @@ public class QuestionManager : MonoBehaviour
     IEnumerator HandleCorrectAnswer()
     {
         correctMessageText.text = "Correct!"; // Show correct message
+        UpdateScore();
         yield return new WaitForSeconds(2f); // Wait for 2 seconds
 
         currentQuestionIndex++;
@@ -96,7 +99,14 @@ public class QuestionManager : MonoBehaviour
             //GameOver(true);
         }
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    void UpdateScore()
+    {
+        score += 1000;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
     [SerializeField] GameObject quizPanel, gameOverPanel, retryButton, quizMainCanvas;
     [SerializeField] TextMeshProUGUI textWinInfo;
 
@@ -121,6 +131,8 @@ public class QuestionManager : MonoBehaviour
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             winPanel.SetActive(true);
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "QuizGame");
+
             checkAnswerButton.interactable = false;
         }
     }
@@ -132,15 +144,36 @@ public class QuestionManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             losePanel.SetActive(true);
             checkAnswerButton.interactable = false;
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
+    }
+    void OnRetryBtnListner()
+    {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
+        Button restartButton = retryButton.GetComponent<Button>();
+        restartButton.onClick = new Button.ButtonClickedEvent();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 3;
+            PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
+        });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
     }
     public void OnNextClick()
     {
         //quizMainCanvas?.SetActive(false);
-        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 3);
+        StaticVariables.unlockedGreenDoorGames = 3;
+        PlayerProgressionHelper.instance.UpdateProgression(1, 3, LoadNextScene);
     }
+
     private void OnEnable()
     {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "QuizGame");
+
         retryButton.GetComponent<Button>().onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
     }
 }

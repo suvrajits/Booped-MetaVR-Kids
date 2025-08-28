@@ -178,6 +178,15 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
             var leftHandBlend = 0.5f;
             if (totalSqrMagnitude > Mathf.Epsilon)
                 leftHandBlend = leftHandValue.sqrMagnitude / totalSqrMagnitude;
+           
+            //float minXClamp = transform.position.x - 2;
+            //float maxXClamp = transform.position.x + 2;
+            //float xVal = Mathf.Clamp(transform.position.x, minXClamp, maxXClamp);
+
+            //float minYClamp = transform.position.y - 2;
+            //float maxYClamp = transform.position.y + 2;
+            //float yVal = Mathf.Clamp(transform.position.y, minYClamp, maxYClamp);
+            //m_LeftMovementPose.position = new Vector3(xVal,yVal, m_LeftMovementPose.position.z);
 
             var combinedPosition = Vector3.Lerp(m_RightMovementPose.position, m_LeftMovementPose.position, leftHandBlend);
             var combinedRotation = Quaternion.Slerp(m_RightMovementPose.rotation, m_LeftMovementPose.rotation, leftHandBlend);

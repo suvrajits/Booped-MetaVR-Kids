@@ -40,7 +40,8 @@ public class WordCountdownTimer : MonoBehaviour
                 StopTimer();
                 timeRemaining = 0;
                // wordGameManager.ShowRestartButton();
-                wordGameManager.ShowWinPanel(wordRandomizer.score >= 15);
+                //wordGameManager.ShowWinPanel(wordRandomizer.score >= 11);
+                wordGameManager.ShowWinPanel(wordRandomizer.isAllWordsFormed());
                 //wordGameManager.ShowWinPanel(true);
             }
         }

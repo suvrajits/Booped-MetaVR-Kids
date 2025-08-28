@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI; 
 using System.Collections.Generic;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class SpellGameManager : MonoBehaviour
 {
@@ -15,26 +16,30 @@ public class SpellGameManager : MonoBehaviour
     public Button restartButton;
     public Button nextButton;
 
-    public List<string> correctWords = new List<string> { "TREE", "ROCK", "FIRE", "WIND" };
+    public List<string> correctWords = new List<string> { "Succeed", "Potatoes", "Belief", "Receive", "Unbelievable", "Sheriff" };
     private Dictionary<string, List<string>> wordVariants = new Dictionary<string, List<string>>()
     {
-        { "TREE", new List<string> { "TREE", "TRAE", "TREO", "TREA" } },
-        { "ROCK", new List<string> { "ROCK", "RACK", "ROKC", "ROCKK" } },
-        { "FIRE", new List<string> { "FIRE", "FIR", "FIREY", "FIREE" } },
-        { "WIND", new List<string> { "WIND", "WIN", "WINDD", "WNDI" } }
+        { "Succeed", new List<string> { "Suceed", "Sucede", "Sucedee", "Succeed" } },
+        { "Potatoes", new List<string> { "Potatos", "Potattos", "Patatoes", "Potatoes" } },
+        { "Belief", new List<string> { "Beleif", "Balief", "Belieef", "Belief" } },
+        { "Receive", new List<string> { "Recieve", "Racieve", "Recieeve", "Receive" } },
+        { "Unbelievable", new List<string> { "Unbelivable", "Unbelivable", "Unbeleivable", "Unbelievable" } },
+        { "Sheriff", new List<string> { "Shariff", "Sherife", "Sherriff", "Sheriff" } }
     };
     private List<string> usedWords = new List<string>();
     private string currentCorrectWord;
     private int wrongAttempts;
     private int correctWordCount;
     private float timer;
-    private const float timeLimit = 30f;
+    private const float timeLimit = 50f;
 
     void Start()
     {
         StaticVariables.canStopTimer = true;
         restartButton.onClick.AddListener(StartGame); 
         StartGame();
+        BGMCtrl.instance?.Play_BGM(true);
+
     }
     bool canTimerRun;
     void Update()
@@ -91,15 +96,29 @@ public class SpellGameManager : MonoBehaviour
             wordOptions[i].text = options[i];
             int index = i;  
             wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.RemoveAllListeners();
-            wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.AddListener(() => OnWordClick(wordOptions[index].text));
+            wordOptions[i].GetComponentInParent<UnityEngine.UI.Button>().onClick.AddListener(() =>
+            HandleWordClick(index));
         }
     }
-
-    void OnWordClick(string selectedWord)
+    [SerializeField] AudioSource correctAns;
+    void HandleWordClick(int index)
+    {
+        OnWordClick(wordOptions[index].text, wordOptions[index].gameObject);
+    }
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 1000;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
+    void OnWordClick(string selectedWord,GameObject go)
     {
         if (selectedWord == currentCorrectWord)
         {
             correctWordCount++;
+            UpdateScore();
             if (correctWordCount == correctWords.Count)
             {
                 WinGame();
@@ -107,7 +126,8 @@ public class SpellGameManager : MonoBehaviour
             else
             {
                 messageText.text = "Correct!";
-                Invoke("SetWords", 2f); 
+                Invoke("SetWords", 0.5f);
+                correctAns.Play();
             }
         }
         else
@@ -120,6 +140,7 @@ public class SpellGameManager : MonoBehaviour
             else
             {
                 messageText.text = "Wrong! Attempts left: " + (3 - wrongAttempts);
+                iTween.ShakePosition(go.gameObject, iTween.Hash("x", 0.3f, "time", 0.2f));
             }
         }
     }
@@ -131,6 +152,8 @@ public class SpellGameManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             canTimerRun = false;
             winPanel.SetActive(true);
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "MerryGoGame");
+
             StarRating.instance.UpdateStars(timer, timeLimit);
         }
     }
@@ -142,11 +165,35 @@ public class SpellGameManager : MonoBehaviour
             StaticVariables.m_GameState = StaticVariables.e_GameState.LF;
             canTimerRun = false;
             losePanel.SetActive(true);
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
         }
+    }
+    void OnRetryBtnListner()
+    {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
+        restartButton.onClick = new Button.ButtonClickedEvent();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 2;
+            PlayerProgressionHelper.instance.UpdateProgression(1, 2, LoadNextScene);
+
+        });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2);
     }
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 2));
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MerryGoGame");
+
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 2;
+            PlayerProgressionHelper.instance.UpdateProgression(1, 2, LoadNextScene);
+        }
+        );
     }
 }
 

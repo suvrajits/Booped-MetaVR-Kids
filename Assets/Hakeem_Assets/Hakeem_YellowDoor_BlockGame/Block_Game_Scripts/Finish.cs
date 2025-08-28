@@ -35,6 +35,8 @@ public class Finish : MonoBehaviour
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "BlockGame");
+
             winPanel.SetActive(true);
             if (gamePlayObj)
                 gamePlayObj.SetActive(false);
@@ -48,13 +50,24 @@ public class Finish : MonoBehaviour
     private void OnNextButtonClicked()
     {
         Time.timeScale = 1;
-#if UNITY_IOS
+#if UNITY_IOS || UNITY_ANDROID
+        StaticVariables.unlockedYellowDoorGames = 10;
         SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+        PlayerProgressionHelper.instance.UpdateProgression(0, 10,LoadNextSceneIOS);
 #else
-        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+        StaticVariables.unlockedYellowDoorGames = 3;
+        PlayerProgressionHelper.instance.UpdateProgression(0, 3,LoadNextScene);
+
 #endif
     }
-
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 3);
+    }
+    void LoadNextSceneIOS()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 10);
+    }
     public void ResetWinState()
     {
         winPanel.SetActive(false);

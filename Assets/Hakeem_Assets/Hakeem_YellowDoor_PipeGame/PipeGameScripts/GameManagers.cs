@@ -16,6 +16,8 @@ public class GameManagers : MonoBehaviour
     {
         totalPipes = pipes.Length;
         correctedPipes = 0;
+        BGMCtrl.instance?.Play_BGM(true);
+
         //foreach (var pipe in pipes)
         //{
         //    pipe.CheckPlacement();
@@ -40,6 +42,8 @@ public class GameManagers : MonoBehaviour
                 waterEffect.SetActive(true);
                 NextButton.SetActive(true);
                 StopGame(gameWon);
+                //GameAnalyticsCtrl.instance.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "PipeGame");
+
             }
         }
     }
@@ -67,6 +71,19 @@ public class GameManagers : MonoBehaviour
 
     private void OnEnable()
     {
-        Button.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7));
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "PipeGame");
+        CheckFail.ResetLFCount();
+
+        Button.onClick.AddListener(() => 
+        {
+            StaticVariables.unlockedYellowDoorGames = 7;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 7,LoadNextScene);
+        }
+        );
+    }
+
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 7);
     }
 }

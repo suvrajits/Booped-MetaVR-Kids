@@ -1,18 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.unity3d.player"
-    xmlns:tools="http://schemas.android.com/tools">
-	<uses-feature android:name="oculus.software.overlay_keyboard" android:required="true" />
-	<application>
+    package="com.creatersefzco.booped">
+
+    <!-- Minimum permissions/features to ensure wide compatibility -->
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+
+    <!-- Safe for phones and tablets -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+
+    <application android:extractNativeLibs="true">
         <activity android:name="com.unity3d.player.UnityPlayerActivity"
-                  android:theme="@style/UnityThemeSelector">
+                  android:theme="@style/UnityThemeSelector"
+                  android:resizeableActivity="true"
+                  android:screenOrientation="fullSensor"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+            
+            <!-- Required for app launch -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Optional deep linking -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.creatersefzco.booped" />
+            </intent-filter>
+
+            <!-- Unity metadata -->
             <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
-			<meta-data android:name="com.oculus.vr.focusaware" android:value="true="/>
         </activity>
     </application>
 </manifest>

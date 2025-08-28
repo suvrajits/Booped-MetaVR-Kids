@@ -58,8 +58,8 @@ public class QuizManager : MonoBehaviour
         correctAnsCount++;
         askedQuestions.Add(currentQuestionIndex); 
         selectedOption.GetComponent<Image>().sprite = correctAnswerSprite; 
-        correctPanel.SetActive(true); 
-
+        correctPanel.SetActive(true);
+        UpdateScore();
         yield return new WaitForSeconds(panelDisplayTime); 
 
         correctPanel.SetActive(false); 
@@ -73,7 +73,14 @@ public class QuizManager : MonoBehaviour
             GameOver(isWin);
         }
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    void UpdateScore()
+    {
+        score += 10;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
     private IEnumerator HandleWrongAnswer(GameObject selectedOption)
     {
         Debug.Log("Wrong function called");
@@ -146,14 +153,33 @@ public class QuizManager : MonoBehaviour
         if (isWin)
         {
             if(isGreenDoorQuiz)
+            {
                 textWinInfo.text = "Well, look at that! You got them all right. The Green door will open automatically";
+            }
             else
+            {
                 textWinInfo.text = "Well, look at that! You got them all right. The Red door will open automatically";
+                StaticVariables.canShowQuizforRed = false;
+            }
         }
         else
+        {
             textWinInfo.text = "Seems like you got some answers wrong... try again!";
+            CheckFail.CheckLF(OnRetryBtnListner, SceneManager.GetActiveScene().name);
+        }
     }
-
+    void OnRetryBtnListner()
+    {
+        retryButton.onClick = new Button.ButtonClickedEvent();
+        retryButton.onClick.RemoveAllListeners();
+        retryButton.onClick.AddListener(() =>
+        {
+            if (isGreenDoorQuiz)
+                OnNextClickforGreenDoor();
+            else
+                OnNextClickforRedDoor();
+        });
+    }
     private void OnEnable()
     {
         //nextButton?.onClick.AddListener(() => OnNextClick());

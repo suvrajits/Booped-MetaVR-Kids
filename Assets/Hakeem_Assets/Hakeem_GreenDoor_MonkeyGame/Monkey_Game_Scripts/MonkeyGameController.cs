@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
 using com.GoliveGames.common;
+using UnityEngine.SceneManagement;
 
 public class MonkeyGameController : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class MonkeyGameController : MonoBehaviour
     public GameObject winPanel;
     public UnityEngine.UI.Button restartButton;
     public TextMeshProUGUI correctAttemptsText;
-    public TextMeshProUGUI chancesLeftText;
+    public TextMeshProUGUI chancesLeftText,tallyTextInfo;
     public Button nextButton;
 
     private List<int> numbers = new List<int> { 6, 7, 10, 3, 9, 4 };
@@ -33,6 +34,8 @@ public class MonkeyGameController : MonoBehaviour
         chancesLeftText.text = "Chances Left: 3";
         ShuffleNumbers();
         ResetGame();
+        BGMCtrl.instance?.Play_BGM(true);
+
     }
 
     public void OnNumberClick(MonkeyNumberButton clickedButton)
@@ -47,16 +50,35 @@ public class MonkeyGameController : MonoBehaviour
             CheckMatch();
         }
     }
-
+    [SerializeField] AudioSource correctAns;
+    [SerializeField] GameObject correctAnsPopup;
     private void CheckMatch()
     {
         int sum = firstSelected.number + secondSelected.number;
         if (sum == 13)
         {
+            firstSelected.GetComponent<Button>().interactable = false;
+            secondSelected.GetComponent<Button>().interactable = false;
+            UpdateScore();
+            tallyTextInfo.text = "";
+            correctAns.Play();
             Debug.Log("Matched!");
             successfulAttempts++;
             consecutiveFailures = 0;
             correctAttemptsText.text = "Correct Attempts: " + successfulAttempts;
+            
+            iTween.ScaleTo(correctAnsPopup.gameObject, iTween.Hash("Scale", Vector3.one, "time", 0.5f, 
+                "easetype", iTween.EaseType.spring));
+            iTween.ScaleTo(correctAnsPopup.gameObject, iTween.Hash("Scale", Vector3.zero, "time", 0.25f,"delay",1, 
+                "easetype", iTween.EaseType.easeInBack));
+
+            if (successfulAttempts == 1)
+                tallyTextInfo.text = "two pairs to go";
+            else if(successfulAttempts==2)
+                tallyTextInfo.text = "one pair to go";
+            else if (successfulAttempts == 3)
+                tallyTextInfo.text = "You Won!";
+
 
             if (successfulAttempts >= 3)
             {
@@ -64,6 +86,8 @@ public class MonkeyGameController : MonoBehaviour
                 {
                     StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
                     winPanel.SetActive(true);
+                    //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Green", gameName: "MonkeyBarGame");
+
                     StarRating.instance.UpdateStars(80, 100);
                     restartButton.gameObject.SetActive(true);
                 }
@@ -71,6 +95,8 @@ public class MonkeyGameController : MonoBehaviour
         }
         else
         {
+            tallyTextInfo.text = "";
+
             Debug.Log("Not Matched!");
             failedAttempts++;
             consecutiveFailures++;
@@ -84,12 +110,33 @@ public class MonkeyGameController : MonoBehaviour
                     losePanel.SetActive(true);
                     restartButton.gameObject.SetActive(true);
                     ShuffleNumbers();
+                    CheckFail.CheckLF(OnRetryBtnListner,SceneManager.GetActiveScene().name);
                 }
             }
         }
         ResetSelection();
     }
 
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 1000;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
+    void OnRetryBtnListner()
+    {
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MonkeyBarGame");
+        restartButton.onClick = new Button.ButtonClickedEvent();
+        restartButton.onClick.RemoveAllListeners();
+        restartButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 1;
+            PlayerProgressionHelper.instance.UpdateProgression(1, 1, LoadNextScene);
+        });
+    }
+   
     private void ResetSelection()
     {
         firstSelected = null;
@@ -121,6 +168,17 @@ public class MonkeyGameController : MonoBehaviour
     }
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1));
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Green", gameName: "MonkeyBarGame");
+
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedGreenDoorGames = 1;
+            PlayerProgressionHelper.instance.UpdateProgression(1, 1, LoadNextScene);
+
+        });
+    }
+    void LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Green, 0, 1);
     }
 }

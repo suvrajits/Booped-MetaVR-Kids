@@ -1,30 +1,61 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI; 
+using UnityEngine.UI;
 using System.Collections.Generic;
 
 public class AsyncTextLoader : MonoBehaviour
 {
-    public TextMeshProUGUI textPage1; 
-    public TextMeshProUGUI textPage2; 
-    public string textFileName; 
-    public float pageHeight; 
-    public float loadChunkSize = 5000; 
-    public float loadInterval = 0.1f; 
-    public Button prevButton; 
-    public Button nextButton; 
+    public enum e_DoorFinishType
+    {
+        YellowFinish,
+        GreenFinish,
+        RedFinish
+    }
+    public e_DoorFinishType m_DoorFinishType;
+    [SerializeField] Button[] chapterBtns;
+    public string[] textFileNames;
 
-    private string[] textChunks; 
-    private int currentChunkIndex = 0; 
-    private int totalChunks = 0; 
-    private bool isNewChapter = false; 
-    private Stack<int> pageHistory = new(); 
+    public TextMeshProUGUI textPage1;
+    public TextMeshProUGUI textPage2;
+    public float pageHeight;
+    public float loadChunkSize = 700;
+    public float loadInterval = 0.1f;
+    public Button prevButton;
+    public Button nextButton;
+
+    private string[] textChunks;
+    private int currentChunkIndex = 0;
+    private int totalChunks = 0;
+    private bool isNewChapter = false;
+    private Stack<int> pageHistory = new();
+
 
     void Start()
     {
-        StartCoroutine(PreloadTextFileAsync(textFileName));
-        UpdateButtons(); 
+        StartCoroutine(PreloadTextFileAsync(textFileNames[(int)m_DoorFinishType]));
+        UpdateButtons();
+        Check_ChapterBtns();
+    }
+
+    void Check_ChapterBtns()
+    {
+        for (int i = 0; i < chapterBtns.Length; i++)
+        {
+            chapterBtns[i].interactable = false;
+        }
+
+        for (int i = 0; i <= (int)m_DoorFinishType; i++)
+        {
+            chapterBtns[i].interactable = true;
+        }
+    }
+
+    public void OnChapterClick(int val)
+    {
+        currentChunkIndex = 0;
+        pageHistory.Clear();
+        StartCoroutine(PreloadTextFileAsync(textFileNames[val]));
     }
 
     // Coroutine to preload the text file asynchronously from the Resources folder
@@ -34,7 +65,8 @@ public class AsyncTextLoader : MonoBehaviour
         TextAsset textAsset = Resources.Load<TextAsset>(fileName);
         if (textAsset != null)
         {
-            string allText = textAsset.text; // Get the text content from the TextAsset
+            string allText = "";
+            allText = textAsset.text; // Get the text content from the TextAsset
             textChunks = SplitIntoChunks(allText, (int)loadChunkSize); // Split the text into manageable chunks
             totalChunks = textChunks.Length;
 

@@ -30,9 +30,6 @@ EditorBuildSettings:
     path: Assets/VR/Scenes/Yellow/VR_StartScenePipe.unity
     guid: 81b6f96861e533c43a980348919de2c9
   - enabled: 1
-    path: Assets/VR/Scenes/Yellow/VR_PipeGame.unity
-    guid: 426fefe7a2ac0ca4baccf4ac5225e917
-  - enabled: 1
     path: Assets/VR/Scenes/Yellow/VR_StartSceneMemory.unity
     guid: 8d800613dd7a1de45a94677d67f2c914
   - enabled: 1
@@ -42,8 +39,8 @@ EditorBuildSettings:
     path: Assets/VR/Scenes/Yellow/VR_FinishingScene.unity
     guid: acfb38a08cc81c94ca7dd6ca845ef3bf
   - enabled: 1
-    path: Assets/VR/Scenes/Green/VR_G_EntryGame.unity
-    guid: fdc5d7674414ce540b5b4ba58385893f
+    path: Assets/VR/Scenes/Yellow/MapOnTheWall.unity
+    guid: 6d867ab7d8364df41a373556598264df
   - enabled: 1
     path: Assets/VR/Scenes/Green/VR_StartSceneMonkeyBar.unity
     guid: 30a167baf595d0e4b937eeb55bcf3064
@@ -57,85 +54,28 @@ EditorBuildSettings:
     path: Assets/VR/Scenes/Green/VR_MerryGoRoundGame.unity
     guid: ce2686c5a46c5c6498966356303980b4
   - enabled: 1
-    path: Assets/VR/Scenes/Green/VR_StartSceneWordGame.unity
-    guid: 161d7829f3814fe4a9a4b5988a6a5de6
-  - enabled: 1
     path: Assets/VR/Scenes/Green/VR_WordGame.unity
     guid: e36f6cdfe142c7c49b8d189799055b56
   - enabled: 1
     path: Assets/VR/Scenes/Green/VR_QuizGame.unity
     guid: 7a55f9e2c80db9f488bac89d037406eb
   - enabled: 1
+    path: Assets/VR/Scenes/Green/VR_StartSceneWordGame.unity
+    guid: 161d7829f3814fe4a9a4b5988a6a5de6
+  - enabled: 1
     path: Assets/VR/Scenes/Green/VR_FinishingScene_Green.unity
     guid: 2c0c694f68737734080e2d45a08bb200
-  - enabled: 1
-    path: Assets/VR/Scenes/RedDoorGames/VR_FinishingScene_Red.unity
-    guid: 3e64075198f8b4949841b469d6f7619e
   - enabled: 1
     path: Assets/VR/Scenes/RedDoorGames/VR_RedStartScene.unity
     guid: e71077694ce1de740ac0a1f01f1ce4ec
   - enabled: 1
+    path: Assets/VR/Scenes/RedDoorGames/VR_FinishingScene_Red.unity
+    guid: 3e64075198f8b4949841b469d6f7619e
+  - enabled: 1
+    path: Assets/VR/Scenes/Yellow/VR_PipeGame.unity
+    guid: 426fefe7a2ac0ca4baccf4ac5225e917
+  - enabled: 1
     path: Assets/Hakeem_Assets/_Scenes/BlockGame.unity
     guid: a69dc29a1dc0e482fb25df621e581fc1
-  - enabled: 1
-    path: Assets/Rounak_Assets/_Scenes/MapOnTheWall.unity
-    guid: 1a7a47d0482c6ce4b975ab01dd4abf47
-  - enabled: 0
-    path: Assets/Rounak_Assets/_Scenes/HouseRiddleGameplay.unity
-    guid: 95c0e11a2f4fbbe4e8d4d72e71d3606b
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/StartSceneBlock.unity
-    guid: 4ee81e9efd3540d4490b9d0a5818ef5c
-  - enabled: 0
-    path: Assets/Rounak_Assets/_Scenes/HiddenObjectGameScene.unity
-    guid: 60e9ae2f7e3746243b07d75df0fa2890
-  - enabled: 0
-    path: Assets/Rounak_Assets/_Scenes/StateCapitalGameScene.unity
-    guid: 6d18093dcd3009849871b0f182486e1c
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/StartScenePipe.unity
-    guid: ab5e7a7a5762e3b4f896aefe81ef10ef
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/StartSceneMemory.unity
-    guid: d0cb82114668bd042b19add885e3b6ac
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/MemoryGame.unity
-    guid: e4660d3553d0f5e46a160e37504e7c09
-  - enabled: 0
-    path: Assets/Rounak_Assets/_Scenes/FinishingScene.unity
-    guid: af7ec803d16e6e949892542879fbbba1
-  - enabled: 0
-    path: Assets/Scenes/Gameplay.unity
-    guid: 3e302356bd538f94ea11b352d0c43925
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/PipeGame.unity
-    guid: aaf6d6c8ab67840438b0ae6f16412a94
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/QuizGame.unity
-    guid: 6eca970a01df35747a77d0426d85c100
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/WordGame.unity
-    guid: bcc4db7b72f9c504bab752de20938d15
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/StartSceneWordGame.unity
-    guid: 1ef7fc09537064949a181950d141e4d5
-  - enabled: 0
-    path: Assets/Rounak_Assets/_Scenes/G_EntryGame.unity
-    guid: 709824d24bef1ee4dbaae55c507aea11
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/MonkeyBarGame.unity
-    guid: 3b4db23ad8648d74aa55b148e4e0436f
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/MerryGoRoundGame.unity
-    guid: adbc030563ab31645b69f1105ec61cbc
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/StartSceneMerryGoRound.unity
-    guid: 890bf907c7f815044828f540a539af65
-  - enabled: 0
-    path: Assets/Hakeem_Assets/_Scenes/StartSceneMonkeyBar.unity
-    guid: 9c215bb8478427243960a9afbcdef681
   m_configObjects:
-    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c03119c8b39fc9e408d76c588036aa55,
-      type: 2}
-    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 79ddfca2324d28749a27248ba735e989,
-      type: 2}
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c03119c8b39fc9e408d76c588036aa55, type: 2}

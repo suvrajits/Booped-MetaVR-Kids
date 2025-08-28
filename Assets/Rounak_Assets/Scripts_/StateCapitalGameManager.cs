@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 public enum GameState
 {
     Playing,
@@ -56,25 +56,66 @@ public class StateCapitalGameManager : MonoBehaviour
         }
         StaticVariables.canStopTimer = true;
     }
-
+    [SerializeField] int score = 0;
+    [SerializeField] TextMeshProUGUI scoreText;
+    public void UpdateScore()
+    {
+        score += 1000;
+        if (scoreText)
+            scoreText.text = "Score: " + score;
+    }
 
     #region Dictionary
 
     private Dictionary<string, string> stateCapitals = new Dictionary<string, string>()
     {
-        {"Arizona", "Phoenix"},
-        {"Oregon", "Salem"},
-        {"Indiana", "Indianapolis"},
+        {"Wyoming", "Cheyenne"},
+        {"Texas", "Austin"},
+        {"Kansas", "Topeka"},
+        {"California", "Sacramento"},
         {"Tennessee", "Nashville"},
-        {"Nevada", "Las Vegas"}
+        {"Alaska", "Juneau"},
+        {"Hawaii", "Honolulu"},
+        {"Indiana", "Indianapolis"},
+        {"Florida", "Tallahassee"},
+        {"Oregon", "Salem"},
+        {"North Carolina", "Raleigh"},
+        {"Montana", "Helena"},
+        {"Georgia", "Atlanta"},
+        {"Colorado", "Denver"},
+        {"Arizona", "Phoenix"},
+        {"Kentucky", "Frankfort"},
+        {"Nebraska", "Lincoln"},
+        {"North Dakota", "Bismarck"},
+        {"Louisiana", "Baton Rouge"},
+        {"Utah", "Salt Lake City"},
     };
 
     #endregion
 
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6));
-        nextButton2.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6));
+        //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameStart, door: "Yellow", gameName: "StateCapitalGame");
+        BGMCtrl.instance?.Play_BGM(true);
+        CheckFail.ResetLFCount();
+
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 6;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
+        }
+        );
+        nextButton2.onClick.AddListener(() =>
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            //StaticVariables.unlockedYellowDoorGames = 6;
+            //PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
+        }
+        );
+    }
+    void  LoadNextScene()
+    {
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
     }
     // Start is called before the first frame update
     void Start()
@@ -198,12 +239,13 @@ public class StateCapitalGameManager : MonoBehaviour
         if (answer.Equals(capitalName.ToLower()))
         {
             resultText.text = "Correct!";
+            UpdateScore();
             Debug.Log("Correct!");
             correctAnswersCount++;
             QuestionButtons[CurrentButtonNumber].interactable = false;
             CheckStateCapital.interactable = false;
 
-            if (correctAnswersCount == 5)
+            if (correctAnswersCount == 20)
             {
                 allQuestionsCorrect = true;
             }
@@ -241,6 +283,8 @@ public class StateCapitalGameManager : MonoBehaviour
     {
         if (StaticVariables.m_GameState == StaticVariables.e_GameState.GamePlay)
         {
+            //GameAnalyticsCtrl.instance?.LogEvent(GameAnalyticsCtrl.e_EventType.GameEnd, door: "Yellow", gameName: "StateCapitalGame");
+
             StaticVariables.m_GameState = StaticVariables.e_GameState.LC;
             if (victoryObject != null)
             {

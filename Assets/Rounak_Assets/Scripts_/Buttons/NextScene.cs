@@ -9,15 +9,20 @@ public class NextScene : MonoBehaviour
     public Button nextButton;
     void Start()
     {
-        
+
     }
 
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(() => SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6));
+        nextButton.onClick.AddListener(() =>
+        {
+            StaticVariables.unlockedYellowDoorGames = 6;
+            PlayerProgressionHelper.instance.UpdateProgression(0, 6, LoadNextScene);
+        }
+        );
     }
-    void Update()
+    void LoadNextScene()
     {
-        
+        SceneDataHandlerAndGameSave.Instance.LoadGameLevelByChapter(DoorColor.Yellow, 0, 6);
     }
 }
